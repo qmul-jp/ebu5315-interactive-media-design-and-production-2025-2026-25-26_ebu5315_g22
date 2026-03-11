@@ -1,2 +1,16 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/HLEvEf24)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=23074803&assignment_repo_type=AssignmentRepo)
+# EBU5315
+
+## Group Number: 2026EBU5315G22
+
+## Project Title: The Secret of Circles
+
+## Members:
+
+Zhou Ruoxuan, 2024213577, 241118854, 2024213577@bupt.cn
+
+Gui Yutong, 2024213580, 241118083, 2700358023@qq.com
+
+Wang Jiayue，2024213601，241118544，2024213601@bupt.cn
+
+
+## Assigned TA: Wenyue Tong
