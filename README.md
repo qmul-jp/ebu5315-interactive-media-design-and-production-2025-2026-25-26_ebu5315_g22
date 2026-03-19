@@ -21,7 +21,7 @@ An interactive web-based learning platform designed to help students master **ci
 
 ---
 
-## 🚀 Features
+## 🚀 Homepage Features
 
 ### 🎠 Interactive Carousel
 
