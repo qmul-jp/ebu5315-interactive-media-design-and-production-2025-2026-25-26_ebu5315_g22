@@ -49,6 +49,15 @@ body{background:#f5f6f8;overflow-y:scroll;}
   transition:0.5s ease;
 }
 
+.ad-bar{
+  width:100%;
+  background:#dcdfe4;
+  text-align:center;
+  padding:8px;
+  margin-top:10px;
+  font-size:14px;
+}
+
 .ad{text-align:center;margin-top:20px;}
 .ad h1{margin:10px 0;}
 .ad button{
@@ -71,12 +80,27 @@ body{background:#f5f6f8;overflow-y:scroll;}
 }
 .card:hover{background:#cfd4dc;}
 
-.progress-section{text-align:center;padding:40px;}
-.progress-bar{width:60%;margin:10px auto;height:8px;background:#ddd;}
+.progress-section{
+  text-align:center;
+  padding:40px;
+  background:#dcdfe4;
+}
+
+.progress-bar{
+  width:60%;
+  margin:10px auto;
+  height:8px;
+  background:#ddd;
+}
 .progress{height:100%;width:60%;background:#1e2a38;}
 .quiz-btn{margin-top:10px;padding:10px 20px;}
 
-.footer{text-align:center;padding:30px;}
+.footer{
+  text-align:center;
+  padding:30px;
+  background:#cfd4dc;
+}
+
 .footer button{margin-top:10px;padding:8px 16px;}
 
 .chat-icon{
@@ -134,9 +158,11 @@ body{background:#f5f6f8;overflow-y:scroll;}
     <div id="slides"></div>
   </div>
 
+  <div class="ad-bar">Advertisement</div>
+
   <div class="ad">
-    <p id="adText">Interactive theorems and quizzes designed for GCSE success.</p>
-    <h1 id="adTitle">Master Circle Geometry 掌握圆的几何学</h1>
+    <p>Interactive theorems and quizzes designed for GCSE success.</p>
+    <h1>Master Circle Geometry 掌握圆的几何学</h1>
     <button onclick="scrollToGrid()">Let's start Learning!</button>
   </div>
 
@@ -172,11 +198,9 @@ body{background:#f5f6f8;overflow-y:scroll;}
 
 <script>
 
-/* ===== Carousel（关键修改：翻页动画）===== */
+/* ===== Carousel ===== */
 const images=Array.from({length:11},(_,i)=>"Image "+(i+1));
-let index=5;
-let startX=0;
-let animating=false;
+let index=5,startX=0;
 
 const container=document.getElementById("slides");
 const carousel=document.getElementById("carousel");
@@ -186,75 +210,87 @@ function render(){
   images.forEach((img,i)=>{
     const d=document.createElement("div");
     d.className="slide";
-
     let offset=i-index;
-
-    if(offset===0){
-      d.style.transform="translate(-50%,-50%) scale(1)";
-      d.style.opacity="1";
-    }else if(offset===-1){
-      d.style.transform="translate(-150%,-50%) scale(0.8)";
-      d.style.opacity="0.4";
-    }else if(offset===1){
-      d.style.transform="translate(50%,-50%) scale(0.8)";
-      d.style.opacity="0.4";
-    }else{
-      d.style.display="none";
-    }
-
+    if(offset===0){d.style.transform="translate(-50%,-50%)";}
+    else if(offset===-1){d.style.transform="translate(-150%,-50%) scale(0.8)";d.style.opacity="0.4";}
+    else if(offset===1){d.style.transform="translate(50%,-50%) scale(0.8)";d.style.opacity="0.4";}
+    else{d.style.display="none";}
     d.innerText=img;
     container.appendChild(d);
   });
 }
 
-function animateSlide(direction){
-  if(animating) return;
-  animating=true;
-
-  const slides=document.querySelectorAll(".slide");
-
-  slides.forEach(slide=>{
-    slide.style.transition="0.5s ease";
-    if(direction==="left"){
-      slide.style.transform += " translateX(200px)";
-    }else{
-      slide.style.transform += " translateX(-200px)";
-    }
-  });
-
-  setTimeout(()=>{
-    index += direction==="left" ? -1 : 1;
-    index=Math.max(0,Math.min(10,index));
-    render();
-    animating=false;
-  },500);
-}
-
 carousel.onmousedown=e=>startX=e.clientX;
 carousel.onmouseup=e=>{
   let diff=e.clientX-startX;
-  if(diff>50) animateSlide("left");
-  if(diff<-50) animateSlide("right");
+  if(diff>50) index=Math.max(0,index-1);
+  if(diff<-50) index=Math.min(10,index+1);
+  render();
 };
 
 render();
 
-/* ===== 其余代码完全不变 ===== */
-const topics=["Tangent","Isosceles","Bisector","Center","Semicircle",
-"Segment","Cyclic","Tangents","Alternate","Area","Sector"];
+/* ===== 修复点：卡片恢复 ===== */
+const topicsEN=[
+"A tangent and a radius meet at a right angle",
+"Radii of a circle form an isosceles triangle",
+"The perpendicular bisector of a chord passes through the center",
+"The angle at the center is twice the angle at the circumference",
+"The angle in a semicircle is a right angle",
+"Angles in the same segment are equal",
+"Opposite angles in a cyclic quadrilateral sum to 180 degrees",
+"Tangents from the same point are equal in length",
+"The alternate segment theorem",
+"The area and circumference of circles",
+"The areas of sectors and segments"
+];
 
+const topicsCN=[
+"切线与半径垂直",
+"半径构成等腰三角形",
+"弦的垂直平分线经过圆心",
+"圆心角是圆周角的两倍",
+"半圆中的角是直角",
+"同弧所对的角相等",
+"圆内接四边形对角和为180度",
+"同一点引出的切线长度相等",
+"交错弦定理",
+"圆的面积与周长",
+"扇形与弓形面积"
+];
+
+let lang="EN";
 const grid=document.getElementById("grid");
-topics.forEach(t=>{
-  const c=document.createElement("div");
-  c.className="card";
-  c.innerText=t;
-  c.style.height=(120+Math.random()*100)+"px";
-  c.onclick=()=>{
-    localStorage.setItem("topic",t);
-    location.href="detail.html";
-  };
-  grid.appendChild(c);
-});
+
+function renderCards(){
+  grid.innerHTML="";
+  const data = lang==="EN"?topicsEN:topicsCN;
+
+  data.forEach(t=>{
+    const c=document.createElement("div");
+    c.className="card";
+    c.innerText=t;
+    c.style.height=(120+Math.random()*100)+"px";
+    grid.appendChild(c);
+  });
+}
+
+renderCards();
+
+/* ===== 修复点：语言切换 ===== */
+function toggleLang(){
+  const btn=document.querySelector(".lang");
+
+  if(lang==="EN"){
+    lang="CN";
+    btn.innerText="中文";
+  }else{
+    lang="EN";
+    btn.innerText="EN";
+  }
+
+  renderCards();
+}
 
 function toggleChat(){
   const box=document.getElementById("chatbox");
@@ -268,13 +304,6 @@ function sendMsg(){
     body.innerHTML+="<p>"+input.value+"</p>";
     input.value="";
   }
-}
-
-let lang="EN";
-function toggleLang(){
-  const btn=document.querySelector(".lang");
-  if(lang==="EN"){btn.innerText="中文";lang="CN";}
-  else{btn.innerText="EN";lang="EN";}
 }
 
 function scrollToGrid(){
