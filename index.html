@@ -7,51 +7,119 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
-body{background:#f5f6f8;overflow-y:scroll;}
+body{background:#f8fafc;overflow-y:scroll;}
 
+/* ===== Header ===== */
 .header{
   display:flex;justify-content:space-between;align-items:center;
   padding:16px 40px;background:white;position:sticky;top:0;
 }
-.logo{font-weight:bold;font-size:20px;}
-.search{width:40%;}
-.search input{width:100%;padding:8px;border-radius:20px;border:1px solid #ccc;}
-.avatar{width:32px;height:32px;border-radius:50%;background:#ccc;}
-.lang{cursor:pointer;border:1px solid #ccc;padding:4px 8px;border-radius:6px;}
+
+/* 修改4：logo加黑圆 */
+.logo{
+  font-weight:bold;font-size:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.logo::before{
+  content:"";
+  width:15px;height:15px;
+  background:#1e293b;border-radius:50%;
+}
+
+/* 修改3：替换search */
+.top-text{
+  font-size:18px;color:#334155;text-align:center;margin-bottom:30px;font-weight:300;width:100%;
+}
+.header .top-text {
+  margin-bottom: 0;
+  width: auto;
+  flex: 1;
+  margin-left: -30px;
+}
+
+.avatar{width:32px;height:32px;border-radius:50%;background:#cbd5e1;}
+.lang{cursor:pointer;border:1px solid #cbd5e1;padding:4px 8px;border-radius:6px;}
 
 .hero{
   height:100vh;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   align-items:center;
+  padding: 20px 0;
 }
 
+.hero .carousel {
+  margin-top: auto;
+}
+
+.hero .ad-bar {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+/* ===== Carousel ===== */
 .carousel{
   width:100%;
-  height:60%;
+  height:80%;
   position:relative;
   overflow:hidden;
+  background:#f1f5f9;
+  border-radius:12px;
 }
 
 .slide{
   position:absolute;
-  width:600px;
-  height:300px;
+  width:55%;
+  height:auto;
+  aspect-ratio: 10/8;
   left:50%;
   top:50%;
   transform:translate(-50%,-50%);
-  background:#dcdfe4;
+  background:white;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:24px;
-  transition:0.5s ease;
+  transition:0.6s ease;
+  padding:8px;
+  border-radius:8px;
 }
 
+/* 修改1：两侧只露30% */
+.left{
+  transform:translate(-130%,-50%) scale(0.8);
+  opacity:0.3;
+  filter:blur(2px);
+}
+.right{
+  transform:translate(30%,-50%) scale(0.8);
+  opacity:0.3;
+  filter:blur(2px);
+}
+
+/* 轮播图悬停效果 */
+.slide:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+/* 中央幻灯片悬停时缩放 */
+.slide:not(.left):not(.right):hover {
+  transform: translate(-50%, -50%) scale(1.02);
+}
+
+.left:hover, .right:hover {
+  opacity: 0.7;
+  filter: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 广告 ===== */
 .ad-bar{
   width:100%;
-  background:#dcdfe4;
+  background:#e2e8f0;
   text-align:center;
   padding:8px;
   margin-top:10px;
@@ -61,48 +129,153 @@ body{background:#f5f6f8;overflow-y:scroll;}
 .ad{text-align:center;margin-top:20px;}
 .ad h1{margin:10px 0;}
 .ad button{
-  padding:12px 30px;background:#1e2a38;color:#fff;border:none;
+  padding:12px 30px;background:#1e293b;color:#fff;border:none;
   cursor:pointer;border-radius:6px;
 }
 
+/* ===== Grid ===== */
 .grid{
   column-count:3;
   column-gap:20px;
   padding:40px;
 }
 @media(max-width:900px){.grid{column-count:2;}}
+@media(max-width:600px){.grid{column-count:1;}}
 
 .card{
   display:inline-block;width:100%;margin-bottom:20px;
-  background:#e5e7eb;padding:20px;border-radius:10px;
+  background:#e2e8f0;padding:0;border-radius:10px;
   cursor:pointer;
-  transition:0.3s;
+  transition: all 0.4s ease;
+  min-height: 160px;
+  height: auto;
+  perspective: 1000px;
 }
-.card:hover{background:#cfd4dc;}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.card-front {
+  background: #e2e8f0;
+  font-weight: 500;
+  font-size: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
 
+.card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.card-back {
+  background: linear-gradient(135deg, #d1dbe8, #b8c7d9);
+  color: #1e293b;
+  transform: rotateY(180deg);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-y: auto;
+  text-align: left;
+  padding: 15px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-back::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-back::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.1);
+  border-radius: 3px;
+}
+
+.card-back::-webkit-scrollbar-thumb {
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 3px;
+}
+
+.card-back::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 41, 59, 0.5);
+}
+.card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px);
+}
+
+/* ===== Progress ===== */
 .progress-section{
   text-align:center;
   padding:40px;
-  background:#dcdfe4;
+  background:#e2e8f0;
 }
-
 .progress-bar{
   width:60%;
   margin:10px auto;
   height:8px;
-  background:#ddd;
+  background:#cbd5e1;
 }
-.progress{height:100%;width:60%;background:#1e2a38;}
+.progress{height:100%;width:60%;background:#1e293b;}
 .quiz-btn{margin-top:10px;padding:10px 20px;}
 
+/* ===== Footer ===== */
 .footer{
   text-align:center;
-  padding:30px;
-  background:#cfd4dc;
+  padding:40px 30px;
+  background:#e2e8f0;
 }
 
-.footer button{margin-top:10px;padding:8px 16px;}
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
 
+.contact-btn:hover {
+  background: #334155;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.contact-btn:active {
+  transform: translateY(0);
+}
+
+.contact-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ===== Chat ===== */
 .chat-icon{
   position:fixed;
   right:20px;
@@ -110,12 +283,14 @@ body{background:#f5f6f8;overflow-y:scroll;}
   transform:translateY(-50%);
   width:40px;height:40px;
   border-radius:50%;
-  background:#1e2a38;
+  background:#1e293b;
   color:white;
   display:flex;
   align-items:center;
   justify-content:center;
-  cursor:pointer;
+  cursor:move;
+  z-index:1000;
+  user-select:none;
 }
 
 .chatbox{
@@ -124,19 +299,56 @@ body{background:#f5f6f8;overflow-y:scroll;}
   bottom:20px;
   width:260px;height:320px;
   background:white;
-  border:1px solid #ccc;
+  border:1px solid #cbd5e1;
   border-radius:10px;
   display:none;
   flex-direction:column;
 }
 .chat-header{
-  background:#1e2a38;color:white;padding:10px;
+  background:#1e293b;color:white;padding:10px;
   display:flex;justify-content:space-between;
 }
 .chat-body{flex:1;padding:10px;font-size:14px;}
-.chat-input{display:flex;border-top:1px solid #ccc;}
+.chat-input{display:flex;border-top:1px solid #cbd5e1;}
 .chat-input input{flex:1;padding:8px;border:none;}
-.chat-input button{width:60px;border:none;background:#1e2a38;color:white;}
+.chat-input button{width:60px;border:none;background:#1e293b;color:white;}
+
+/* ===== Carousel Progress Indicator ===== */
+.carousel-progress {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.progress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  width: 14px;
+  height: 14px;
+  background: #1e293b;
+  transform: scale(1.2);
+}
+
+.progress-dot:hover {
+  background: #94a3b8;
+  transform: scale(1.1);
+}
 
 </style>
 </head>
@@ -145,7 +357,11 @@ body{background:#f5f6f8;overflow-y:scroll;}
 
 <div class="header">
   <div class="logo">GeomCircle GCSE</div>
-  <div class="search"><input placeholder="Search..."></div>
+
+  <div class="top-text">
+    Interactive theorems and quizzes designed for GCSE success.
+  </div>
+
   <div style="display:flex;gap:10px;align-items:center;">
     <div class="lang" onclick="toggleLang()">EN</div>
     <div class="avatar"></div>
@@ -158,14 +374,17 @@ body{background:#f5f6f8;overflow-y:scroll;}
     <div id="slides"></div>
   </div>
 
-  <div class="ad-bar">Advertisement</div>
-
-  <div class="ad">
-    <p>Interactive theorems and quizzes designed for GCSE success.</p>
-    <h1>Master Circle Geometry 掌握圆的几何学</h1>
-    <button onclick="scrollToGrid()">Let's start Learning!</button>
+  <div class="carousel-progress" id="carouselProgress">
+    <div class="progress-dots"></div>
   </div>
 
+  <div class="ad-bar">Advertisement</div>
+
+</div>
+
+<div class="ad">
+  <h1>Master Circle Geometry 掌握圆的几何学</h1>
+  <button onclick="scrollToGrid()">Let's start Learning!</button>
 </div>
 
 <div class="grid" id="grid"></div>
@@ -179,7 +398,7 @@ body{background:#f5f6f8;overflow-y:scroll;}
 
 <div class="footer">
   <p>If you have any questions, feel free to</p>
-  <button>Contact us</button>
+  <button class="contact-btn"><span class="contact-icon">✉️</span> Contact us</button>
 </div>
 
 <div class="chat-icon" onclick="toggleChat()">?</div>
@@ -198,39 +417,148 @@ body{background:#f5f6f8;overflow-y:scroll;}
 
 <script>
 
-/* ===== Carousel ===== */
-const images=Array.from({length:11},(_,i)=>"Image "+(i+1));
+/* ===== Carousel（翻书动画 + 自动播放）===== */
+const images=Array.from({length:11},(_,i)=>`images/image${i+1}.png`);
 let index=5,startX=0;
+let autoPlay;
 
 const container=document.getElementById("slides");
 const carousel=document.getElementById("carousel");
+const carouselProgress = document.getElementById("carouselProgress");
+const progressDotsContainer = carouselProgress.querySelector(".progress-dots");
 
-function render(){
-  container.innerHTML="";
-  images.forEach((img,i)=>{
-    const d=document.createElement("div");
-    d.className="slide";
-    let offset=i-index;
-    if(offset===0){d.style.transform="translate(-50%,-50%)";}
-    else if(offset===-1){d.style.transform="translate(-150%,-50%) scale(0.8)";d.style.opacity="0.4";}
-    else if(offset===1){d.style.transform="translate(50%,-50%) scale(0.8)";d.style.opacity="0.4";}
-    else{d.style.display="none";}
-    d.innerText=img;
-    container.appendChild(d);
+// Initialize progress dots
+function setupProgressIndicator() {
+  progressDotsContainer.innerHTML = "";
+  images.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className = "progress-dot";
+    if (i === index) {
+      dot.classList.add("active");
+    }
+    dot.dataset.index = i;
+    dot.addEventListener("click", () => {
+      // Calculate the difference and slide accordingly
+      const diff = i - index;
+      if (diff !== 0) {
+        // Determine direction based on shortest path in cyclic carousel
+        const total = images.length;
+        const forwardDiff = (i - index + total) % total;
+        const backwardDiff = (index - i + total) % total;
+
+        if (forwardDiff <= backwardDiff) {
+          // Move forward
+          for (let j = 0; j < forwardDiff; j++) {
+            setTimeout(() => slideTo("right"), j * 100);
+          }
+        } else {
+          // Move backward
+          for (let j = 0; j < backwardDiff; j++) {
+            setTimeout(() => slideTo("left"), j * 100);
+          }
+        }
+      }
+    });
+    progressDotsContainer.appendChild(dot);
   });
 }
 
+// Update active dot
+function updateProgressIndicator() {
+  const dots = document.querySelectorAll(".progress-dot");
+  dots.forEach((dot, i) => {
+    if (i === index) {
+      dot.classList.add("active");
+    } else {
+      dot.classList.remove("active");
+    }
+  });
+}
+
+function render(){
+  container.innerHTML="";
+  const total = images.length;
+  images.forEach((img,i)=>{
+    const d=document.createElement("div");
+    d.className="slide";
+
+    // Compute cyclic offset
+    let offset = (i - index + total) % total;
+    if (offset > total/2) offset -= total;
+
+    if(offset===0){}
+    else if(offset===-1)d.classList.add("left");
+    else if(offset===1)d.classList.add("right");
+    else d.style.display="none";
+
+    const imgEl = document.createElement("img");
+    imgEl.src = img;
+    imgEl.alt = `Image ${i+1}`;
+    imgEl.style.width = "100%";
+    imgEl.style.height = "100%";
+    imgEl.style.objectFit = "contain";
+    imgEl.style.borderRadius = "4px";
+    d.appendChild(imgEl);
+    container.appendChild(d);
+  });
+  updateProgressIndicator();
+}
+
+/* 翻书动画 */
+function slideTo(dir){
+  const slides=document.querySelectorAll(".slide");
+
+  slides.forEach(s=>{
+    s.style.transition="0.6s ease";
+
+    // 根据当前状态计算基础transform
+    let baseTransform="translate(-50%,-50%)";
+    if(s.classList.contains("left")){
+      baseTransform="translate(-130%,-50%) scale(0.8)";
+    }else if(s.classList.contains("right")){
+      baseTransform="translate(30%,-50%) scale(0.8)";
+    }
+
+    // 根据方向添加动画
+    if(dir==="left"){
+      s.style.transform=baseTransform+" translateX(200px)";
+    }else{
+      s.style.transform=baseTransform+" translateX(-200px)";
+    }
+  });
+
+  setTimeout(()=>{
+    const total = images.length;
+    index += dir==="left"?-1:1;
+    index = (index + total) % total;
+    render();
+  },600);
+}
+
+/* 拖拽 */
 carousel.onmousedown=e=>startX=e.clientX;
 carousel.onmouseup=e=>{
   let diff=e.clientX-startX;
-  if(diff>50) index=Math.max(0,index-1);
-  if(diff<-50) index=Math.min(10,index+1);
-  render();
+  if(diff>50) slideTo("left");
+  if(diff<-50) slideTo("right");
 };
 
-render();
+/* 自动播放 */
+function startAuto(){
+  autoPlay=setInterval(()=>slideTo("right"),3000);
+}
+function stopAuto(){
+  clearInterval(autoPlay);
+}
 
-/* ===== 修复点：卡片恢复 ===== */
+carousel.onmouseenter=stopAuto;
+carousel.onmouseleave=startAuto;
+
+setupProgressIndicator();
+render();
+startAuto();
+
+/* ===== 卡片 ===== */
 const topicsEN=[
 "A tangent and a radius meet at ____ ? ",
 "____ form an isosceles triangle",
@@ -259,39 +587,62 @@ const topicsCN=[
 "扇形与弓形面积"
 ];
 
-let lang="EN";
+const theoremExplanations = [
+"A tangent and a radius meet at 90 degrees. If a line is tangent to a circle at point P, then the radius OP is perpendicular to the tangent line.",
+"Two radii form an isosceles triangle. Any two radii of a circle have equal length, so the triangle formed by two radii and the chord connecting their endpoints is isosceles.",
+"The perpendicular bisector of a chord passes through the center of the circle. For any chord in a circle, the line perpendicular to the chord at its midpoint will always pass through the circle's center.",
+"The angle at the center of a circle is twice the angle at the circumference when both angles subtend the same arc. This is known as the Central Angle Theorem.",
+"The angle in a semicircle is always 90 degrees. When an angle is inscribed in a semicircle, with its endpoints at the ends of the diameter, the angle is always a right angle.",
+"Angles in the same segment are equal. All angles inscribed in a circle that subtend the same arc are equal to each other.",
+"Opposite angles in a cyclic quadrilateral add up to 180 degrees. A quadrilateral inscribed in a circle has supplementary opposite angles.",
+"Tangents from the same external point to a circle are equal in length. If two tangent lines are drawn from an external point to a circle, their lengths are equal.",
+"The alternate segment theorem: The angle between a tangent and a chord through the point of contact is equal to the angle in the alternate segment.",
+"Circle area formula: A = πr². Circumference formula: C = 2πr = πd, where r is radius and d is diameter.",
+"Sector area = (θ/360) × πr². Arc length = (θ/360) × 2πr. Segment area = sector area - triangle area, where θ is the central angle in degrees."
+];
+
+let currentLang = "EN";
 const grid=document.getElementById("grid");
+const cardElements = [];
 
-function renderCards(){
-  grid.innerHTML="";
-  const data = lang==="EN"?topicsEN:topicsCN;
+function createCards() {
+  grid.innerHTML = "";
+  cardElements.length = 0;
 
-  data.forEach(t=>{
-    const c=document.createElement("div");
-    c.className="card";
-    c.innerText=t;
-    c.style.height=(120+Math.random()*100)+"px";
+  const topics = currentLang === "EN" ? topicsEN : topicsCN;
+
+  topics.forEach((t, i) => {
+    const c = document.createElement("div");
+    c.className = "card";
+    const randomHeight = 160 + Math.random() * 80; // 160-240px
+    c.style.height = randomHeight + "px";
+
+    // Create inner container for flip effect
+    const inner = document.createElement("div");
+    inner.className = "card-inner";
+
+    // Create front face (theorem title)
+    const front = document.createElement("div");
+    front.className = "card-front";
+    front.innerText = t;
+
+    // Create back face (full English explanation)
+    const back = document.createElement("div");
+    back.className = "card-back";
+    back.innerHTML = theoremExplanations[i] + "<br><br><span style='font-size:12px; opacity:0.8;'>Hover to flip back</span>";
+
+    inner.appendChild(front);
+    inner.appendChild(back);
+    c.appendChild(inner);
+
     grid.appendChild(c);
+    cardElements.push({ element: c, index: i });
   });
 }
 
-renderCards();
+createCards();
 
-/* ===== 修复点：语言切换 ===== */
-function toggleLang(){
-  const btn=document.querySelector(".lang");
-
-  if(lang==="EN"){
-    lang="CN";
-    btn.innerText="中文";
-  }else{
-    lang="EN";
-    btn.innerText="EN";
-  }
-
-  renderCards();
-}
-
+/* ===== 其他 ===== */
 function toggleChat(){
   const box=document.getElementById("chatbox");
   box.style.display=box.style.display==="flex"?"none":"flex";
@@ -306,9 +657,100 @@ function sendMsg(){
   }
 }
 
+function toggleLang(){
+  const btn=document.querySelector(".lang");
+  currentLang = currentLang === "EN" ? "CN" : "EN";
+  btn.innerText = currentLang === "EN" ? "EN" : "中文";
+  createCards();
+}
+
 function scrollToGrid(){
   window.scrollTo({top:window.innerHeight,behavior:"smooth"});
 }
+
+/* ===== Chat Icon Dragging ===== */
+(function() {
+  const chatIcon = document.querySelector('.chat-icon');
+  let isDragging = false;
+  let startX, startY, startLeft, startTop, startTime;
+
+  // Get current position
+  function getPosition(el) {
+    const rect = el.getBoundingClientRect();
+    return {
+      left: rect.left,
+      top: rect.top,
+      right: rect.right,
+      bottom: rect.bottom
+    };
+  }
+
+  // Convert right/left
+  function updatePosition(el, x, y) {
+    el.style.right = '';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.transform = 'none';
+  }
+
+  chatIcon.addEventListener('mousedown', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    isDragging = false; // Start as false, only become true if moved enough
+    startX = e.clientX;
+    startY = e.clientY;
+    startTime = Date.now();
+    const pos = getPosition(chatIcon);
+    startLeft = pos.left;
+    startTop = pos.top;
+    chatIcon.style.cursor = 'grab';
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+  });
+
+  function onMouseMove(e) {
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    // Only start dragging if moved more than 8px
+    if (distance > 8 && !isDragging) {
+      isDragging = true;
+      chatIcon.style.cursor = 'grabbing';
+    }
+
+    if (isDragging) {
+      updatePosition(chatIcon, startLeft + dx, startTop + dy);
+    }
+  }
+
+  function onMouseUp(e) {
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const elapsedTime = Date.now() - startTime;
+
+    isDragging = false;
+    chatIcon.style.cursor = 'move';
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onMouseUp);
+
+    // Determine if it was a click or drag
+    // Click: short time (<300ms) AND small distance (<15px) OR very short time (<100ms)
+    const isClick = (elapsedTime < 300 && distance < 15) || elapsedTime < 100;
+
+    if (isClick) {
+      toggleChat();
+    }
+  }
+
+  // Prevent default drag behavior
+  chatIcon.addEventListener('dragstart', function(e) {
+    e.preventDefault();
+    return false;
+  });
+})();
 
 </script>
 
