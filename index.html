@@ -5,366 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GeomCircle GCSE</title>
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
-body{background:#f8fafc;overflow-y:scroll;}
-
-/* ===== Header ===== */
-.header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:16px 40px;background:white;position:sticky;top:0;
-}
-
-/* 修改4：logo加黑圆 */
-.logo{
-  font-weight:bold;font-size:20px;
-  display:flex;align-items:center;gap:10px;
-}
-.logo::before{
-  content:"";
-  width:15px;height:15px;
-  background:#1e293b;border-radius:50%;
-}
-
-/* 修改3：替换search */
-.top-text{
-  font-size:18px;color:#334155;text-align:center;margin-bottom:30px;font-weight:300;width:100%;
-}
-.header .top-text {
-  margin-bottom: 0;
-  width: auto;
-  flex: 1;
-  margin-left: -30px;
-}
-
-.avatar{width:32px;height:32px;border-radius:50%;background:#cbd5e1;}
-.lang{cursor:pointer;border:1px solid #cbd5e1;padding:4px 8px;border-radius:6px;}
-
-.hero{
-  height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  padding: 20px 0;
-}
-
-.hero .carousel {
-  margin-top: auto;
-}
-
-.hero .ad-bar {
-  margin-top: auto;
-  margin-bottom: 20px;
-}
-
-/* ===== Carousel ===== */
-.carousel{
-  width:100%;
-  height:80%;
-  position:relative;
-  overflow:hidden;
-  background:#f1f5f9;
-  border-radius:12px;
-}
-
-.slide{
-  position:absolute;
-  width:55%;
-  height:auto;
-  aspect-ratio: 10/8;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  background:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:24px;
-  transition:0.6s ease;
-  padding:8px;
-  border-radius:8px;
-}
-
-/* 修改1：两侧只露30% */
-.left{
-  transform:translate(-130%,-50%) scale(0.8);
-  opacity:0.3;
-  filter:blur(2px);
-}
-.right{
-  transform:translate(30%,-50%) scale(0.8);
-  opacity:0.3;
-  filter:blur(2px);
-}
-
-/* 轮播图悬停效果 */
-.slide:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-
-/* 中央幻灯片悬停时缩放 */
-.slide:not(.left):not(.right):hover {
-  transform: translate(-50%, -50%) scale(1.02);
-}
-
-.left:hover, .right:hover {
-  opacity: 0.7;
-  filter: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* ===== 广告 ===== */
-.ad-bar{
-  width:100%;
-  background:#e2e8f0;
-  text-align:center;
-  padding:8px;
-  margin-top:10px;
-  font-size:14px;
-}
-
-.ad{text-align:center;margin-top:20px;}
-.ad h1{margin:10px 0;}
-.ad button{
-  padding:12px 30px;background:#1e293b;color:#fff;border:none;
-  cursor:pointer;border-radius:6px;
-}
-
-/* ===== Grid ===== */
-.grid{
-  column-count:3;
-  column-gap:20px;
-  padding:40px;
-}
-@media(max-width:900px){.grid{column-count:2;}}
-@media(max-width:600px){.grid{column-count:1;}}
-
-.card{
-  display:inline-block;width:100%;margin-bottom:20px;
-  background:#e2e8f0;padding:0;border-radius:10px;
-  cursor:pointer;
-  transition: all 0.4s ease;
-  min-height: 160px;
-  height: auto;
-  perspective: 1000px;
-}
-.card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.8s;
-  transform-style: preserve-3d;
-  border-radius: 10px;
-}
-.card:hover .card-inner {
-  transform: rotateY(180deg);
-}
-.card-front, .card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  box-sizing: border-box;
-}
-.card-front {
-  background: #e2e8f0;
-  font-weight: 500;
-  font-size: 16px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.card {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-.card-back {
-  background: linear-gradient(135deg, #d1dbe8, #b8c7d9);
-  color: #1e293b;
-  transform: rotateY(180deg);
-  font-size: 14px;
-  line-height: 1.5;
-  overflow-y: auto;
-  text-align: left;
-  padding: 15px;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.card-back::-webkit-scrollbar {
-  width: 6px;
-}
-
-.card-back::-webkit-scrollbar-track {
-  background: rgba(30, 41, 59, 0.1);
-  border-radius: 3px;
-}
-
-.card-back::-webkit-scrollbar-thumb {
-  background: rgba(30, 41, 59, 0.3);
-  border-radius: 3px;
-}
-
-.card-back::-webkit-scrollbar-thumb:hover {
-  background: rgba(30, 41, 59, 0.5);
-}
-.card:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-  transform: translateY(-4px);
-}
-
-/* ===== Progress ===== */
-.progress-section{
-  text-align:center;
-  padding:40px;
-  background:#e2e8f0;
-}
-.progress-bar{
-  width:60%;
-  margin:10px auto;
-  height:8px;
-  background:#cbd5e1;
-}
-.progress{height:100%;width:60%;background:#1e293b;}
-.quiz-btn{margin-top:10px;padding:10px 20px;}
-
-/* ===== Footer ===== */
-.footer{
-  text-align:center;
-  padding:40px 30px;
-  background:#e2e8f0;
-}
-
-.contact-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 28px;
-  background: #1e293b;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.contact-btn:hover {
-  background: #334155;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-.contact-btn:active {
-  transform: translateY(0);
-}
-
-.contact-icon {
-  font-size: 18px;
-  line-height: 1;
-}
-
-/* ===== Chat ===== */
-.chat-icon{
-  position:fixed;
-  right:20px;
-  top:50%;
-  transform:translateY(-50%);
-  width:40px;height:40px;
-  border-radius:50%;
-  background:#1e293b;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:move;
-  z-index:1000;
-  user-select:none;
-}
-
-.chatbox{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  width:260px;height:320px;
-  background:white;
-  border:1px solid #cbd5e1;
-  border-radius:10px;
-  display:none;
-  flex-direction:column;
-}
-.chat-header{
-  background:#1e293b;color:white;padding:10px;
-  display:flex;justify-content:space-between;
-}
-.chat-body{flex:1;padding:10px;font-size:14px;}
-.chat-input{display:flex;border-top:1px solid #cbd5e1;}
-.chat-input input{flex:1;padding:8px;border:none;}
-.chat-input button{width:60px;border:none;background:#1e293b;color:white;}
-
-/* ===== Carousel Progress Indicator ===== */
-.carousel-progress {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 20px;
-  margin-bottom: 10px;
-}
-
-.progress-dots {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.progress-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #cbd5e1;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.progress-dot.active {
-  width: 14px;
-  height: 14px;
-  background: #1e293b;
-  transform: scale(1.2);
-}
-
-.progress-dot:hover {
-  background: #94a3b8;
-  transform: scale(1.1);
-}
-
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<div id="loading-overlay">
+  <div class="loading-content">
+    <img src="logo透明.png" alt="GeomCircle GCSE" class="loading-logo">
+    <div class="loading-text">
+      <div class="line line1">Master Circle Geometry</div>
+      <div class="line line2">掌握圆的几何学</div>
+    </div>
+  </div>
+</div>
+
 <div class="header">
-  <div class="logo">GeomCircle GCSE</div>
+  <div class="logo">
+    <img src="logo透明.png" alt="" class="header-logo">
+    <span>GeomCircle GCSE</span>
+  </div>
 
   <div class="top-text">
     Interactive theorems and quizzes designed for GCSE success.
   </div>
 
-  <div style="display:flex;gap:10px;align-items:center;">
-    <div class="lang" onclick="toggleLang()">EN</div>
-    <div class="avatar"></div>
+  <div class="settings-container">
+    <button class="settings-icon" onclick="toggleSettingsMenu()" aria-label="Settings">⚙️</button>
+    <div class="settings-dropdown" id="settingsDropdown">
+      <div class="settings-item" onclick="toggleLanguage()">
+        <span class="settings-icon">🌐</span>
+        <span class="settings-label">Output Language</span>
+        <span class="settings-value" id="languageValue">English</span>
+      </div>
+      <div class="settings-item" onclick="toggleDeviceMode()">
+        <span class="settings-icon">💻</span>
+        <span class="settings-label">Device Mode</span>
+        <span class="settings-value" id="deviceModeValue">Day Mode</span>
+      </div>
+      <div class="settings-item" onclick="toggleVoiceMode()">
+        <span class="settings-icon">🔊</span>
+        <span class="settings-label">Voice Mode</span>
+        <span class="settings-value" id="voiceModeValue">On</span>
+      </div>
+      <div class="settings-item" onclick="toggleFontSize()">
+        <span class="settings-icon">🔠</span>
+        <span class="settings-label">Font Size</span>
+        <span class="settings-value" id="fontSizeValue">Medium</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -383,22 +72,25 @@ body{background:#f8fafc;overflow-y:scroll;}
 </div>
 
 <div class="ad">
-  <h1>Master Circle Geometry 掌握圆的几何学</h1>
+  <h1>Master Circle Geometry <span class="chinese-text">掌握圆的几何学</span><button class="title-audio-icon" onclick="playTitleAudio()" aria-label="播放音频">👂</button></h1>
   <button onclick="scrollToGrid()">Let's start Learning!</button>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <div class="progress-section">
-  <h2>Now Test Your Knowledge!</h2>
-  <div class="progress-bar"><div class="progress"></div></div>
+  <div class="progress-header">
+    <h2>Now Test Your Knowledge!</h2>
+  </div>
+  <div class="progress-container">
+    <div class="progress-bar"><div class="progress"></div></div>
+    <button class="quiz-btn">Take Quiz</button>
+  </div>
   <p>60% Completed</p>
-  <button class="quiz-btn">Take Quiz</button>
 </div>
 
 <div class="footer">
-  <p>If you have any questions, feel free to</p>
-  <button class="contact-btn"><span class="contact-icon">✉️</span> Contact us</button>
+  <p>If you have any questions, feel free to <button class="contact-btn inline-contact"><span class="contact-icon">✉️</span> Contact us</button></p>
 </div>
 
 <div class="chat-icon" onclick="toggleChat()">?</div>
@@ -408,14 +100,113 @@ body{background:#f8fafc;overflow-y:scroll;}
     <span>Chat</span>
     <span onclick="toggleChat()">✖</span>
   </div>
-  <div class="chat-body" id="chatBody">Hi!</div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-message ai-message">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-content">
+        <div class="chat-text">Welcome! How can I help you with circle theorems today?</div>
+        <div class="chat-options">
+          <p>You can ask me to:</p>
+          <ul>
+            <li>Explain any circle rule</li>
+            <li>Show step-by-step proofs</li>
+            <li>Answer exam-style questions</li>
+            <li>Help with homework problems</li>
+          </ul>
+          <p>Just type your questions below!</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="chat-input">
-    <input id="chatInput">
-    <button onclick="sendMsg()">Send</button>
+    <input id="chatInput" placeholder="Type your question here...">
+    <div class="chat-buttons">
+      <button onclick="sendMsg()" class="chat-send">Send</button>
+      <button onclick="clearChatInput()" class="chat-clear">Clear</button>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <p class="chat-disclaimer">This chat does not store your personal data. Questions are used only to help you learn.</p>
   </div>
 </div>
 
 <script>
+
+/* ===== 加载动画 ===== */
+window.addEventListener('load', function() {
+  const overlay = document.getElementById('loading-overlay');
+  const body = document.body;
+
+  // 防止滚动
+  body.classList.add('no-scroll');
+
+  // 总动画时间：logo 1.5s + 文字显示 1s + 第二个文字延迟 0.3s ≈ 2.8s
+  // 等待所有动画完成，然后淡出覆盖层
+  setTimeout(() => {
+    overlay.classList.add('hidden');
+    // 等待过渡动画完成后移除覆盖层
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      body.classList.remove('no-scroll');
+    }, 500);
+  }, 2800);
+
+  // 绑定Contact us按钮事件
+  const contactBtn = document.querySelector('.contact-btn');
+  if (contactBtn) {
+    contactBtn.addEventListener('click', openContactSidebar);
+  }
+
+  // 点击页面其他地方关闭设置菜单
+  document.addEventListener('click', function(event) {
+    const dropdown = document.getElementById('settingsDropdown');
+    const settingsIcon = document.querySelector('.settings-icon');
+    if (dropdown.classList.contains('show') &&
+        !dropdown.contains(event.target) &&
+        !settingsIcon.contains(event.target)) {
+      dropdown.classList.remove('show');
+    }
+  });
+
+  // Initialize settings display
+  const languageValueEl = document.getElementById("languageValue");
+  languageValueEl.textContent = currentLang === "EN" ? "English" : "中文";
+
+  const deviceModeValueEl = document.getElementById("deviceModeValue");
+  let deviceModeText = "Day Mode";
+  if (deviceMode === "night") deviceModeText = "Night Mode";
+  else if (deviceMode === "eye-care") deviceModeText = "Eye Care Mode";
+  deviceModeValueEl.textContent = deviceModeText;
+
+  const voiceModeValueEl = document.getElementById("voiceModeValue");
+  voiceModeValueEl.textContent = voiceMode ? "On" : "Off";
+
+  const fontSizeValueEl = document.getElementById("fontSizeValue");
+  const fontSizeLabels = {
+    small: "Small",
+    medium: "Medium",
+    large: "Large",
+    xlarge: "Extra Large"
+  };
+  const fontSizeScaleMap = {
+    small: 0.9,
+    medium: 1,
+    large: 1.2,
+    xlarge: 1.4
+  };
+  fontSizeValueEl.textContent = fontSizeLabels[fontSize];
+  document.documentElement.style.setProperty('--font-scale', fontSizeScaleMap[fontSize]);
+
+  // Close card expand overlay when clicking on background
+  const expandOverlay = document.getElementById('card-expand-overlay');
+  if (expandOverlay) {
+    expandOverlay.addEventListener('click', function(event) {
+      if (event.target === this) {
+        closeCardExpand();
+      }
+    });
+  }
+});
 
 /* ===== Carousel（翻书动画 + 自动播放）===== */
 const images=Array.from({length:11},(_,i)=>`images/image${i+1}.png`);
@@ -499,6 +290,7 @@ function render(){
     imgEl.style.objectFit = "contain";
     imgEl.style.borderRadius = "4px";
     d.appendChild(imgEl);
+    d.addEventListener('click', () => scrollToCard(i));
     container.appendChild(d);
   });
   updateProgressIndicator();
@@ -587,6 +379,19 @@ const topicsCN=[
 "扇形与弓形面积"
 ];
 
+// Color schemes from 配色.csv
+const colorSchemes = [
+  { backgroundColor: "#F0F0FA", textColor: "#3A5795" }, // 音频概览
+  { backgroundColor: "#F5F2E9", textColor: "#796D4E" }, // 演示文稿（Beta 版）
+  { backgroundColor: "#E8F5E9", textColor: "#438857" }, // 视频概览
+  { backgroundColor: "#F7EEF2", textColor: "#9C5B9B" }, // 思维导图
+  { backgroundColor: "#F5F2E9", textColor: "#796D4E" }, // 报告
+  { backgroundColor: "#F7EEF2", textColor: "#9C5B9B" }, // 闪卡
+  { backgroundColor: "#E8F4F8", textColor: "#3A5795" }, // 测验
+  { backgroundColor: "#F7EEF2", textColor: "#9C5B9B" }, // 信息图（Beta 版）
+  { backgroundColor: "#F0F0FA", textColor: "#3A5795" }, // 数据表格
+];
+
 const theoremExplanations = [
 "A tangent and a radius meet at 90 degrees. If a line is tangent to a circle at point P, then the radius OP is perpendicular to the tangent line.",
 "Two radii form an isosceles triangle. Any two radii of a circle have equal length, so the triangle formed by two radii and the chord connecting their endpoints is isosceles.",
@@ -602,6 +407,9 @@ const theoremExplanations = [
 ];
 
 let currentLang = "EN";
+let deviceMode = "day"; // "day", "night", "eye-care"
+let voiceMode = true; // true for on, false for off
+let fontSize = localStorage.getItem('fontSize') || "medium"; // "small", "medium", "large", "xlarge"
 const grid=document.getElementById("grid");
 const cardElements = [];
 
@@ -626,6 +434,7 @@ function createCards() {
     front.className = "card-front";
     front.innerText = t;
 
+
     // Create back face (full English explanation)
     const back = document.createElement("div");
     back.className = "card-back";
@@ -635,12 +444,216 @@ function createCards() {
     inner.appendChild(back);
     c.appendChild(inner);
 
+    // Add click event for voice mode
+    c.addEventListener('click', function() {
+      if (voiceMode) {
+        speakText(theoremExplanations[i]);
+      }
+    });
+
     grid.appendChild(c);
-    cardElements.push({ element: c, index: i });
+    const colorIndex = Math.floor(Math.random() * colorSchemes.length);
+    cardElements.push({ element: c, index: i, colorIndex: colorIndex });
   });
+  applyCardColors();
+  setupCardHoverListeners();
 }
 
 createCards();
+
+function applyCardColors() {
+  if (deviceMode !== 'day') {
+    // In night or eye-care mode, remove inline styles to let CSS classes take effect
+    cardElements.forEach(card => {
+      const front = card.element.querySelector('.card-front');
+      const back = card.element.querySelector('.card-back');
+      if (front) {
+        front.style.backgroundColor = '';
+        front.style.color = '';
+      }
+      if (back) {
+        back.style.backgroundColor = '';
+        back.style.color = '';
+      }
+    });
+    return;
+  }
+
+  // In day mode, apply random colors
+  cardElements.forEach(card => {
+    const colorScheme = colorSchemes[card.colorIndex];
+    const front = card.element.querySelector('.card-front');
+    const back = card.element.querySelector('.card-back');
+
+    if (front) {
+      front.style.backgroundColor = colorScheme.backgroundColor;
+      front.style.color = colorScheme.textColor;
+    }
+
+    if (back) {
+      // For back face, use lighter version of background color or keep gradient
+      // Let's use a slightly lighter version of the same background color
+      const backBg = colorScheme.backgroundColor;
+      back.style.background = `linear-gradient(135deg, ${backBg}, ${lightenColor(backBg, 20)})`;
+      back.style.color = colorScheme.textColor;
+    }
+  });
+}
+
+function lightenColor(color, percent) {
+  // Simple color lightening function
+  const num = parseInt(color.replace('#', ''), 16);
+  const amt = Math.round(2.55 * percent);
+  const R = (num >> 16) + amt;
+  const G = (num >> 8 & 0x00FF) + amt;
+  const B = (num & 0x0000FF) + amt;
+  return `#${(0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+    (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+    (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1)}`;
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = currentLang === 'EN' ? 'en-US' : 'zh-CN';
+    utterance.rate = 0.9;
+    speechSynthesis.speak(utterance);
+  } else {
+    console.log('Speech synthesis not supported');
+  }
+}
+
+let titleAudio = null;
+let isTitleAudioPlaying = false;
+
+function playTitleAudio() {
+  try {
+    const audioButton = document.querySelector('.title-audio-icon');
+
+    if (!titleAudio) {
+      titleAudio = new Audio('audioTheorems.m4a');
+      titleAudio.onended = function() {
+        isTitleAudioPlaying = false;
+        if (audioButton) {
+          audioButton.classList.remove('playing');
+        }
+      };
+    }
+
+    if (isTitleAudioPlaying) {
+      // Stop audio if currently playing
+      titleAudio.pause();
+      titleAudio.currentTime = 0;
+      isTitleAudioPlaying = false;
+      if (audioButton) {
+        audioButton.classList.remove('playing');
+      }
+    } else {
+      // Start playing
+      titleAudio.play().catch(error => {
+        console.log('Audio playback failed:', error);
+        isTitleAudioPlaying = false;
+        if (audioButton) {
+          audioButton.classList.remove('playing');
+        }
+      });
+      isTitleAudioPlaying = true;
+      if (audioButton) {
+        audioButton.classList.add('playing');
+      }
+    }
+  } catch (error) {
+    console.log('Audio creation failed:', error);
+  }
+}
+
+/* ===== Card Expand Functions ===== */
+let cardHoverTimer = null;
+let currentExpandedCardIndex = -1;
+
+function openCardExpand(cardIndex) {
+  const overlay = document.getElementById('card-expand-overlay');
+  const image = overlay.querySelector('.card-expand-image');
+
+  // Build image path
+  let imageName;
+  if (cardIndex === 0) {
+    imageName = 'Image1.png';
+  } else {
+    imageName = `image${cardIndex + 1}.png`;
+  }
+  const imagePath = `images for cards/${imageName}`;
+  image.src = imagePath;
+
+  // Add expand animation to the card
+  if (cardElements[cardIndex]) {
+    const card = cardElements[cardIndex].element;
+    card.classList.add('card-expanding');
+    // Remove animation class after animation completes
+    setTimeout(() => {
+      card.classList.remove('card-expanding');
+    }, 500);
+  }
+
+  // Show overlay with animation
+  overlay.classList.add('active');
+  currentExpandedCardIndex = cardIndex;
+
+  // Prevent body scrolling
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCardExpand() {
+  const overlay = document.getElementById('card-expand-overlay');
+  overlay.classList.remove('active');
+  currentExpandedCardIndex = -1;
+
+  // Restore body scrolling
+  document.body.style.overflow = '';
+}
+
+function scrollToCard(cardIndex) {
+  if (cardElements[cardIndex]) {
+    const card = cardElements[cardIndex].element;
+    // Scroll to card
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Add highlight effect
+    card.classList.add('card-highlight');
+    // Remove highlight after some time
+    setTimeout(() => {
+      card.classList.remove('card-highlight');
+    }, 2000);
+  }
+}
+
+function setupCardHoverListeners() {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card, index) => {
+    let hoverTimer = null;
+
+    card.addEventListener('mouseenter', function() {
+      // Clear any existing timer
+      if (hoverTimer) clearTimeout(hoverTimer);
+
+      // Start new timer for 3 seconds
+      hoverTimer = setTimeout(() => {
+        openCardExpand(index);
+        hoverTimer = null;
+      }, 3000);
+
+      // Store timer reference on card element
+      card._hoverTimer = hoverTimer;
+    });
+
+    card.addEventListener('mouseleave', function() {
+      // Clear timer if mouse leaves before 3 seconds
+      if (card._hoverTimer) {
+        clearTimeout(card._hoverTimer);
+        card._hoverTimer = null;
+      }
+    });
+  });
+}
 
 /* ===== 其他 ===== */
 function toggleChat(){
@@ -652,16 +665,106 @@ function sendMsg(){
   const input=document.getElementById("chatInput");
   const body=document.getElementById("chatBody");
   if(input.value){
-    body.innerHTML+="<p>"+input.value+"</p>";
+    // 添加用户消息
+    const userMessage = document.createElement('div');
+    userMessage.className = 'chat-message user-message';
+    userMessage.innerHTML = `
+      <div class="chat-content">
+        <div class="chat-text">${input.value}</div>
+      </div>
+      <div class="chat-avatar">👤</div>
+    `;
+    body.appendChild(userMessage);
     input.value="";
+    // 滚动到底部
+    body.scrollTop = body.scrollHeight;
   }
 }
 
-function toggleLang(){
-  const btn=document.querySelector(".lang");
+function clearChatInput(){
+  const input=document.getElementById("chatInput");
+  input.value="";
+}
+
+function toggleLanguage() {
   currentLang = currentLang === "EN" ? "CN" : "EN";
-  btn.innerText = currentLang === "EN" ? "EN" : "中文";
+  // Update language value display
+  const languageValueEl = document.getElementById("languageValue");
+  languageValueEl.textContent = currentLang === "EN" ? "English" : "中文";
   createCards();
+}
+
+function toggleSettingsMenu() {
+  const dropdown = document.getElementById("settingsDropdown");
+  dropdown.classList.toggle("show");
+}
+
+function toggleDeviceMode() {
+  // Cycle through modes: day -> night -> eye-care -> day
+  if (deviceMode === "day") {
+    deviceMode = "night";
+  } else if (deviceMode === "night") {
+    deviceMode = "eye-care";
+  } else {
+    deviceMode = "day";
+  }
+  // Update display
+  const deviceModeValueEl = document.getElementById("deviceModeValue");
+  let displayText = "Day Mode";
+  if (deviceMode === "night") displayText = "Night Mode";
+  else if (deviceMode === "eye-care") displayText = "Eye Care Mode";
+  deviceModeValueEl.textContent = displayText;
+  // Apply mode changes to the page (to be implemented)
+  applyDeviceMode();
+}
+
+function toggleVoiceMode() {
+  voiceMode = !voiceMode;
+  const voiceModeValueEl = document.getElementById("voiceModeValue");
+  voiceModeValueEl.textContent = voiceMode ? "On" : "Off";
+  // Apply voice mode changes (to be implemented)
+  applyVoiceMode();
+}
+
+function toggleFontSize() {
+  // Cycle through font sizes
+  const sizes = ["small", "medium", "large", "xlarge"];
+  const scaleMap = {
+    small: 0.9,
+    medium: 1,
+    large: 1.2,
+    xlarge: 1.4
+  };
+  const labels = {
+    small: "Small",
+    medium: "Medium",
+    large: "Large",
+    xlarge: "Extra Large"
+  };
+  const currentIndex = sizes.indexOf(fontSize);
+  const nextIndex = (currentIndex + 1) % sizes.length;
+  fontSize = sizes[nextIndex];
+  localStorage.setItem('fontSize', fontSize);
+  // Update CSS variable
+  document.documentElement.style.setProperty('--font-scale', scaleMap[fontSize]);
+  // Update display value
+  const fontSizeValueEl = document.getElementById("fontSizeValue");
+  fontSizeValueEl.textContent = labels[fontSize];
+}
+
+function applyDeviceMode() {
+  // Remove previous mode classes
+  document.body.classList.remove("device-mode-day", "device-mode-night", "device-mode-eye-care");
+  // Add current mode class
+  document.body.classList.add("device-mode-" + deviceMode);
+  // Apply card colors based on current mode
+  applyCardColors();
+}
+
+function applyVoiceMode() {
+  // Implement voice mode functionality
+  // For now, just a placeholder
+  console.log("Voice mode is " + (voiceMode ? "on" : "off"));
 }
 
 function scrollToGrid(){
@@ -752,7 +855,170 @@ function scrollToGrid(){
   });
 })();
 
+/* ===== Contact Sidebar ===== */
+function openContactSidebar() {
+  const sidebar = document.getElementById('contact-sidebar');
+  sidebar.hidden = false;
+
+  // 添加ESC键关闭监听
+  const handleEscKey = (event) => {
+    if (event.key === 'Escape') {
+      closeContactSidebar();
+    }
+  };
+
+  document.addEventListener('keydown', handleEscKey);
+  sidebar.dataset.escHandler = 'true';
+  sidebar._escHandler = handleEscKey;
+
+  // 触发重绘以开始动画
+  setTimeout(() => {
+    sidebar.classList.add('open');
+  }, 10);
+}
+
+function closeContactSidebar() {
+  const sidebar = document.getElementById('contact-sidebar');
+  sidebar.classList.remove('open');
+
+  // 移除ESC键监听
+  if (sidebar._escHandler) {
+    document.removeEventListener('keydown', sidebar._escHandler);
+    delete sidebar._escHandler;
+    delete sidebar.dataset.escHandler;
+  }
+
+  // 等待动画完成后再隐藏
+  setTimeout(() => {
+    sidebar.hidden = true;
+  }, 300);
+}
+
+function handleContactFormSubmit(event) {
+  event.preventDefault();
+
+  const form = event.target;
+  const formData = new FormData(form);
+
+  // 表单验证
+  const email = formData.get('email') || document.getElementById('contact-email').value;
+  const message = formData.get('message') || document.getElementById('contact-message').value;
+  const agree = document.getElementById('contact-agree').checked;
+
+  // 验证必填字段
+  if (!email || !message) {
+    alert('Please fill in all required fields (marked with *).');
+    return;
+  }
+
+  // 验证邮箱格式
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  // 验证同意条款
+  if (!agree) {
+    alert('Please agree to the terms before sending your message.');
+    return;
+  }
+
+  // 这里可以添加实际的表单提交逻辑（例如发送到服务器）
+  // 暂时显示成功消息
+  alert('Thank you for your message! We will get back to you soon.');
+
+  // 重置表单并关闭侧边栏
+  form.reset();
+  // 重置文件显示名称
+  const fileNameSpan = document.querySelector('.file-name');
+  if (fileNameSpan) {
+    fileNameSpan.textContent = 'No file chosen';
+  }
+  closeContactSidebar();
+}
+
+// 文件上传显示文件名
+function updateFileName(input) {
+  const fileNameSpan = input.parentElement.querySelector('.file-name');
+  if (input.files && input.files.length > 0) {
+    fileNameSpan.textContent = input.files[0].name;
+  } else {
+    fileNameSpan.textContent = 'No file chosen';
+  }
+}
+
 </script>
+
+<!-- Contact Sidebar -->
+<div id="contact-sidebar" class="contact-sidebar" hidden>
+  <div class="sidebar-backdrop" onclick="closeContactSidebar()"></div>
+  <div class="sidebar-content">
+    <div class="sidebar-header">
+      <h2>Contact Us</h2>
+      <button class="sidebar-close" onclick="closeContactSidebar()" aria-label="Close contact form">✕</button>
+    </div>
+    <div class="sidebar-body">
+      <form class="contact-form" onsubmit="handleContactFormSubmit(event)">
+        <div class="form-intro">
+          <p>We'd love to hear from you!</p>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-email">Email*</label>
+          <input type="email" id="contact-email" name="email" placeholder="your.email@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-subject">Subject</label>
+          <select id="contact-subject" name="subject" class="form-select">
+            <option value="">Select a subject</option>
+            <option value="questions-about-circle-theorems">Questions about circle theorems</option>
+            <option value="report-a-problem">Report a problem</option>
+            <option value="suggestion">Suggestion</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message*</label>
+          <textarea id="contact-message" name="message" placeholder="Your message here..." rows="5" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-attachment">Attachment (optional)</label>
+          <div class="file-upload">
+            <input type="file" id="contact-attachment" name="attachment" class="file-input" onchange="updateFileName(this)">
+            <label for="contact-attachment" class="file-label">
+              <span class="file-button">Choose file</span>
+              <span class="file-name">No file chosen</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-terms">
+          <div class="terms-text">
+            <p>We may send you emails to request additional information or provide you with the latest updates.</p>
+            <p>We will reply as soon as possible.</p>
+            <p>We do not share your personal information.</p>
+          </div>
+          <div class="terms-checkbox">
+            <input type="checkbox" id="contact-agree" name="agree" required>
+            <label for="contact-agree">I agree to the terms above*</label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Card Expand Overlay -->
+<div id="card-expand-overlay" class="card-expand-overlay">
+  <button class="card-expand-close" onclick="closeCardExpand()">✕</button>
+  <img class="card-expand-image" src="" alt="Expanded card image">
+</div>
 
 </body>
 </html>
