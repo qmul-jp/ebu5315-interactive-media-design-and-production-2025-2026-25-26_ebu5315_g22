@@ -6,7 +6,174 @@
 <title>GeomCircle GCSE</title>
 
 <link rel="stylesheet" href="style.css">
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3A5795",
+              "soft-blue": "#F0F0FA",
+              "sky-blue": "#E8F4F8",
+              "soft-green": "#E8F5E9",
+              "mint": "#438857",
+              "soft-pink": "#F7EEF2",
+              "on-surface": "#2c2e36",
+              "on-surface-variant": "#595b63",
+              "outline-variant": "#acacb6",
+              "surface-container": "#e7e7f3",
+              "primary-fixed-dim": "#8eaaee",
+              "on-tertiary-container": "#652a67",
+              "error-dim": "#9f0519",
+              "surface-container-low": "#eff0fb",
+              "surface-container-highest": "#dadce9",
+              "surface-bright": "#f6f6ff",
+              "tertiary-fixed": "#fbb0f7",
+              "outline": "#75767f",
+              "on-primary-fixed": "#001e4e",
+              "on-primary-fixed-variant": "#1d3d7a",
+              "on-tertiary-fixed": "#4e1451",
+              "tertiary": "#824482",
+              "tertiary-container": "#fbb0f7",
+              "on-secondary-fixed-variant": "#21683b",
+              "error-container": "#fb5151",
+              "secondary-fixed": "#aaf3b9",
+              "on-secondary": "#cdffd4",
+              "secondary": "#21683b",
+              "background": "#F0F0FA",
+              "on-error": "#ffefee",
+              "error": "#b31b25",
+              "on-secondary-fixed": "#004a23",
+              "inverse-primary": "#9cb8fd",
+              "surface-container-high": "#e0e2ee",
+              "surface-variant": "#dadce9",
+              "secondary-fixed-dim": "#9ce5ac",
+              "tertiary-fixed-dim": "#eca3e8",
+              "surface-tint": "#3A5795",
+              "surface": "#F0F0FA",
+              "surface-dim": "#d2d4e2",
+              "secondary-dim": "#115c30",
+              "tertiary-dim": "#753876",
+              "on-background": "#2c2e36",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#9cb8fd",
+              "primary-container": "#9cb8fd",
+              "inverse-on-surface": "#9b9ca5",
+              "primary-dim": "#304e8b",
+              "inverse-surface": "#0c0e15",
+              "on-secondary-container": "#145e32",
+              "secondary-container": "#aaf3b9",
+              "on-error-container": "#570008",
+              "on-tertiary-fixed-variant": "#703471",
+              "on-primary-container": "#113470",
+              "on-primary": "#ffffff",
+              "on-tertiary": "#ffeef9"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Lexend"],
+              "label": ["Lexend"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            animation: {
+                "slide-in-left": "slideInLeft 0.8s ease-out forwards",
+                "fade-in": "fadeIn 1s ease-out forwards",
+                "pop-in-right": "popInRight 0.8s ease-out 0.2s forwards",
+                "playful-wobble": "wobble 3s ease-in-out infinite",
+            },
+            keyframes: {
+                slideInLeft: {
+                    "0%": { transform: "translateX(-30px)", opacity: "0" },
+                    "100%": { transform: "translateX(0)", opacity: "1" },
+                },
+                fadeIn: {
+                    "0%": { opacity: "0" },
+                    "100%": { opacity: "1" },
+                },
+                popInRight: {
+                    "0%": { transform: "translateX(30px) scale(0.9)", opacity: "0" },
+                    "100%": { transform: "translateX(0) scale(1)", opacity: "1" },
+                },
+                wobble: {
+                    "0%, 100%": { transform: "rotate(0deg) scale(1)" },
+                    "25%": { transform: "rotate(-2deg) scale(1.02)" },
+                    "75%": { transform: "rotate(2deg) scale(1.02)" },
+                }
+            }
+          },
+        },
+      }
+    </script><style>
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(96px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(96px) rotate(-360deg); }
+        }
+        @keyframes orbit2 {
+            from { transform: rotate(120deg) translateX(112px) rotate(-120deg); }
+            to { transform: rotate(480deg) translateX(112px) rotate(-480deg); }
+        }
+        @keyframes orbit3 {
+            from { transform: rotate(240deg) translateX(128px) rotate(-240deg); }
+            to { transform: rotate(600deg) translateX(128px) rotate(-600deg); }
+        }
+        @keyframes orbit4 {
+            from { transform: rotate(60deg) translateX(144px) rotate(-60deg); }
+            to { transform: rotate(420deg) translateX(144px) rotate(-420deg); }
+        }
+        @keyframes orbit5 {
+            from { transform: rotate(300deg) translateX(160px) rotate(-300deg); }
+            to { transform: rotate(660deg) translateX(160px) rotate(-660deg); }
+        }
+        .animate-orbit {
+            animation: orbit 6s linear infinite;
+        }
+        .animate-orbit-2 {
+            animation: orbit2 8s linear infinite;
+        }
+        .animate-orbit-3 {
+            animation: orbit3 5s linear infinite;
+        }
+        .animate-orbit-4 {
+            animation: orbit4 10s linear infinite;
+        }
+        .animate-orbit-5 {
+            animation: orbit5 12s linear infinite;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        /* Game overlay styles */
+        .game-overlay {
+            position: relative;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            background: #F0F0FA;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .game-content {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .geometric-bg {
+            background-image: radial-gradient(circle at 20% 30%, #e7e7f3 0%, transparent 50%),
+                              radial-gradient(circle at 80% 70%, #9cb8fd33 0%, transparent 50%);
+        }
+    </style></head>
 
 <body>
 
@@ -32,6 +199,7 @@
 
   <div class="settings-container">
     <button class="settings-icon" onclick="toggleSettingsMenu()" aria-label="Settings">⚙️</button>
+    <button class="avatar-icon" aria-label="User profile">👤</button>
     <div class="settings-dropdown" id="settingsDropdown">
       <div class="settings-item" onclick="toggleLanguage()">
         <span class="settings-icon">🌐</span>
@@ -60,7 +228,11 @@
 <div class="hero">
 
   <div class="carousel" id="carousel">
-    <div id="slides"></div>
+    <div class="slides-wrapper" id="slides-wrapper"></div>
+    <div class="controls">
+      <button class="control-btn" onclick="prevSlide()">❮</button>
+      <button class="control-btn" onclick="nextSlide()">❯</button>
+    </div>
   </div>
 
   <div class="carousel-progress" id="carouselProgress">
@@ -73,27 +245,145 @@
 
 <div class="ad">
   <h1>Master Circle Geometry <span class="chinese-text">掌握圆的几何学</span><button class="title-audio-icon" onclick="playTitleAudio()" aria-label="播放音频">👂</button></h1>
-  <button onclick="scrollToGrid()">Let's start Learning!</button>
 </div>
 
-<div class="grid" id="grid"></div>
+<div id="grid"></div>
 
-<div class="progress-section">
-  <div class="progress-header">
-    <h2>Now Test Your Knowledge!</h2>
+<!-- GAME OVERLAY SECTION -->
+<section id="game-overlay" class="game-overlay">
+  <div class="game-content">
+    <!-- Game content extracted from provided code -->
+    <div class="relative w-full overflow-hidden py-16 md:py-24 geometric-bg">
+      <!-- Decorative Background Shapes -->
+      <div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary-container opacity-20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-container opacity-10 rounded-full blur-[100px]"></div>
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <!-- Mascot (Left column on desktop) -->
+          <div class="flex flex-col items-center lg:items-center group order-2 lg:order-1">
+            <div class="relative">
+              <!-- Speech Bubble -->
+              <div class="absolute -top-12 left-1/2 lg:left-0 -translate-x-1/2 lg:translate-x-0 glass-effect px-6 py-4 rounded-full shadow-lg border border-white/20 transform -rotate-3 group-hover:rotate-0 transition-transform duration-500 z-20 whitespace-nowrap">
+                <p class="font-headline font-bold text-[#3A5795] text-sm md:text-base leading-tight">
+                  Ready to test your skills in the arena?
+                </p>
+                <!-- Triangle for speech bubble -->
+                <div class="absolute -bottom-2 left-1/2 lg:left-12 -translate-x-1/2 lg:translate-x-0 w-4 h-4 glass-effect border-b border-r border-white/20 transform rotate-45"></div>
+              </div>
+              <!-- Mascot Image Container with wobble animation -->
+              <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden bg-surface-container-lowest border-8 border-white/80 shadow-2xl transition-transform duration-300 flex items-center justify-center animate-playful-wobble">
+                <img alt="The Theorem Battle Mascot" class="w-full h-full object-contain p-4" src="https://lh3.googleusercontent.com/aida/ADBb0uhE198-HFlu4ATJMV5mobSLRj3iKkFj2bQImNoDi76yR8BNZhklkGFOU6Yecdr4RdB8m9MnbhaALAKUnTY1X_t72hBS899mgqFDyyz6qa14uAC1OBGR0_t0FJ5_aatvTFExIlH18ce50nsaJlZE49mmZnZ9TKdiNe7E-dprJIwBE0l5AciiULqdhW83X_c_ei7PKsZ-sb9-d6YnugC6lMTA_pIM-7r_LrARuEWacZpoTRzt-Dq8Jr8w8I5LzB8-vYrI2rGMfe6V3jI">
+              </div>
+            </div>
+          </div>
+          <!-- Right Content: CTA & Headline (Right column on desktop) -->
+          <div class="space-y-10 text-center lg:text-left order-1 lg:order-2">
+            <div class="space-y-6">
+              <span class="font-headline text-[#3A5795]/80 font-bold tracking-widest text-sm uppercase">Level Up Your Knowledge</span>
+              <h2 class="font-headline text-5xl md:text-7xl font-black text-[#3A5795] leading-[1.05] tracking-tight">
+                The <span class="text-primary">Theorem</span> <br/> Battle Arena
+              </h2>
+              <p class="text-3xl md:text-3xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                Transform equations into triumphs. Master the circles through high-stakes challenges and climb the global ranks.
+              </p>
+            </div>
+            <!-- CTA Container -->
+            <div class="flex flex-col sm:flex-row items-center gap-10 justify-center lg:justify-start">
+              <button class="group relative px-12 py-6 bg-[#3A5795] text-white rounded-full font-headline font-bold text-3xl shadow-xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 overflow-hidden">
+                <span class="relative z-10 flex items-center gap-3">
+                  Enter Game Hub
+                  <span class="material-symbols-outlined transition-transform duration-300 group-hover:rotate-12" data-icon="sports_esports">sports_esports</span>
+                </span>
+                <!-- Animated Pulse Layer -->
+                <div class="absolute inset-0 bg-white/10 scale-0 group-hover:scale-150 rounded-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
+              </button>
+              <!-- Fixed Students Section -->
+              <div class="flex items-center gap-4">
+                <div class="flex items-center -space-x-4">
+                  <div class="w-12 h-12 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center text-on-secondary-container text-xs font-bold shadow-sm z-10">12k+</div>
+                  <div class="w-12 h-12 rounded-full border-2 border-white bg-tertiary-container flex items-center justify-center text-on-tertiary-container text-xs font-bold shadow-sm animate-pulse z-0">Live</div>
+                </div>
+                <span class="text-base font-medium text-on-surface-variant whitespace-nowrap">Students currently playing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Decorative Graphic -->
+      <div class="absolute bottom-0 right-0 w-1/3 h-1 bg-gradient-to-l from-primary to-transparent opacity-20"></div>
+    </div>
   </div>
-  <div class="progress-container">
-    <div class="progress-bar"><div class="progress"></div></div>
-    <button class="quiz-btn">Take Quiz</button>
+</section>
+
+<!-- STANDALONE QUIZ COMPONENT -->
+<section id="quiz-section" class="w-full  overflow-hidden relative quiz-full-height quiz-custom-bg">
+<div class="flex flex-row items-center justify-between px-8 md:px-12 py-10 md:py-12 gap-12 quiz-centered-content">
+<!-- Left: Text Content -->
+<div class="flex-1 text-left animate-slide-in-left opacity-0 quiz-left-section">
+<div class="quiz-main-title mb-6">
+  <div class="font-headline text-4xl md:text-5xl font-bold text-on-surface leading-tight tracking-tight">
+    Now Test Your
   </div>
-  <p>60% Completed</p>
+  <div class="mt-4">
+    <span class="inline-block bg-sky-blue px-6 py-2 rounded-xl text-primary shadow-sm transform -rotate-1 border border-primary/10 font-headline text-3xl md:text-4xl font-bold">
+      Knowledge!
+    </span>
+  </div>
 </div>
+<button class="flex items-center gap-2 text-primary/80 hover:text-primary font-medium text-sm transition-colors group review-theorems-btn" onclick="scrollToTheoremsGrid()">
+<span class="material-symbols-outlined text-2xl group-hover:-translate-x-0.5 transition-transform">menu_book</span>
+                Review Theorems
+            </button>
+</div>
+<!-- Center: Orbital Progress Indicator -->
+<div class="flex-shrink-0 relative w-64 h-64 quiz-progress-circle flex items-center justify-center animate-fade-in opacity-0 quiz-center-section">
+<!-- Central Progress Hub -->
+<div class="w-32 h-32 rounded-full bg-white shadow-md z-10 flex flex-col items-center justify-center border border-primary/5">
+<span class="text-primary font-headline font-bold text-2xl">65%</span>
+<span class="text-xs uppercase tracking-wider text-on-surface-variant/70 font-bold">Mastered</span>
+</div>
+<!-- Orbit Path -->
+<!-- Orbit Paths -->
+	<div class="absolute w-48 h-48 rounded-full border border-dashed border-primary/20"></div>
+	<div class="absolute w-56 h-56 rounded-full border border-dashed border-secondary/20"></div>
+	<div class="absolute w-64 h-64 rounded-full border border-dashed border-tertiary/20"></div>
+	<div class="absolute w-72 h-72 rounded-full border border-dashed border-error/20"></div>
+	<div class="absolute w-80 h-80 rounded-full border border-dashed border-primary-fixed/20"></div>
+<!-- Orbiting Planets -->
+<div class="absolute w-12 h-12 rounded-full bg-primary shadow-sm animate-orbit z-20 flex items-center justify-center border border-primary/30">
+<div class="w-3.5 h-3.5 rounded-full bg-white/80"></div>
+</div>
+	<div class="absolute w-10 h-10 rounded-full bg-secondary shadow-sm animate-orbit-2 z-20 flex items-center justify-center border border-secondary/30">
+	<div class="w-3 h-3 rounded-full bg-white/80"></div>
+	</div>
+	<div class="absolute w-9 h-9 rounded-full bg-tertiary shadow-sm animate-orbit-3 z-20 flex items-center justify-center border border-tertiary/30">
+	<div class="w-2.5 h-2.5 rounded-full bg-white/80"></div>
+	</div>
+	<div class="absolute w-8 h-8 rounded-full bg-error shadow-sm animate-orbit-4 z-20 flex items-center justify-center border border-error/30">
+	<div class="w-2 h-2 rounded-full bg-white/80"></div>
+	</div>
+	<div class="absolute w-11 h-11 rounded-full bg-primary-fixed shadow-sm animate-orbit-5 z-20 flex items-center justify-center border border-primary-fixed/30">
+	<div class="w-3 h-3 rounded-full bg-white/80"></div>
+	</div><!-- Background Decorative pulse -->
+<div class="absolute w-48 h-48 rounded-full bg-sky-blue/30 animate-pulse"></div>
+</div>
+<!-- Right: Action Button -->
+<div class="flex-1 flex justify-end animate-pop-in-right opacity-0 quiz-right-section">
+<button class="group flex items-center gap-3 bg-sky-blue hover:bg-white text-primary px-10 py-6 rounded-xl text-3xl font-headline font-bold shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 border border-primary/10">
+                Take Quiz
+                <span class="material-symbols-outlined text-3xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</button>
+</div>
+</div>
+<!-- Subtle Grid Background Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-20" style="background-image: radial-gradient(#3A5795 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
+</section>
 
 <div class="footer">
   <p>If you have any questions, feel free to <button class="contact-btn inline-contact"><span class="contact-icon">✉️</span> Contact us</button></p>
 </div>
 
-<div class="chat-icon" onclick="toggleChat()">?</div>
+<div class="chat-icon" onclick="toggleChat()">🤖</div>
 
 <div class="chatbox" id="chatbox">
   <div class="chat-header">
@@ -119,7 +409,10 @@
     </div>
   </div>
   <div class="chat-input">
-    <input id="chatInput" placeholder="Type your question here...">
+    <div class="input-with-voice">
+      <input id="chatInput" placeholder="Type your question here...">
+      <button type="button" class="voice-input-btn" onclick="startListening(document.getElementById('chatInput'))" title="Voice input">🎤 Voice</button>
+    </div>
     <div class="chat-buttons">
       <button onclick="sendMsg()" class="chat-send">Send</button>
       <button onclick="clearChatInput()" class="chat-clear">Clear</button>
@@ -189,10 +482,10 @@ window.addEventListener('load', function() {
     xlarge: "Extra Large"
   };
   const fontSizeScaleMap = {
-    small: 0.9,
-    medium: 1,
-    large: 1.2,
-    xlarge: 1.4
+    small: 1.1,
+    medium: 1.2,
+    large: 1.4,
+    xlarge: 1.6
   };
   fontSizeValueEl.textContent = fontSizeLabels[fontSize];
   document.documentElement.style.setProperty('--font-scale', fontSizeScaleMap[fontSize]);
@@ -206,15 +499,32 @@ window.addEventListener('load', function() {
       }
     });
   }
+
+  // Initialize file upload texts based on current language
+  updateFileUploadTexts();
 });
 
-/* ===== Carousel（翻书动画 + 自动播放）===== */
+/* ===== Carousel（水平滑动轮播）===== */
 const images=Array.from({length:11},(_,i)=>`images/image${i+1}.png`);
-let index=5,startX=0;
+// 配色.csv中的颜色
+const slideColors = [
+  { bg: '#F0F0FA', text: '#3A5795' }, // 音频概览
+  { bg: '#F5F2E9', text: '#796D4E' }, // 演示文稿（Beta 版）
+  { bg: '#E8F5E9', text: '#438857' }, // 视频概览
+  { bg: '#F7EEF2', text: '#9C5B9B' }, // 思维导图
+  { bg: '#F5F2E9', text: '#796D4E' }, // 报告
+  { bg: '#F7EEF2', text: '#9C5B9B' }, // 闪卡
+  { bg: '#E8F4F8', text: '#3A5795' }, // 测验
+  { bg: '#F7EEF2', text: '#9C5B9B' }, // 信息图（Beta 版）
+  { bg: '#F0F0FA', text: '#3A5795' }  // 数据表格
+];
+let index = 5;
+let isAnimating = false;
 let autoPlay;
+let startX = 0;
 
-const container=document.getElementById("slides");
-const carousel=document.getElementById("carousel");
+const wrapper = document.getElementById("slides-wrapper");
+const carousel = document.getElementById("carousel");
 const carouselProgress = document.getElementById("carouselProgress");
 const progressDotsContainer = carouselProgress.querySelector(".progress-dots");
 
@@ -224,31 +534,14 @@ function setupProgressIndicator() {
   images.forEach((_, i) => {
     const dot = document.createElement("div");
     dot.className = "progress-dot";
-    if (i === index) {
+    // Compare with real index (visual index - 1)
+    if (i === index - 1) {
       dot.classList.add("active");
     }
     dot.dataset.index = i;
     dot.addEventListener("click", () => {
-      // Calculate the difference and slide accordingly
-      const diff = i - index;
-      if (diff !== 0) {
-        // Determine direction based on shortest path in cyclic carousel
-        const total = images.length;
-        const forwardDiff = (i - index + total) % total;
-        const backwardDiff = (index - i + total) % total;
-
-        if (forwardDiff <= backwardDiff) {
-          // Move forward
-          for (let j = 0; j < forwardDiff; j++) {
-            setTimeout(() => slideTo("right"), j * 100);
-          }
-        } else {
-          // Move backward
-          for (let j = 0; j < backwardDiff; j++) {
-            setTimeout(() => slideTo("left"), j * 100);
-          }
-        }
-      }
+      // Convert original index (0-10) to visual index (1-11)
+      goToSlide(i + 1);
     });
     progressDotsContainer.appendChild(dot);
   });
@@ -258,7 +551,10 @@ function setupProgressIndicator() {
 function updateProgressIndicator() {
   const dots = document.querySelectorAll(".progress-dot");
   dots.forEach((dot, i) => {
-    if (i === index) {
+    // i is original index (0-10), compare with visual index - 1
+    const realIndex = index - 1;
+    // Ensure realIndex is within valid range (0-10)
+    if (i === realIndex && realIndex >= 0 && realIndex < images.length) {
       dot.classList.add("active");
     } else {
       dot.classList.remove("active");
@@ -266,89 +562,225 @@ function updateProgressIndicator() {
   });
 }
 
-function render(){
-  container.innerHTML="";
-  const total = images.length;
-  images.forEach((img,i)=>{
-    const d=document.createElement("div");
-    d.className="slide";
+function init() {
+  wrapper.innerHTML = "";
 
-    // Compute cyclic offset
-    let offset = (i - index + total) % total;
-    if (offset > total/2) offset -= total;
+  // Create extended images array: [last, ...original, first] for infinite loop
+  const extendedImages = [
+    images[images.length - 1], // Last image as clone at start
+    ...images,                 // Original images
+    images[0]                  // First image as clone at end
+  ];
 
-    if(offset===0){}
-    else if(offset===-1)d.classList.add("left");
-    else if(offset===1)d.classList.add("right");
-    else d.style.display="none";
+  console.log('Initializing carousel with extended images:', extendedImages.length, 'original:', images.length);
 
-    const imgEl = document.createElement("img");
-    imgEl.src = img;
-    imgEl.alt = `Image ${i+1}`;
-    imgEl.style.width = "100%";
-    imgEl.style.height = "100%";
-    imgEl.style.objectFit = "contain";
-    imgEl.style.borderRadius = "4px";
-    d.appendChild(imgEl);
-    d.addEventListener('click', () => scrollToCard(i));
-    container.appendChild(d);
+  extendedImages.forEach((src, i) => {
+    const div = document.createElement("div");
+    div.className = "slide";
+    div.dataset.index = i;
+    div.dataset.realIndex = i === 0 ? images.length - 1 : (i === extendedImages.length - 1 ? 0 : i - 1);
+
+    // 应用配色.csv中的背景色 - use real index for color
+    const realIndex = parseInt(div.dataset.realIndex);
+    const color = slideColors[realIndex % slideColors.length];
+    div.style.background = color.bg;
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `slide ${realIndex}`;
+    img.style.objectFit = "contain";
+    img.onload = function() {
+      console.log('Image loaded successfully:', src, 'for visual slide', i, 'real index', realIndex);
+    };
+    img.onerror = function() {
+      console.error('Failed to load image:', src, 'for visual slide', i, 'real index', realIndex);
+      // Fallback: show error text
+      this.style.display = 'none';
+      const errorText = document.createElement('div');
+      errorText.textContent = `Image ${realIndex+1} failed to load`;
+      errorText.style.cssText = 'color: red; font-size: 14px; text-align: center; padding: 20px;';
+      div.appendChild(errorText);
+    };
+
+    div.appendChild(img);
+
+    // Click event should use real index
+    div.addEventListener('click', () => scrollToCard(realIndex));
+
+    wrapper.appendChild(div);
+    console.log('Created slide visual:', i, 'real:', realIndex, 'with color', color.bg);
   });
+
+  // Set initial index to 1 (original first slide)
+  index = 1;
+  console.log('Initial index set to:', index, '(real index:', index - 1, ')');
+
+  // Log slide count after creation
+  setTimeout(() => {
+    const slides = document.querySelectorAll('.slide');
+    console.log('Total slides in DOM:', slides.length);
+    slides.forEach((slide, i) => {
+      console.log(`Slide ${i}: offsetWidth=${slide.offsetWidth}, offsetHeight=${slide.offsetHeight}, realIndex=${slide.dataset.realIndex}`);
+    });
+  }, 100);
+
+  update();
+}
+
+function update() {
+  const slides = document.querySelectorAll('.slide');
+  console.log('update called, slides count:', slides.length, 'current index:', index);
+
+  if (slides.length === 0 || slides[0].offsetWidth === 0) {
+    console.log('Slides not yet rendered, retrying...');
+    // Slides not yet rendered, retry after a short delay
+    setTimeout(update, 100);
+    return;
+  }
+
+  console.log('Slide 0 offsetWidth:', slides[0].offsetWidth);
+  console.log('Wrapper offsetWidth:', wrapper.offsetWidth);
+  console.log('Carousel offsetWidth:', carousel.offsetWidth);
+
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+    if (i === index) {
+      console.log('Setting slide', i, 'as active');
+    }
+  });
+
+  const slideWidth = slides[0].offsetWidth + 40; // margin左右各20px
+  // Calculate offset to center the current slide
+  const carouselWidth = carousel.offsetWidth;
+  const slideCenterOffset = (carouselWidth - slideWidth) / 2;
+  const offset = -index * slideWidth + slideCenterOffset;
+
+  console.log('Calculated slideWidth:', slideWidth, 'carouselWidth:', carouselWidth, 'slideCenterOffset:', slideCenterOffset, 'offset:', offset);
+
+  wrapper.style.transform = `translateX(${offset}px)`;
+  console.log('Wrapper transform set to:', wrapper.style.transform);
+
+  // Debug: show slide positions
+  debugSlidePositions(slides, offset, slideWidth);
+
   updateProgressIndicator();
 }
 
-/* 翻书动画 */
-function slideTo(dir){
-  const slides=document.querySelectorAll(".slide");
-
-  slides.forEach(s=>{
-    s.style.transition="0.6s ease";
-
-    // 根据当前状态计算基础transform
-    let baseTransform="translate(-50%,-50%)";
-    if(s.classList.contains("left")){
-      baseTransform="translate(-130%,-50%) scale(0.8)";
-    }else if(s.classList.contains("right")){
-      baseTransform="translate(30%,-50%) scale(0.8)";
-    }
-
-    // 根据方向添加动画
-    if(dir==="left"){
-      s.style.transform=baseTransform+" translateX(200px)";
-    }else{
-      s.style.transform=baseTransform+" translateX(-200px)";
-    }
+function debugSlidePositions(slides, wrapperOffset, slideWidth) {
+  console.log('=== DEBUG: Slide Positions ===');
+  slides.forEach((slide, i) => {
+    const slideLeft = i * slideWidth + wrapperOffset;
+    const slideRight = slideLeft + slideWidth;
+    const carouselLeft = 0;
+    const carouselRight = carousel.offsetWidth;
+    const isVisible = slideRight > carouselLeft && slideLeft < carouselRight;
+    console.log(`Slide ${i}: left=${Math.round(slideLeft)}px, right=${Math.round(slideRight)}px, visible=${isVisible}`);
   });
-
-  setTimeout(()=>{
-    const total = images.length;
-    index += dir==="left"?-1:1;
-    index = (index + total) % total;
-    render();
-  },600);
+  console.log('Carousel: left=0px, right=' + carousel.offsetWidth + 'px');
+  console.log('============================');
 }
 
-/* 拖拽 */
-carousel.onmousedown=e=>startX=e.clientX;
-carousel.onmouseup=e=>{
-  let diff=e.clientX-startX;
-  if(diff>50) slideTo("left");
-  if(diff<-50) slideTo("right");
-};
+function goToSlide(target) {
+  console.log('goToSlide called: target=', target, 'current index=', index);
+  if (isAnimating || target === index) return;
+  isAnimating = true;
+
+  const slides = document.querySelectorAll('.slide');
+  console.log('Total slides found:', slides.length);
+  const current = slides[index];
+  if (!current) {
+    console.error('Current slide not found at index', index);
+    isAnimating = false;
+    return;
+  }
+
+  // Step1: 当前缩小
+  current.classList.remove('active');
+
+  setTimeout(() => {
+    // Step2: 滑动
+    index = target;
+    update();
+
+    setTimeout(() => {
+      // Step3: 放大
+      slides[index].classList.add('active');
+      isAnimating = false;
+    }, 400);
+  }, 200);
+}
+
+function nextSlide() {
+  const totalVisualSlides = images.length + 2; // 13 (clone + 11 originals + clone)
+  let nextIndex = index + 1;
+
+  // If moving from last original slide (index = images.length) to end clone
+  // Jump to first original slide (index = 1)
+  if (nextIndex === totalVisualSlides - 1) { // Reached the end clone (index 12)
+    nextIndex = 1; // Jump to first original (index 1)
+    console.log('Next: reached end clone, jumping to first original', nextIndex);
+  }
+
+  goToSlide(nextIndex);
+}
+
+function prevSlide() {
+  const totalVisualSlides = images.length + 2;
+  let prevIndex = index - 1;
+
+  // If moving from first original slide (index = 1) to start clone
+  // Jump to last original slide (index = images.length)
+  if (prevIndex === 0) { // Reached the start clone (index 0)
+    prevIndex = images.length; // Jump to last original (index 11)
+    console.log('Prev: reached start clone, jumping to last original', prevIndex);
+  }
+
+  goToSlide(prevIndex);
+}
 
 /* 自动播放 */
-function startAuto(){
-  autoPlay=setInterval(()=>slideTo("right"),3000);
+function startAuto() {
+  autoPlay = setInterval(() => {
+    nextSlide();
+  }, 4000);
 }
-function stopAuto(){
+
+function stopAuto() {
   clearInterval(autoPlay);
 }
 
-carousel.onmouseenter=stopAuto;
-carousel.onmouseleave=startAuto;
+carousel.onmouseenter = stopAuto;
+carousel.onmouseleave = startAuto;
 
-setupProgressIndicator();
-render();
-startAuto();
+/* 触屏支持 */
+wrapper.addEventListener('touchstart', e => {
+  startX = e.touches[0].clientX;
+});
+
+wrapper.addEventListener('touchend', e => {
+  let diff = e.changedTouches[0].clientX - startX;
+  if (diff > 50) prevSlide();
+  if (diff < -50) nextSlide();
+});
+
+/* 鼠标拖拽支持 */
+wrapper.addEventListener('mousedown', e => {
+  startX = e.clientX;
+});
+
+wrapper.addEventListener('mouseup', e => {
+  let diff = e.clientX - startX;
+  if (diff > 50) prevSlide();
+  if (diff < -50) nextSlide();
+});
+
+/* 键盘支持 */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
+});
+
+// 初始化在 window.load 事件中完成（见下方）
 
 /* ===== 卡片 ===== */
 const topicsEN=[
@@ -692,6 +1124,19 @@ function toggleLanguage() {
   const languageValueEl = document.getElementById("languageValue");
   languageValueEl.textContent = currentLang === "EN" ? "English" : "中文";
   createCards();
+
+  // Update voice button texts
+  const voiceButtons = document.querySelectorAll('.voice-input-btn');
+  voiceButtons.forEach(button => {
+    if (button.classList.contains('listening')) {
+      button.innerHTML = currentLang === 'EN' ? '🔴 Listening' : '🔴 聆听中';
+    } else {
+      button.innerHTML = currentLang === 'EN' ? '🎤 Voice' : '🎤 语音';
+    }
+  });
+
+  // Update file upload texts
+  updateFileUploadTexts();
 }
 
 function toggleSettingsMenu() {
@@ -759,6 +1204,18 @@ function applyDeviceMode() {
   document.body.classList.add("device-mode-" + deviceMode);
   // Apply card colors based on current mode
   applyCardColors();
+  // Update circular progress colors if progress section exists
+  const circularProgress = document.querySelector('.circular-progress');
+  if (circularProgress) {
+    // Get current percentage from text or default to 60
+    const progressValue = document.querySelector('.circular-progress-value');
+    let percent = 60;
+    if (progressValue && progressValue.textContent) {
+      const match = progressValue.textContent.match(/(\d+)%/);
+      if (match) percent = parseInt(match[1]);
+    }
+    updateCircularProgress(percent);
+  }
 }
 
 function applyVoiceMode() {
@@ -769,6 +1226,13 @@ function applyVoiceMode() {
 
 function scrollToGrid(){
   window.scrollTo({top:window.innerHeight,behavior:"smooth"});
+}
+
+function scrollToTheoremsGrid(){
+  const grid = document.getElementById('grid');
+  if (grid) {
+    grid.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
 }
 
 /* ===== Chat Icon Dragging ===== */
@@ -907,35 +1371,59 @@ function handleContactFormSubmit(event) {
 
   // 验证必填字段
   if (!email || !message) {
-    alert('Please fill in all required fields (marked with *).');
+    alert(currentLang === 'EN' ? 'Please fill in all required fields (marked with *).' : '请填写所有必填字段（标有*的）。');
     return;
   }
 
   // 验证邮箱格式
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    alert('Please enter a valid email address.');
+    alert(currentLang === 'EN' ? 'Please enter a valid email address.' : '请输入有效的电子邮件地址。');
     return;
   }
 
   // 验证同意条款
   if (!agree) {
-    alert('Please agree to the terms before sending your message.');
+    alert(currentLang === 'EN' ? 'Please agree to the terms before sending your message.' : '发送消息前请同意条款。');
     return;
   }
 
   // 这里可以添加实际的表单提交逻辑（例如发送到服务器）
   // 暂时显示成功消息
-  alert('Thank you for your message! We will get back to you soon.');
+  alert(currentLang === 'EN' ? 'Thank you for your message! We will get back to you soon.' : '感谢您的留言！我们会尽快回复您。');
 
   // 重置表单并关闭侧边栏
   form.reset();
   // 重置文件显示名称
   const fileNameSpan = document.querySelector('.file-name');
   if (fileNameSpan) {
-    fileNameSpan.textContent = 'No file chosen';
+    fileNameSpan.textContent = currentLang === 'EN' ? 'No file chosen' : '未选择文件';
   }
   closeContactSidebar();
+}
+
+// 更新文件上传文本
+function updateFileUploadTexts() {
+  const fileButtons = document.querySelectorAll('.file-button');
+  const fileNames = document.querySelectorAll('.file-name');
+
+  fileButtons.forEach(button => {
+    button.textContent = currentLang === 'EN' ? 'Choose file' : '选择文件';
+  });
+
+  fileNames.forEach(span => {
+    // 只更新没有选择文件的情况
+    if (span.textContent === 'No file chosen' || span.textContent === '未选择文件' ||
+        span.textContent === 'Choose file' || span.textContent === '选择文件') {
+      span.textContent = currentLang === 'EN' ? 'No file chosen' : '未选择文件';
+    }
+  });
+
+  // 更新附件标签
+  const attachmentLabel = document.querySelector('label[for="contact-attachment"]');
+  if (attachmentLabel) {
+    attachmentLabel.textContent = currentLang === 'EN' ? 'Attachment (optional)' : '附件（可选）';
+  }
 }
 
 // 文件上传显示文件名
@@ -944,9 +1432,352 @@ function updateFileName(input) {
   if (input.files && input.files.length > 0) {
     fileNameSpan.textContent = input.files[0].name;
   } else {
-    fileNameSpan.textContent = 'No file chosen';
+    fileNameSpan.textContent = currentLang === 'EN' ? 'No file chosen' : '未选择文件';
   }
 }
+
+/* ===== Scroll-triggered animations for progress section ===== */
+function setupProgressAnimations() {
+  const progressSection = document.querySelector('.progress-section');
+  const progressTitle = document.querySelector('.progress-title');
+  const circularProgress = document.querySelector('.circular-progress');
+  const quizBtn = document.querySelector('.quiz-btn.slide-in-right');
+  const progressText = document.querySelector('.progress-text');
+
+  if (!progressSection) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Add animate class to each element with delays
+        progressTitle.classList.add('animate');
+        circularProgress.classList.add('animate');
+        quizBtn.classList.add('animate');
+        progressText.classList.add('animate');
+        // Update circular progress gradient based on percentage
+        updateCircularProgress(60); // 60% completed
+      } else {
+        // Optional: remove classes when out of view
+        // progressTitle.classList.remove('animate');
+        // circularProgress.classList.remove('animate');
+        // quizBtn.classList.remove('animate');
+        // progressText.classList.remove('animate');
+      }
+    });
+  }, {
+    threshold: 0.5 // Trigger when 50% of the section is visible
+  });
+
+  observer.observe(progressSection);
+}
+
+function updateCircularProgress(percent) {
+  const circularProgress = document.querySelector('.circular-progress');
+  const progressValue = document.querySelector('.circular-progress-value');
+  const progressText = document.querySelector('.progress-text');
+  if (!circularProgress || !progressValue || !progressText) return;
+
+  // Determine colors based on current device mode
+  let fillColor, bgColor, innerBgColor, textColor;
+  if (deviceMode === 'night') {
+    fillColor = '#f1f5f9';
+    bgColor = '#475569';
+    innerBgColor = '#334155';
+    textColor = '#f1f5f9';
+  } else if (deviceMode === 'eye-care') {
+    fillColor = '#14532d';
+    bgColor = '#bbf7d0';
+    innerBgColor = '#dcfce7';
+    textColor = '#14532d';
+  } else {
+    // day mode
+    fillColor = '#1e293b';
+    bgColor = '#cbd5e1';
+    innerBgColor = 'white';
+    textColor = '#1e293b';
+  }
+
+  // Update conic-gradient background
+  circularProgress.style.background = `conic-gradient(${fillColor} ${percent}%, ${bgColor} 0)`;
+  // Update inner circle background
+  const inner = circularProgress.querySelector('.circular-progress-inner');
+  if (inner) inner.style.backgroundColor = innerBgColor;
+  // Update percentage text color
+  progressValue.style.color = textColor;
+  // Update percentage text inside circle
+  progressValue.textContent = `${percent}%`;
+  // Update completion text below
+  progressText.textContent = `${percent}% Completed`;
+}
+
+/* ===== Game Overlay Scroll Trigger ===== */
+
+// Initialize progress animations and damped scroll effect when page loads
+window.addEventListener('load', function() {
+  setupProgressAnimations();
+
+  // Initialize carousel after layout is complete
+  setupProgressIndicator();
+  init();
+  startAuto();
+
+  // Recalculate carousel position on window resize
+  let resizeTimeout;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(function() {
+      if (wrapper && wrapper.children.length > 0) {
+        update();
+      }
+    }, 250);
+  });
+
+  /* ===== Damped Scroll Effect ===== */
+  // Delay initialization to ensure layout is complete
+  setTimeout(function() {
+    const grid = document.getElementById('grid');
+    const gameOverlay = document.getElementById('game-overlay');
+    const quizSection = document.getElementById('quiz-section');
+    const footer = document.querySelector('.footer');
+
+    if (!grid || !gameOverlay || !quizSection || !footer) {
+      console.log('Damped scroll: Required elements not found');
+      return;
+    }
+
+    // Check if elements have valid height
+    if (grid.offsetHeight === 0 || gameOverlay.offsetHeight === 0 || quizSection.offsetHeight === 0 || footer.offsetHeight === 0) {
+      console.log('Damped scroll: Some elements have zero height', {
+        grid: grid.offsetHeight,
+        gameOverlay: gameOverlay.offsetHeight,
+        quizSection: quizSection.offsetHeight,
+        footer: footer.offsetHeight
+      });
+      return;
+    }
+
+    // Calculate element positions
+    function getElementTop(el) {
+      return el.getBoundingClientRect().top + window.pageYOffset;
+    }
+
+    const gridTop = getElementTop(grid);
+    const gridHeight = grid.offsetHeight;
+    const gridBottom = gridTop + gridHeight;
+    const gameOverlayTop = getElementTop(gameOverlay);
+    const gameOverlayHeight = gameOverlay.offsetHeight;
+    const gameOverlayCenter = gameOverlayTop + gameOverlayHeight / 2;
+    const quizTop = getElementTop(quizSection);
+    const quizHeight = quizSection.offsetHeight;
+    const quizCenter = quizTop + quizHeight / 2;
+    const footerTop = getElementTop(footer);
+    const footerHeight = footer.offsetHeight;
+    const footerBottom = footerTop + footerHeight;
+
+    console.log('Damped scroll initialized', {
+      gridTop, gridBottom, gridHeight,
+      gameOverlayTop, gameOverlayCenter, gameOverlayHeight,
+      quizTop, quizCenter, quizHeight,
+      footerTop, footerBottom, footerHeight
+    });
+
+    let isScrolling = false;
+    let scrollTimeout = null;
+
+    function scrollToPosition(position) {
+      isScrolling = true;
+      window.scrollTo({
+        top: position,
+        behavior: 'smooth'
+      });
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        isScrolling = false;
+      }, 500);
+    }
+
+    window.addEventListener('wheel', function(e) {
+      if (isScrolling) {
+        e.preventDefault();
+        return;
+      }
+
+      const currentScroll = window.pageYOffset + window.innerHeight / 2;
+      const delta = e.deltaY;
+
+      // Determine current section
+      if (currentScroll >= gridTop && currentScroll < gridBottom) {
+        // Inside grid section
+        if (delta > 0 && currentScroll > gridBottom - window.innerHeight * 0.2) {
+          // Scrolling down near bottom of grid
+          e.preventDefault();
+          console.log('Grid bottom -> Game overlay');
+          scrollToPosition(gameOverlayTop - 60);
+        }
+      } else if (currentScroll >= gameOverlayTop && currentScroll < gameOverlayTop + gameOverlayHeight) {
+        // Inside game overlay section
+        if (delta > 0 && currentScroll > gameOverlayTop + gameOverlayHeight - window.innerHeight * 0.2) {
+          // Scrolling down near bottom of game overlay
+          e.preventDefault();
+          console.log('Game overlay bottom -> Quiz');
+          scrollToPosition(quizTop - 60);
+        } else if (delta < 0 && currentScroll < gameOverlayTop + window.innerHeight * 0.2) {
+          // Scrolling up near top of game overlay
+          e.preventDefault();
+          console.log('Game overlay top -> Grid');
+          scrollToPosition(gridBottom - window.innerHeight / 2);
+        }
+      } else if (currentScroll >= quizTop && currentScroll < quizTop + quizHeight) {
+        // Inside quiz section
+        if (delta < 0 && currentScroll < quizTop + window.innerHeight * 0.2) {
+          // Scrolling up near top of quiz
+          e.preventDefault();
+          console.log('Quiz top -> Game overlay');
+          scrollToPosition(gameOverlayTop - 60);
+        } else if (delta > 0 && currentScroll > quizTop + quizHeight - window.innerHeight * 0.2) {
+          // Scrolling down near bottom of quiz
+          e.preventDefault();
+          console.log('Quiz bottom -> Footer');
+          scrollToPosition(footerTop - 60);
+        }
+      } else if (currentScroll >= footerTop && currentScroll < footerBottom) {
+        // Inside footer section
+        if (delta < 0 && currentScroll < footerTop + window.innerHeight * 0.2) {
+          // Scrolling up near top of footer
+          e.preventDefault();
+          console.log('Footer top -> Quiz');
+          scrollToPosition(quizTop - 60);
+        }
+      }
+    }, { passive: false });
+  }, 1000); // Wait 1 second for layout to stabilize
+
+  // Add additional orbiting planets to quiz progress circle
+  function addOrbitingPlanets() {
+    const quizProgressCircle = document.querySelector('.quiz-progress-circle');
+    if (!quizProgressCircle) return;
+
+    // Define planet configurations
+    const planets = [
+      { size: 'w-10 h-10', color: 'bg-primary', border: 'border-primary/30', innerSize: 'w-3 h-3', innerColor: 'bg-white/80', animationClass: 'animate-orbit-2' },
+      { size: 'w-8 h-8', color: 'bg-tertiary', border: 'border-tertiary/30', innerSize: 'w-2.5 h-2.5', innerColor: 'bg-white/80', animationClass: 'animate-orbit-3' },
+      { size: 'w-9 h-9', color: 'bg-secondary', border: 'border-secondary/30', innerSize: 'w-2.5 h-2.5', innerColor: 'bg-white/80', animationClass: 'animate-orbit-4' }
+    ];
+
+    planets.forEach(planet => {
+      const planetEl = document.createElement('div');
+      planetEl.className = `absolute ${planet.size} rounded-full ${planet.color} shadow-sm ${planet.animationClass} z-20 flex items-center justify-center ${planet.border}`;
+      planetEl.innerHTML = `<div class="${planet.innerSize} rounded-full ${planet.innerColor}"></div>`;
+      quizProgressCircle.appendChild(planetEl);
+    });
+  }
+
+  // addOrbitingPlanets(); // Disabled, planets are now added in HTML
+});
+
+/* ===== Speech Recognition ===== */
+let recognition = null;
+let isListening = false;
+let currentListeningField = null;
+
+function initSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    console.log('Speech recognition not supported in this browser');
+    return false;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = currentLang === 'EN' ? 'en-US' : 'zh-CN';
+
+  recognition.onresult = function(event) {
+    const transcript = event.results[0][0].transcript;
+    if (currentListeningField) {
+      if (currentListeningField.tagName === 'TEXTAREA' || currentListeningField.tagName === 'INPUT') {
+        const currentValue = currentListeningField.value;
+        currentListeningField.value = currentValue + (currentValue ? ' ' : '') + transcript;
+        // Trigger input event to update any listeners
+        currentListeningField.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    stopListening();
+  };
+
+  recognition.onerror = function(event) {
+    console.log('Speech recognition error:', event.error);
+    stopListening();
+  };
+
+  recognition.onend = function() {
+    isListening = false;
+    if (currentListeningField) {
+      const button = currentListeningField.closest('.form-group.message-group, .input-with-voice').querySelector('.voice-input-btn');
+      if (button) {
+        button.classList.remove('listening');
+        button.innerHTML = currentLang === 'EN' ? '🎤 Voice' : '🎤 语音';
+      }
+    }
+    currentListeningField = null;
+  };
+
+  return true;
+}
+
+function startListening(field) {
+  if (!recognition && !initSpeechRecognition()) {
+    alert(currentLang === 'EN' ? 'Speech recognition is not supported in your browser. Please try Chrome or Edge.' : '您的浏览器不支持语音识别功能。请尝试使用Chrome或Edge浏览器。');
+    return;
+  }
+
+  if (isListening) {
+    stopListening();
+    return;
+  }
+
+  try {
+    recognition.lang = currentLang === 'EN' ? 'en-US' : 'zh-CN';
+    recognition.start();
+    isListening = true;
+    currentListeningField = field;
+
+    const button = field.closest('.form-group.message-group, .input-with-voice').querySelector('.voice-input-btn');
+    if (button) {
+      button.classList.add('listening');
+      button.innerHTML = currentLang === 'EN' ? '🔴 Listening' : '🔴 聆听中';
+    }
+  } catch (error) {
+    console.log('Error starting speech recognition:', error);
+    isListening = false;
+    currentListeningField = null;
+  }
+}
+
+function stopListening() {
+  if (recognition && isListening) {
+    try {
+      recognition.stop();
+    } catch (error) {
+      // Ignore errors when stopping
+    }
+    isListening = false;
+  }
+
+  if (currentListeningField) {
+    const button = currentListeningField.closest('.form-group.message-group, .input-with-voice').querySelector('.voice-input-btn');
+    if (button) {
+      button.classList.remove('listening');
+      button.innerHTML = currentLang === 'EN' ? '🎤 Voice' : '🎤 语音';
+    }
+    currentListeningField = null;
+  }
+}
+
+// Initialize speech recognition when page loads
+window.addEventListener('load', function() {
+  initSpeechRecognition();
+});
 
 </script>
 
@@ -980,9 +1811,12 @@ function updateFileName(input) {
           </select>
         </div>
 
-        <div class="form-group">
+        <div class="form-group message-group">
           <label for="contact-message">Message*</label>
           <textarea id="contact-message" name="message" placeholder="Your message here..." rows="5" required></textarea>
+          <div class="voice-input-bar">
+            <button type="button" class="voice-input-btn" onclick="startListening(document.getElementById('contact-message'))" title="Voice input">🎤 Voice</button>
+          </div>
         </div>
 
         <div class="form-group">
@@ -1019,6 +1853,7 @@ function updateFileName(input) {
   <button class="card-expand-close" onclick="closeCardExpand()">✕</button>
   <img class="card-expand-image" src="" alt="Expanded card image">
 </div>
+
 
 </body>
 </html>
