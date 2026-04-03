@@ -1,0 +1,136 @@
+# 1. 切线与半径垂直定理：A tangent and a radius meet at 90 degree
+# 已知：直线l是圆O的切线，切点为P，OP为半径
+# 结论：l ⊥ OP，即∠OPL = 90°
+def tangent_radius_perpendicular(circle_center, tangent_point, tangent_line):
+    radius_vector = (tangent_point[0]-circle_center[0], tangent_point[1]-circle_center[1])
+    tangent_direction = (tangent_line[1][0]-tangent_line[0][0], tangent_line[1][1]-tangent_line[0][1])
+    return (radius_vector[0]*tangent_direction[0] + radius_vector[1]*tangent_direction[1]) == 0
+
+# 2. 两半径构成等腰三角形定理：Two radii form an isosceles triangle
+# 已知：O为圆心，A、B为圆上两点，OA、OB为半径
+# 结论：OA = OB → △OAB为等腰三角形
+def two_radii_isosceles(circle_center, point_a, point_b):
+    oa = ((point_a[0]-circle_center[0])**2 + (point_a[1]-circle_center[1])**2)**0.5
+    ob = ((point_b[0]-circle_center[0])**2 + (point_b[1]-circle_center[1])**2)**0.5
+    return abs(oa - ob) < 1e-9  # 浮点精度判断
+
+
+
+# 3. 弦的垂直平分线过圆心定理：The perpendicular bisector of a chord passes through the center of #the circle 
+# 已知：AB为圆O的弦，M为AB中点，l为AB的垂直平分线
+# 结论：O在l上
+def perpendicular_bisector_passes_center(circle_center, chord_start, chord_end):
+    midpoint = ((chord_start[0]+chord_end[0])/2, (chord_start[1]+chord_end[1])/2)
+    chord_slope = (chord_end[1]-chord_start[1])/(chord_end[0]-chord_start[0]+1e-9)
+    bisector_slope = -1/(chord_slope+1e-9)
+    # 验证圆心在垂直平分线上
+    return abs((circle_center[1]-midpoint[1]) - bisector_slope*(circle_center[0]-midpoint[0])) < 1e-9
+
+
+# 4. 圆心角是圆周角的两倍定理：The angle at the center of a circle is twice the angle at the #circumference
+# 已知：A、B为圆上两点，O为圆心，C为圆上异于A、B的点
+# 结论：∠AOB = 2∠ACB
+def central_angle_twice_circumferential(center, a, b, c):
+    def angle(p1, p2, p3):
+        v1 = (p1[0]-p2[0], p1[1]-p2[1])
+        v2 = (p3[0]-p2[0], p3[1]-p2[1])
+        dot = v1[0]*v2[0] + v1[1]*v2[1]
+        cross = v1[0]*v2[1] - v1[1]*v2[0]
+        return math.atan2(cross, dot)
+    central = angle(a, center, b)
+    circum = angle(a, c, b)
+    return abs(central - 2*circum) < 1e-9 or abs(central - 2*(circum + math.pi)) < 1e-9
+
+
+# 5. 半圆所对圆周角为90度定理：The angle in a semicircle is 90 degree
+# 已知：AB为圆O的直径，C为圆上异于A、B的点
+# 结论：∠ACB = 90°
+def angle_in_semicircle_is_right(a, b, c):
+    ab = (b[0]-a[0], b[1]-a[1])
+    ac = (c[0]-a[0], c[1]-a[1])
+    bc = (c[0]-b[0], c[1]-b[1])
+    return abs(ac[0]*bc[0] + ac[1]*bc[1]) < 1e-9  # 向量点积为0 → 垂直
+
+
+
+# 6. 同弧所对圆周角相等定理：Angles in the same segment are equal
+# 已知：A、B为圆上两点，C、D为圆上同一段弧上的点
+# 结论：∠ACB = ∠ADB
+def angles_in_same_segment_equal(a, b, c, d):
+    def angle(p1, p2, p3):
+        v1 = (p1[0]-p2[0], p1[1]-p2[1])
+        v2 = (p3[0]-p2[0], p3[1]-p2[1])
+        dot = v1[0]*v2[0] + v1[1]*v2[1]
+        cross = v1[0]*v2[1] - v1[1]*v2[0]
+        return math.atan2(cross, dot)
+    return abs(angle(a,c,b) - angle(a,d,b)) < 1e-9
+
+
+# 7. 圆内接四边形对角互补定理：Opposite angles in a cyclic quadrilateral add up to 180 degree 
+# 已知：四边形ABCD内接于圆O
+# 结论：∠A + ∠C = 180°，∠B + ∠D = 180°
+def cyclic_quadrilateral_opposite_angles_supplementary(a, b, c, d):
+    def angle(p1, p2, p3):
+        v1 = (p1[0]-p2[0], p1[1]-p2[1])
+        v2 = (p3[0]-p2[0], p3[1]-p2[1])
+        dot = v1[0]*v2[0] + v1[1]*v2[1]
+        cross = v1[0]*v2[1] - v1[1]*v2[0]
+        return math.atan2(cross, dot)
+    angle_a = angle(b, a, d)
+    angle_c = angle(b, c, d)
+    angle_b = angle(a, b, c)
+    angle_d = angle(a, d, c)
+    return (abs(angle_a + angle_c - math.pi) < 1e-9 and
+            abs(angle_b + angle_d - math.pi) < 1e-9)
+
+
+# 8.同一点引圆的两条切线长度相等定理： Tangents from the same point are the same length
+# 已知：P为圆外一点，PA、PB为圆的切线，A、B为切点
+# 结论：PA = PB
+def tangents_from_same_point_equal(center, external_point, tangent_point1, tangent_point2):
+    pa = ((tangent_point1[0]-external_point[0])**2 + (tangent_point1[1]-external_point[1])**2)**0.5
+    pb = ((tangent_point2[0]-external_point[0])**2 + (tangent_point2[1]-external_point[1])**2)**0.5
+    return abs(pa - pb) < 1e-9
+
+
+# 9. 弦切角定理：The alternate segment theorem
+# 已知：直线l为圆O的切线，切点为P，PQ为弦，R为圆上异于P、Q的点
+# 结论：切线l与PQ的夹角 = ∠PRQ
+def alternate_segment_theorem(tangent_line, chord_start, chord_end, circle_point):
+    def angle_between_lines(line1, line2):
+        v1 = (line1[1][0]-line1[0][0], line1[1][1]-line1[0][1])
+        v2 = (line2[1][0]-line2[0][0], line2[1][1]-line2[0][1])
+        dot = v1[0]*v2[0] + v1[1]*v2[1]
+        cross = v1[0]*v2[1] - v1[1]*v2[0]
+        return abs(math.atan2(cross, dot))
+    tangent_chord_angle = angle_between_lines(tangent_line, (chord_start, chord_end))
+    circum_angle = angle_between_lines((chord_start, circle_point), (circle_point, chord_end))
+    return abs(tangent_chord_angle - circum_angle) < 1e-9
+
+# 10. 圆面积与圆周长公式：Area and circumference of circles 
+import math
+def circle_area(radius):
+    return math.pi * radius ** 2
+
+import math
+def circle_circumference(radius=None, diameter=None):
+    if radius is not None:
+        return 2 * math.pi * radius
+    elif diameter is not None:
+        return math.pi * diameter
+
+# 11. 扇形面积与弧长、弓形面积公式：Areas of Sectors and Segments 
+import math
+def sector_area(angle_deg, radius):
+    return (angle_deg / 360) * math.pi * radius ** 2
+
+import math
+def arc_length(angle_deg, radius):
+    return (angle_deg / 360) * 2 * math.pi * radius
+
+import math
+def segment_area(angle_deg, radius):
+    sector = sector_area(angle_deg, radius)
+    triangle = 0.5 * radius ** 2 * math.sin(math.radians(angle_deg))
+    return sector - triangle
+
