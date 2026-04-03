@@ -121,6 +121,14 @@ body[data-page="potion"] .speech {
   object-fit: contain;
 }
 
+body[data-page="tangent"] .monster img,
+body[data-page="engine"] .monster img,
+body[data-page="potion"] .monster img {
+  animation: game-character-sway 4.8s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
 .monster.lobby-monster img {
   width: 100%;
   max-width: 360px;
@@ -404,22 +412,49 @@ body[data-page="potion"] .engine-rules-list .rule-card-toggle {
   padding: 0 24px 10px;
   border: 0;
   border-radius: 18px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.72);
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: default;
   overflow: hidden;
   box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow:
     0 16px 24px rgba(45, 64, 48, 0.11),
     0 4px 10px rgba(220, 224, 216, 0.42),
     0 -12px 18px rgba(26, 36, 29, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  clip-path: polygon(0% 0, 100% 0, 93% 100%, 7% 100%);
-  transform: perspective(1400px) rotateX(18deg);
+  clip-path: none;
+  transform: none;
   transform-origin: center top;
   transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.engine-rules-list .rule-card:nth-child(1) .rule-card-toggle {
+  background: #cad8e5f0;
+}
+.engine-rules-list .rule-card:nth-child(2) .rule-card-toggle {
+  background: #f5ddd0f0;
+}
+.engine-rules-list .rule-card:nth-child(3) .rule-card-toggle {
+  background: #e8e5edf0;
+}
+.engine-rules-list .rule-card:nth-child(4) .rule-card-toggle {
+  background: #f8ebddf0;
+}
+.engine-rules-list .rule-card:nth-child(5) .rule-card-toggle {
+  background: #f8f1e8f2;
+}
+.engine-rules-list .rule-card:nth-child(6) .rule-card-toggle {
+  background: #fafbf8f2;
+}
+.engine-rules-list .rule-card:nth-child(7) .rule-card-toggle {
+  background: #f5ddd0f0;
+}
+.engine-rules-list .rule-card:nth-child(8) .rule-card-toggle {
+  background: #e8e5edf0;
 }
 
 body[data-page="tangent"] .engine-rules-list .rule-card-toggle::before,
@@ -448,7 +483,7 @@ body[data-page="engine"] .engine-rules-list .rule-card-body,
 body[data-page="potion"] .engine-rules-list .rule-card-body {
   position: relative;
   display: block;
-  margin-top: -16px;
+  margin-top: -8px;
   line-height: 1.4;
   white-space: normal;
   word-break: break-word;
@@ -472,7 +507,7 @@ body[data-page="engine"] .engine-rules-list .rule-card:hover .rule-card-toggle,
 body[data-page="engine"] .engine-rules-list .rule-card:focus-within .rule-card-toggle,
 body[data-page="potion"] .engine-rules-list .rule-card:hover .rule-card-toggle,
 body[data-page="potion"] .engine-rules-list .rule-card:focus-within .rule-card-toggle {
-  transform: perspective(1400px) rotateX(14deg) translateY(-1px);
+  transform: translateY(-1px);
   box-shadow:
     0 18px 28px rgba(45, 64, 48, 0.14),
     0 5px 12px rgba(220, 224, 216, 0.45),
@@ -957,7 +992,7 @@ body[data-page="tangent"] .center-controls {
 .intro-overlay {
   position: fixed;
   inset: 0;
-  z-index: 160;
+  z-index: 10000;
   background: var(--overlay-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -982,6 +1017,14 @@ body[data-page="tangent"] .center-controls {
   height: 100%;
   object-fit: contain;
   object-position: left bottom;
+}
+
+body[data-page="tangent"] .intro-monster img,
+body[data-page="engine"] .intro-monster img,
+body[data-page="potion"] .intro-monster img {
+  animation: game-character-sway 5.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
 }
 
 .intro-card {
@@ -1400,7 +1443,10 @@ body[data-page="engine"] .game-box {
   .screen-grid.lobby-layout { grid-template-columns: 1fr; height: auto; }
   .left-panel, .right-panel { padding: 0; }
   #lobbyCards { grid-template-columns: 1fr; padding-left: 10px; }
-  .rules-card { max-height: 220px; }
+  .rules-card { max-height: none; }
+  body[data-page="tangent"] .right-panel,
+  body[data-page="engine"] .right-panel,
+  body[data-page="potion"] .right-panel { padding-bottom: 72px; }
   .monster.lobby-monster img { max-height: 260px; }
   body[data-page="tangent"] #ctrlStep1,
   body[data-page="tangent"] #ctrlStep2,
@@ -1535,6 +1581,13 @@ body[data-page="engine"] .game-box {
   }
 }
 
+@keyframes game-character-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  50% { transform: rotate(0.8deg); }
+  75% { transform: rotate(2deg); }
+}
+
 body[data-page="engine"] #ctrl1,
 body[data-page="engine"] #ctrl2,
 body[data-page="engine"] #ctrl3,
@@ -1579,6 +1632,9 @@ body[data-page="engine"] .info-strip {
 }
 
 /* Unified blue-tint lobby background based on a game section */
+body[data-page="tangent"] .screen,
+body[data-page="engine"] .screen,
+body[data-page="potion"] .screen,
 body[data-page="lobby"] .screen {
   position: relative;
   isolation: isolate;
@@ -1591,21 +1647,39 @@ body[data-page="lobby"] .screen {
     linear-gradient(180deg, #f0f0fa 0%, #eef2fb 100%);
 }
 
+body[data-page="tangent"] .screen::before,
+body[data-page="engine"] .screen::before,
+body[data-page="potion"] .screen::before,
 body[data-page="lobby"] .screen::before {
   content: "";
   position: absolute;
-  inset: -8%;
+  inset: -2%;
   background:
-    radial-gradient(circle at 18% 32%, rgba(231, 231, 243, 0.92) 0%, transparent 34%),
-    radial-gradient(circle at 76% 70%, rgba(156, 184, 253, 0.24) 0%, transparent 30%),
-    radial-gradient(circle at 62% 18%, rgba(255,255,255,0.82) 0%, transparent 24%),
-    radial-gradient(circle at 90% 12%, rgba(208, 235, 244, 0.46) 0%, transparent 20%);
-  filter: blur(46px);
-  opacity: 0.95;
+    radial-gradient(circle at var(--ambient-a-x, 26%) var(--ambient-a-y, 34%), rgba(150, 212, 171, 0.36) 0%, transparent 10%);
+  filter: blur(28px);
+  opacity: 0.92;
   pointer-events: none;
   z-index: 0;
 }
 
+body[data-page="tangent"] .screen::after,
+body[data-page="engine"] .screen::after,
+body[data-page="potion"] .screen::after,
+body[data-page="lobby"] .screen::after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(circle at var(--ambient-b-x, 72%) var(--ambient-b-y, 62%), rgba(190, 171, 232, 0.34) 0%, transparent 10%);
+  filter: blur(24px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body[data-page="tangent"] .screen-grid,
+body[data-page="engine"] .screen-grid,
+body[data-page="potion"] .screen-grid,
 body[data-page="lobby"] .left-panel,
 body[data-page="lobby"] .center-stage {
   position: relative;

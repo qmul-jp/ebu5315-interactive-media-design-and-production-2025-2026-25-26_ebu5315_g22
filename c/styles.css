@@ -2462,9 +2462,15 @@ body.dark-mode .zoom-clone {
   }
 }
 
-/* Unified blue-tint quiz entry background based on a game section */
-#quizEntryPage {
+/* Unified blue-tint page background based on the lobby/game section */
+#quizEntryPage,
+#topicPage,
+#quizPage,
+#completePage,
+#errorPage,
+#retryPage {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background:
     radial-gradient(circle at 20% 30%, #e7e7f3 0%, transparent 50%),
@@ -2474,17 +2480,36 @@ body.dark-mode .zoom-clone {
     linear-gradient(180deg, #f0f0fa 0%, #eef2fb 100%);
 }
 
-#quizEntryPage::before {
+#quizEntryPage::before,
+#topicPage::before,
+#quizPage::before,
+#completePage::before,
+#errorPage::before,
+#retryPage::before {
   content: "";
   position: absolute;
-  inset: -8%;
+  inset: -2%;
   background:
-    radial-gradient(circle at 18% 32%, rgba(231, 231, 243, 0.92) 0%, transparent 34%),
-    radial-gradient(circle at 76% 70%, rgba(156, 184, 253, 0.24) 0%, transparent 30%),
-    radial-gradient(circle at 62% 18%, rgba(255,255,255,0.82) 0%, transparent 24%),
-    radial-gradient(circle at 90% 12%, rgba(208, 235, 244, 0.46) 0%, transparent 20%);
-  filter: blur(46px);
-  opacity: 0.95;
+    radial-gradient(circle at var(--ambient-a-x, 26%) var(--ambient-a-y, 34%), rgba(150, 212, 171, 0.36) 0%, transparent 10%);
+  filter: blur(28px);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#quizEntryPage::after,
+#topicPage::after,
+#quizPage::after,
+#completePage::after,
+#errorPage::after,
+#retryPage::after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(circle at var(--ambient-b-x, 72%) var(--ambient-b-y, 62%), rgba(190, 171, 232, 0.34) 0%, transparent 10%);
+  filter: blur(24px);
+  opacity: 0.9;
   pointer-events: none;
   z-index: 0;
 }

@@ -2,7 +2,43 @@
 html {
   scroll-behavior: smooth;
 }
-body{background:#f8fafc;overflow-y:scroll;}
+body{
+  background:
+    radial-gradient(circle at 20% 30%, #e7e7f3 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, #9cb8fd33 0%, transparent 50%),
+    radial-gradient(circle at 62% 18%, rgba(255,255,255,0.62) 0%, transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(208, 235, 244, 0.42) 0%, transparent 28%),
+    linear-gradient(180deg, #f0f0fa 0%, #eef2fb 100%);
+  overflow-y:scroll;
+  position:relative;
+  isolation:isolate;
+}
+#game-overlay::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at var(--ambient-a-x, 26%) var(--ambient-a-y, 34%), rgba(150, 212, 171, 0.36) 0%, transparent 10%);
+  filter: blur(28px);
+  opacity: 0.92;
+  pointer-events:none;
+  z-index:0;
+}
+#game-overlay::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at var(--ambient-b-x, 72%) var(--ambient-b-y, 62%), rgba(190, 171, 232, 0.34) 0%, transparent 10%);
+  filter: blur(24px);
+  opacity: 0.9;
+  pointer-events:none;
+  z-index:0;
+}
+body > *{
+  position:relative;
+  z-index:1;
+}
 :root {
   --font-scale: 1;
 }
