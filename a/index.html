@@ -346,13 +346,13 @@
                 <div class="absolute -bottom-2 left-1/2 lg:left-12 -translate-x-1/2 lg:translate-x-0 w-4 h-4 glass-effect border-b border-r border-white/20 transform rotate-45"></div>
               </div>
               <!-- Mascot Image Container with wobble animation -->
-              <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden bg-surface-container-lowest border-8 border-white/80 shadow-2xl transition-transform duration-300 flex items-center justify-center animate-playful-wobble">
+              <div class="w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden bg-surface-container-lowest border-8 border-white/80 shadow-2xl transition-transform duration-300 flex items-center justify-center animate-playful-wobble opacity-0 js-game-image">
                 <img alt="The Theorem Battle Mascot" class="w-full h-full object-contain p-4" src="Circle.jpeg">
               </div>
             </div>
           </div>
           <!-- Right Content: CTA & Headline (Right column on desktop) -->
-          <div class="space-y-10 text-center lg:text-left order-1 lg:order-2">
+          <div class="space-y-10 text-center lg:text-left order-1 lg:order-2 opacity-0 js-game-content">
             <div class="space-y-6">
               <span class="font-headline text-[#3A5795]/80 font-bold tracking-widest text-sm uppercase">Level Up Your Knowledge</span>
               <h2 class="font-headline text-5xl md:text-7xl font-black text-[#3A5795] leading-[1.05] tracking-tight">
@@ -882,6 +882,20 @@ let fontSize = localStorage.getItem('fontSize') || (unifiedFontPercent >= 130 ? 
 const grid=document.getElementById("grid");
 const cardElements = [];
 
+const theoremAnswers = [
+	"90°",
+	"Two radii",
+	"chord, center",
+	"twice",
+	"90°",
+	"equal",
+	"180°",
+	"same",
+	"Alternate Segment Theorem",
+	"A = πr², C = 2πr",
+	"Sector area = (θ/360)×πr²"
+];
+
 function createCards() {
   grid.innerHTML = "";
   cardElements.length = 0;
@@ -898,39 +912,176 @@ function createCards() {
     c.className = "card";
     const randomHeight = 160 + Math.random() * 80; // 160-240px
     c.style.height = randomHeight + "px";
+    c.dataset.index = i;
+    c.dataset.state = "front"; // front, flipped, revealed
 
     // Create inner container for flip effect
     const inner = document.createElement("div");
     inner.className = "card-inner";
 
-    // Create front face (theorem title)
+    // Create front face (theorem title with hint)
     const front = document.createElement("div");
     front.className = "card-front";
-    front.innerText = t;
+    const frontText = document.createElement("div");
+    frontText.className = "card-front-text";
+    frontText.innerText = t;
+    front.appendChild(frontText);
 
+    // Add hint text for desktop/mobile
+    const hint = document.createElement("div");
+    hint.className = "card-hint";
+    hint.innerText = "↻ Hover to reveal";
+    front.appendChild(hint);
 
-    // Create back face (full English explanation)
+    // Create back face with answer and explanation layers
     const back = document.createElement("div");
     back.className = "card-back";
-    back.innerHTML = theoremExplanations[i] + "<br><br><span style='font-size:12px; opacity:0.8;'>Hover to flip back</span>";
+
+    // Answer layer (initially visible)
+    const answerLayer = document.createElement("div");
+    answerLayer.className = "card-answer";
+    answerLayer.innerText = theoremAnswers[i];
+
+    // Explanation layer (initially hidden)
+    const explanationLayer = document.createElement("div");
+    explanationLayer.className = "card-explanation";
+    explanationLayer.innerHTML = theoremExplanations[i];
+
+    back.appendChild(answerLayer);
+    back.appendChild(explanationLayer);
 
     inner.appendChild(front);
     inner.appendChild(back);
     c.appendChild(inner);
 
-    // Add click event for voice mode
+    // Add voice mode click event (play explanation)
     c.addEventListener('click', function() {
       if (voiceMode) {
         speakText(theoremExplanations[i]);
       }
     });
 
+    // Setup hover and click interactions
+    setupCardInteractions(c, i);
+
     grid.appendChild(c);
     const colorIndex = Math.floor(Math.random() * colorSchemes.length);
     cardElements.push({ element: c, index: i, colorIndex: colorIndex });
   });
   applyCardColors();
-  setupCardHoverListeners();
+}
+
+function setupCardInteractions(card, index) {
+  let hoverTimer = null;
+  let answerTimer = null;
+  let resetTimer = null;
+  let isFlipped = false;
+  let isRevealed = false;
+  let isMobile = false;
+
+  // Detect mobile/touch device
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+    isMobile = true;
+    // Update hint text for mobile
+    const hint = card.querySelector('.card-hint');
+    if (hint) hint.innerText = "👆 Tap to explore";
+  }
+
+  // Desktop hover interaction
+  card.addEventListener('mouseenter', function() {
+    if (isMobile) return; // Skip hover on mobile
+    // If explanation already revealed and reset timer is pending, cancel it
+    if (isRevealed && resetTimer) {
+      clearTimeout(resetTimer);
+      resetTimer = null;
+    }
+    // If already flipped, do nothing
+    if (isFlipped) return;
+    // Delay ~200ms before flipping
+    hoverTimer = setTimeout(() => {
+      flipCard();
+    }, 200);
+  });
+
+  card.addEventListener('mouseleave', function() {
+    if (isMobile) return;
+    // Clear hover timer if mouse leaves before flip
+    if (hoverTimer) {
+      clearTimeout(hoverTimer);
+      hoverTimer = null;
+    }
+    // If explanation has been revealed (animation completed), reset after delay
+    if (isRevealed) {
+      // Clear any existing reset timer
+      if (resetTimer) clearTimeout(resetTimer);
+      // Reset to front after ~200ms delay
+      resetTimer = setTimeout(() => {
+        resetCard();
+      }, 200);
+    }
+    // If flipped but not revealed (state locked), do nothing (locked state)
+  });
+
+  // Mobile tap interaction (unchanged)
+  card.addEventListener('click', function(e) {
+    if (!isMobile) return;
+    e.stopPropagation(); // Prevent voice mode trigger
+    if (!isFlipped) {
+      // First tap: flip to show answer
+      flipCard();
+      isFlipped = true;
+    } else if (!isRevealed) {
+      // Second tap: show explanation
+      revealExplanation();
+      isRevealed = true;
+    } else {
+      // Third tap: flip back to front
+      resetCard();
+    }
+  });
+
+  function flipCard() {
+    card.classList.add('flipped');
+    isFlipped = true;
+    // Show answer layer, hide explanation
+    const answer = card.querySelector('.card-answer');
+    const explanation = card.querySelector('.card-explanation');
+    if (answer) answer.classList.add('visible');
+    if (explanation) explanation.classList.remove('visible');
+
+    if (!isMobile) {
+      // Desktop: start timer to show explanation after 1–1.5s (using 1.2s)
+      answerTimer = setTimeout(() => {
+        revealExplanation();
+      }, 1200); // 1.2 seconds
+    }
+  }
+
+  function revealExplanation() {
+    const answer = card.querySelector('.card-answer');
+    const explanation = card.querySelector('.card-explanation');
+    if (answer) answer.classList.remove('visible');
+    if (explanation) explanation.classList.add('visible');
+    isRevealed = true;
+  }
+
+  function resetCard() {
+    // Clear any pending timers
+    if (hoverTimer) clearTimeout(hoverTimer);
+    if (answerTimer) clearTimeout(answerTimer);
+    if (resetTimer) clearTimeout(resetTimer);
+    hoverTimer = null;
+    answerTimer = null;
+    resetTimer = null;
+
+    card.classList.remove('flipped');
+    const answer = card.querySelector('.card-answer');
+    const explanation = card.querySelector('.card-explanation');
+    if (answer) answer.classList.remove('visible');
+    if (explanation) explanation.classList.remove('visible');
+    isFlipped = false;
+    isRevealed = false;
+  }
 }
 
 createCards();
@@ -1460,11 +1611,36 @@ function updateCircularProgress(percent) {
   progressText.textContent = `${percent}% Completed`;
 }
 
+function setupGameAnimations() {
+  const gameOverlay = document.getElementById('game-overlay');
+  const gameImage = document.querySelector('.js-game-image');
+  const gameContent = document.querySelector('.js-game-content');
+
+  if (!gameOverlay || !gameImage || !gameContent) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // Add animation classes
+        gameImage.classList.add('animate-slide-in-left');
+        gameContent.classList.add('animate-pop-in-right');
+        // Optional: stop observing after animation triggered
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.3 // Trigger when 30% of the section is visible
+  });
+
+  observer.observe(gameOverlay);
+}
+
 /* ===== Game Overlay Scroll Trigger ===== */
 
 // Initialize progress animations and damped scroll effect when page loads
 window.addEventListener('load', function() {
   setupProgressAnimations();
+  setupGameAnimations();
 
   // Initialize carousel after layout is complete
   setupProgressIndicator();

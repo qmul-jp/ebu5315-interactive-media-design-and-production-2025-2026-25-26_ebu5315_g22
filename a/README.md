@@ -158,6 +158,45 @@ Designed for GCSE-level students to help them:
 Electronic Information Technology Course Project - Beijing University of Posts and Telecommunications
 * Built as a learning + UI/UX + AI integration practice project
 
+## 🏠 Homepage Introduction / 首页介绍
+
+### Project Overview / 项目概述
+我正在做一个九年级圆定理教学网站，我负责 Homepage。
+I am working on a Grade 9 circle theorem teaching website, and I am responsible for the Homepage.
+
+项目是纯前端静态网站，文件结构如下：
+The project is a pure front-end static website with the following file structure:
+
+```
+项目根目录
+├── index.html       (首页，我负责的主页)
+├── style.css        (外部样式表)
+├── script.js        (交互JS)
+├── images/          (图片文件夹)
+│   ├── logo.png
+│   ├── circle-theorem-banner.png
+│   ├── theorem-icon1.png
+│   └── background.jpg
+├── assets/          (其他资源)
+└── pages/           (其他页面，不是我负责)
+```
+
+### My index.html Current Features / 我的 index.html 目前功能：
+- 响应式首页，适配手机和电脑 / Responsive homepage, adapted for mobile and desktop
+- 顶部导航栏 / Top navigation bar
+- 圆定理简介区域 / Circle theorem introduction area
+- 图片 banner / Image banner
+- 中英双语切换按钮 / Bilingual toggle button (English/Chinese)
+- AI 欢迎弹窗 / AI welcome popup
+- 联系表单 / Contact form
+- 色盲友好配色 + 深色模式 / Colorblind-friendly color scheme + dark mode
+
+### Current Progress / 我现在的进度：
+- 页面结构已完成 / Page structure completed
+- 图片已放入 images 文件夹 / Images placed in the images folder
+- CSS 样式基本完成 / CSS styling basically completed
+- JS 交互部分完成 / JS interaction part completed
+
 ---
 
 ## 📌 License
