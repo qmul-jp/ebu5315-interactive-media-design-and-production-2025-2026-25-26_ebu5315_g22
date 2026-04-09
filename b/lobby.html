@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeomCircle GCSE</title>
+  <link rel="stylesheet" href="styles/shell.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="head-unify.css">
+  <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body data-page="lobby">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand brand-link" href="../a/index.html"><img src="image/logo.jpeg" alt="logo"><span id="siteTitle"></span></a>
+      <div class="breadcrumb"><span class="breadcrumb-sep">&rsaquo;</span><span id="crumbGame">Game</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="settingsToggle" type="button">&#9881;</button>
+        <div class="profile-icon" aria-hidden="true"></div>
+      </div>
+      <div class="settings-menu" id="settingsMenu">
+        <button class="settings-item" id="toggleLang" type="button"><span>&#127760;</span><span id="settingLabel1"></span><span class="value" id="settingValue1"></span></button>
+        <button class="settings-item" id="toggleMode" type="button"><span>&#9881;</span><span id="settingLabel2"></span><span class="value" id="settingValue2"></span></button>
+        <button class="settings-item" id="toggleVoice" type="button"><span>&#128066;</span><span id="settingLabel3"></span><span class="value" id="settingValue3"></span></button>
+        <button class="settings-item" id="toggleFontSize" type="button"><span>Aa</span><span id="settingLabel4"></span><span class="value" id="settingValue4"></span></button>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div class="screen-grid lobby-layout">
+        <section class="left-panel">
+          <div class="speech" id="speechText"></div>
+          <div class="monster lobby-monster"><img src="image/Circle.jpeg" alt="monster"></div>
+        </section>
+
+        <section class="center-stage">
+          <div class="game-box">
+            <div id="lobbyCards"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bottom"><span id="askIcon">?</span></footer>
+  </div>
+
+  <script src="scripts/content.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="head-unify.js"></script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeomCircle GCSE</title>
+  <link rel="stylesheet" href="head-unify.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body class="unified-head-c">
+  <div class="app-shell">
+
+    <!-- SETTINGS PANEL -->
+     <div class="settings-wrapper">
+            <div class="settings-panel hidden" id="globalSettingsPanel">
+              <div class="settings-title" id="settingsTitleText">Settings</div>
+
+              <div class="settings-item">
+                <span id="settingsLangLabel">Language</span>
+                <button class="settings-action-btn" id="settingsLangBtn">中文</button>
+              </div>
+
+              <div class="settings-item settings-item-column">
+                <div class="settings-row-top">
+                  <span id="settingsFontLabel">Font Size</span>
+                  <span id="fontSizeValue">100%</span>
+                </div>
+
+                <input
+                  type="range"
+                  id="fontSizeSlider"
+                  class="font-size-slider"
+                  min="85"
+                  max="130"
+                  step="5"
+                  value="100"
+                />
+              </div>
+
+              <div class="settings-item">
+                <span id="darkModeLabel">Dark Mode</span>
+                <label class="switch">
+                  <input type="checkbox" id="darkModeToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-item">
+                <span id="eyeModeLabel">Eye Comfort</span>
+                <label class="switch">
+                  <input type="checkbox" id="eyeModeToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="settings-item">
+                <span id="accessibilityLabel">Visual Assist</span>
+                <label class="switch">
+                  <input type="checkbox" id="accessibilityToggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+        </div>
+
+    <!-- QUIZ ENTRY PAGE（这是 quiz 入口页，不是 homepage） -->
+    <section id="quizEntryPage" class="page active">
+      <header class="topbar">
+        <div class="brand brand-clickable" id="logoBtnQuizEntry">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb breadcrumb-nav"></div>
+      </div>
+
+      <main class="home-main">
+        <div class="home-hero-card">
+          <h1 class="home-title" id="homeTitle">Master Circle Geometry</h1>
+          <p class="home-subtitle" id="homeSubtitle">
+            Practice by topic and difficulty, review errors, and build confidence for GCSE circle theorems.
+          </p>
+
+          <div class="home-actions home-actions-stack">
+            <div class="start-quiz-launcher">
+              <button class="home-primary-btn" id="homeQuizBtn">Start Quiz</button>
+              <div class="level-flyout hidden" id="levelFlyout">
+                <button class="level-flyout-card" data-level-entry="Basic">
+                  <span class="level-flyout-tag" id="flyoutBasicTag">Basic</span>
+                  <span class="level-flyout-desc" id="flyoutBasicDesc">Build confidence with core circle facts.</span>
+                </button>
+                <button class="level-flyout-card" data-level-entry="Advanced">
+                  <span class="level-flyout-tag" id="flyoutAdvancedTag">Advanced</span>
+                  <span class="level-flyout-desc" id="flyoutAdvancedDesc">Connect theorems and solve multi-step questions.</span>
+                </button>
+                <button class="level-flyout-card" data-level-entry="Challenge">
+                  <span class="level-flyout-tag" id="flyoutChallengeTag">Challenge</span>
+                  <span class="level-flyout-desc" id="flyoutChallengeDesc">Tackle harder reasoning and exam-style prompts.</span>
+                </button>
+              </div>
+            </div>
+            <button class="home-secondary-btn" id="homeReviewBtn">Review Errors</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- QUIZ MENU PAGE -->
+    <section id="topicPage" class="page">
+      <header class="topbar">
+        <div class="brand brand-clickable" id="logoBtnTopic">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb breadcrumb-nav"></div>
+      </div>
+
+      <main class="topic-main topic-main-accordion">
+        <div class="topic-page-title-wrap topic-page-title-block">
+          <div class="topic-page-title" id="topicPageTitle">Basic Quiz Menu</div>
+          <div class="topic-page-subtitle" id="topicPageSubtitle">Hover across the accordion pages and pick a topic.</div>
+        </div>
+        <div class="accordion-stage" id="accordionStage">
+          <div class="accordion-rail" id="topicAccordion"></div>
+          <div class="accordion-knowledge" id="accordionKnowledge"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quizPage" class="page">
+      <header class="topbar">
+        <div class="brand brand-clickable" id="logoBtnQuiz">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="subbar quiz-page-subbar">
+        <div class="top-actions quiz-subbar-actions">
+          <button class="nav-tab active-tab" data-level="Basic">Basic</button>
+          <button class="nav-tab" data-level="Advanced">Advanced</button>
+          <button class="nav-tab" data-level="Challenge">Challenge</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">Question 1 of 1</div>
+        </div>
+
+        <div class="score-timer">
+          <div class="score-box"><span id="scoreLabel">Score</span>: <span id="scoreValue">0</span></div>
+          <div class="timer-box">◷ <span id="timerValue">00:00</span></div>
+        </div>
+      </div>
+
+      <main class="quiz-main"> 
+        <div class="figure-box">
+          <div class="figure-real-wrapper">
+            <img id="questionFigureImage" class="figure-real-image" src="" alt="Topic figure" />
+            <div id="questionFigureFallback" class="figure-placeholder hidden">
+              <div class="diag diag-1"></div>
+              <div class="diag diag-2"></div>
+            </div>
+          </div>
+          <div class="figure-caption" id="questionCaption"></div>
+        </div>
+
+        <div class="question-side">
+          <div class="topic-chip" id="currentTopicChip"></div>
+          <h2 class="level-title" id="quizLevelTitle"></h2>
+
+          <div class="question-text" id="questionText"></div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="action-row">
+            <div class="hint-pop-wrapper">
+              <button class="hint-btn" id="hintBtn">Hint</button>
+              <div id="hintPopup" class="hint-popup hidden">
+                <div class="hint-popup-title" id="hintPopupTitle">Hint</div>
+                <div class="hint-popup-content" id="hintPopupContent"></div>
+                <button class="hint-close-btn" id="hintCloseBtn">Close</button>
+              </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">SUBMIT</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- CORRECT MODAL -->
+    <div id="correctModal" class="modal-overlay hidden">
+      <div class="modal correct-modal">
+        <div class="modal-icon success-icon">✓</div>
+        <div class="modal-title" id="correctModalText"></div>
+        <div class="modal-actions center">
+          <button class="primary-blue-btn" id="correctNextBtn">Next Question →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRONG MODAL -->
+    <div id="wrongModal" class="modal-overlay hidden">
+      <div class="modal wrong-modal">
+        <div class="modal-icon wrong-icon">⌛</div>
+        <div class="wrong-title" id="wrongTitle"></div>
+        <div class="wrong-desc" id="wrongDesc"></div>
+        <div class="modal-actions two-btn">
+          <button class="primary-blue-btn" id="tryAgainBtn">Try Again</button>
+          <button class="primary-blue-btn" id="wrongNextBtn">Next Question</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTICE MODAL -->
+    <div id="noticeModal" class="modal-overlay hidden">
+      <div class="modal notice-modal">
+        <div class="modal-title small-title" id="noticeText"></div>
+        <div class="modal-actions center">
+          <button class="primary-blue-btn small-blue-btn" id="noticeCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLETE PAGE -->
+    <section id="completePage" class="page">
+      <header class="topbar">
+        <div class="brand brand-clickable" id="logoBtnComplete">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb breadcrumb-nav"></div>
+      </div>
+
+      <main class="complete-main">
+        <div class="complete-card">
+          <div class="complete-hero-icon">🏆</div>
+          <h1 class="complete-title" id="completeTitle">Quiz Complete!</h1>
+          <p class="complete-subtitle" id="completeSubtitle">You finished all levels in this topic.</p>
+
+          <div class="summary-row">
+            <div class="summary-item">
+              <div class="summary-icon">✓</div>
+              <div class="summary-value" id="finalCorrectCount">0/0 Correct</div>
+            </div>
+
+            <div class="summary-item">
+              <div class="summary-icon">◷</div>
+              <div class="summary-value" id="finalTimeValue">00:00</div>
+            </div>
+
+            <div class="summary-item">
+              <div class="summary-icon">🏆</div>
+              <div class="summary-value" id="finalBadgeText">Circle Master</div>
+            </div>
+          </div>
+
+          <div class="complete-buttons">
+            <button class="home-green-btn" id="returnHomeBtn">Return to Quiz</button>
+            <button class="review-blue-btn" id="reviewErrorsBtn">Review Errors</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ERROR COLLECTION PAGE -->
+    <section id="errorPage" class="page">
+      <header class="error-topbar">
+        <div class="brand brand-clickable" id="logoBtnError">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="error-right">
+          <button class="clear-all-btn" id="clearAllBtn">Clear All</button>
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb breadcrumb-nav"></div>
+      </div>
+
+      <main class="error-main error-stack-main">
+        <div class="error-stack-shell" id="errorStackShell">
+          <div class="error-stack-scene" id="errorStackScene"></div>
+
+          <div class="error-stack-empty hidden" id="emptyErrorState">
+            <div class="error-stack-empty-icon">🎉</div>
+            <div class="error-stack-empty-title" id="emptyErrorTitle">The error collection is currently empty.</div>
+            <div class="error-stack-empty-subtitle" id="emptyErrorSubtitle">
+              Great job. There are no questions waiting for retry.
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- RETRY PAGE -->
+    <section id="retryPage" class="page">
+      <header class="topbar">
+        <div class="brand brand-clickable" id="logoBtnRetry">
+          <img class="brand-logo-image" src="images/logo.png" alt="Logo" />
+          <div class="brand-text">GeomCircle GCSE</div>
+        </div>
+
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <button class="back-error-btn" id="backToErrorsBtn">← Back to Errors</button>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb breadcrumb-nav"></div>
+      </div>
+
+      <div class="subbar retry-subbar">
+        <div class="retry-subbar-left" id="retrySubbarLeft">Practice from Error Collection</div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill retry-static-fill"></div>
+          </div>
+          <div class="progress-text" id="retryModeText">Retry Mode</div>
+        </div>
+
+        <div class="score-timer">
+          <div class="score-box"><span id="retryTopicLabel">Topic</span>: <span id="retryTopic"></span></div>
+        </div>
+      </div>
+
+      <main class="quiz-main">
+        <div class="figure-box">
+          <div class="figure-real-wrapper">
+            <img id="retryFigureImage" class="figure-real-image" src="" alt="Retry figure" />
+            <div id="retryFigureFallback" class="figure-placeholder hidden">
+              <div class="diag diag-1"></div>
+              <div class="diag diag-2"></div>
+            </div>
+          </div>
+          <div class="figure-caption" id="retryCaption"></div>
+        </div>
+
+        <div class="question-side">
+          <h2 class="level-title" id="retryLevel"></h2>
+
+          <div class="question-text" id="retryQuestionText"></div>
+
+          <div class="options-list" id="retryOptionsList"></div>
+
+          <div class="action-row">
+            <div class="hint-pop-wrapper">
+              <button class="hint-btn" id="retryHintBtn">Hint</button>
+              <div id="retryHintPopup" class="hint-popup hidden">
+                <div class="hint-popup-title" id="retryHintTitle">Hint</div>
+                <div id="retryHintContent" class="hint-popup-content"></div>
+                <button class="hint-close-btn" id="retryHintCloseBtn">Close</button>
+              </div>
+            </div>
+
+            <button class="submit-btn" id="retrySubmitBtn">Submit Retry</button>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- RETRY RESULT MODAL -->
+    <div id="retryResultModal" class="modal-overlay hidden">
+      <div class="modal retry-result-modal">
+        <div class="modal-icon success-icon">✓</div>
+        <div class="modal-title" id="retryResultTitle"></div>
+        <div class="wrong-desc" id="retryResultDesc"></div>
+        <div class="modal-actions three-btn">
+          <button class="primary-blue-btn" id="retryBackErrorsBtn">Back to Error Collection</button>
+          <button class="primary-blue-btn" id="retryGoQuizBtn">Back to Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERROR EXPLANATION POPUP -->
+    <div id="errorExplainOverlay" class="modal-overlay hidden">
+      <div class="modal error-explain-modal">
+        <div class="hint-popup-title error-explain-title" id="errorExplainTitle">Explanation</div>
+        <div class="hint-popup-content" id="errorExplainContent"></div>
+        <div class="modal-actions center">
+          <button class="primary-blue-btn small-blue-btn" id="closeErrorExplainBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div id="pageZoomTransition" class="page-zoom-transition hidden"></div>
+
+  <script src="script.js"></script>
+  <script src="settings-sync.js"></script>
+  <script src="ambient-blobs.js"></script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,2615 @@
+.screen-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 300px 1fr 310px;
+  gap: 18px;
+}
+
+.screen-grid.lobby-layout {
+  grid-template-columns: 340px 1fr;
+}
+
+.screen-grid.lobby-layout .left-panel {
+  grid-template-rows: auto 1fr;
+  padding-top: 58px;
+}
+
+.left-panel,
+.center-stage,
+.right-panel {
+  min-height: 0;
+}
+
+.left-panel {
+  padding: 8px 6px 0 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 12px;
+}
+
+.progress-card {
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: calc(15px * var(--font-scale));
+  color: var(--text);
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #d9dde3;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffcf57, #ff9b00);
+  transition: width .35s ease;
+}
+
+.speech {
+  border: 0;
+  margin: 8rem 0 0 4.5rem;
+  width: min(calc(100% - 1.5rem), 21.5rem);
+  justify-self: start;
+  align-self: start;
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 243, 0.92));
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.45;
+  min-height: 150px;
+  z-index: 2;
+  box-shadow:
+    0 1.125rem 2.25rem rgba(45, 64, 48, 0.12),
+    0 0.25rem 0.75rem rgba(45, 64, 48, 0.08);
+}
+
+body[data-page="tangent"] .speech,
+body[data-page="engine"] .speech,
+body[data-page="potion"] .speech {
+  margin-top: 8rem;
+}
+
+.screen-grid.lobby-layout .speech {
+  margin-top: 8rem;
+}
+
+.speech::before {
+  content: "";
+  position: absolute;
+  right: 2.8rem;
+  bottom: -1.5rem;
+  width: 2.4rem;
+  height: 1.95rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 249, 243, 0.92));
+  border-right: 0;
+  border-left: 0;
+  clip-path: polygon(0 0, 100% 0, 28% 100%);
+  transform: translateY(18%);
+  box-shadow: -0.22rem 0.38rem 0.8rem rgba(45, 64, 48, 0.08);
+  pointer-events: none;
+}
+
+.speech::after {
+  content: none;
+}
+
+.monster {
+  display: grid;
+  place-items: end start;
+}
+
+.monster img {
+  max-height: 280px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+body[data-page="tangent"] .monster img,
+body[data-page="engine"] .monster img,
+body[data-page="potion"] .monster img {
+  animation: game-character-sway 4.8s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.monster.lobby-monster img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.monster.lobby-monster {
+  place-items: end center;
+  overflow: visible;
+}
+
+.helper-row {
+  display: flex;
+  gap: 12px;
+}
+
+.center-stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+}
+
+body[data-page="engine"] .center-stage {
+  position: relative;
+  padding-bottom: 64px;
+}
+
+.top-stars {
+  display: none;
+}
+
+.step-tabs {
+  display: none;
+}
+
+.tab-btn {
+  border: 2px solid var(--blue);
+  background: #f5f7fb;
+  color: #2c3440;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 18px;
+  min-width: 122px;
+}
+
+.tab-btn.active {
+  background: #dbe8ff;
+  font-weight: 700;
+}
+
+.game-box {
+  border: 0;
+  background: transparent;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#lobbyCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+  height: 100%;
+  padding: 10px 10px 10px 36px;
+}
+
+.lobby-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px 16px;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 22px;
+  min-height: 380px;
+  box-shadow: inset 0 0 0 1px #d4d7dc;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  overflow: hidden;
+}
+
+.lobby-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(23, 38, 58, 0.18), inset 0 0 0 1px #d4d7dc;
+}
+
+.lobby-card h3 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.lobby-card .stars {
+  font-size: 48px;
+  text-align: center;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+
+.lobby-card .stars.pending { color: #a8acb3; }
+.lobby-card .stars.done { color: var(--star); }
+
+.lobby-card .mini {
+  display: flex;
+  justify-content: center;
+}
+
+.lobby-card p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.3;
+  text-align: center;
+  align-self: end;
+}
+.lobby-card .mini img { width: 132px; height: 132px; object-fit: contain; }
+.lobby-card[data-href="level-1-tangent-lock.html"] .mini img { transform: translateX(-10px); }
+
+.center-controls {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  padding-left: 14px;
+}
+
+.center-controls .secondary,
+.center-controls .dark,
+.center-controls .primary {
+  min-width: 152px;
+}
+
+.center-controls .secondary,
+.center-controls .dark {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.center-controls .secondary:hover,
+.center-controls .dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px rgba(20, 35, 55, 0.18);
+}
+
+.center-controls .dark:disabled {
+  opacity: 0.72;
+  box-shadow: 0 8px 16px rgba(20, 35, 55, 0.1);
+}
+
+.right-panel {
+  padding-left: 0;
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.rules-card {
+  border: 2px solid var(--line);
+  background: var(--card-bg);
+  padding: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+.rules-card h3 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: calc(42px * var(--font-scale));
+}
+
+.rules-card ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: calc(16px * var(--font-scale));
+  line-height: 1.3;
+}
+
+body[data-page="tangent"] .right-panel,
+body[data-page="engine"] .right-panel,
+body[data-page="potion"] .right-panel {
+  overflow: hidden;
+}
+
+body[data-page="tangent"] .rules-card,
+body[data-page="engine"] .rules-card,
+body[data-page="potion"] .rules-card {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  overflow: hidden;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  perspective: 1800px;
+  perspective-origin: 50% 0%;
+}
+
+body[data-page="tangent"] .rules-card h3,
+body[data-page="engine"] .rules-card h3,
+body[data-page="potion"] .rules-card h3 {
+  margin: 0 0 12px;
+}
+
+body[data-page="tangent"] .rules-card ul.engine-rules-list,
+body[data-page="engine"] .rules-card ul.engine-rules-list,
+body[data-page="potion"] .rules-card ul.engine-rules-list {
+  --card-height: 186px;
+  --card-reveal: 24px;
+  margin: 0;
+  padding: 6px 0 0;
+  list-style: none;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card,
+body[data-page="engine"] .engine-rules-list .rule-card,
+body[data-page="potion"] .engine-rules-list .rule-card {
+  position: relative;
+  width: 100%;
+  margin-top: calc(-1 * (var(--card-height) - var(--card-reveal)));
+  filter: drop-shadow(0 -10px 12px rgba(34, 44, 35, 0.08));
+  transform-style: preserve-3d;
+  transform-origin: center top;
+  transition: transform 0.24s ease, z-index 0.24s ease, filter 0.24s ease;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card:first-child,
+body[data-page="engine"] .engine-rules-list .rule-card:first-child,
+body[data-page="potion"] .engine-rules-list .rule-card:first-child {
+  margin-top: 0;
+}
+
+.engine-rules-list .rule-card:nth-child(1) { z-index: 1; }
+.engine-rules-list .rule-card:nth-child(2) { z-index: 2; }
+.engine-rules-list .rule-card:nth-child(3) { z-index: 3; }
+.engine-rules-list .rule-card:nth-child(4) { z-index: 4; }
+.engine-rules-list .rule-card:nth-child(5) { z-index: 5; }
+.engine-rules-list .rule-card:nth-child(6) { z-index: 6; }
+.engine-rules-list .rule-card:nth-child(7) { z-index: 7; }
+.engine-rules-list .rule-card:nth-child(8) { z-index: 8; }
+
+body[data-page="tangent"] .engine-rules-list .rule-card:hover,
+body[data-page="tangent"] .engine-rules-list .rule-card:focus-within,
+body[data-page="engine"] .engine-rules-list .rule-card:hover,
+body[data-page="engine"] .engine-rules-list .rule-card:focus-within,
+body[data-page="potion"] .engine-rules-list .rule-card:hover,
+body[data-page="potion"] .engine-rules-list .rule-card:focus-within {
+  filter: drop-shadow(0 12px 18px rgba(45, 64, 48, 0.14));
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card:hover ~ .rule-card,
+body[data-page="tangent"] .engine-rules-list .rule-card:focus-within ~ .rule-card,
+body[data-page="engine"] .engine-rules-list .rule-card:hover ~ .rule-card,
+body[data-page="engine"] .engine-rules-list .rule-card:focus-within ~ .rule-card,
+body[data-page="potion"] .engine-rules-list .rule-card:hover ~ .rule-card,
+body[data-page="potion"] .engine-rules-list .rule-card:focus-within ~ .rule-card {
+  transform: translateY(calc(var(--card-reveal) * 3.8));
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-toggle,
+body[data-page="engine"] .engine-rules-list .rule-card-toggle,
+body[data-page="potion"] .engine-rules-list .rule-card-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--card-height);
+  padding: 0 24px 10px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+  overflow: hidden;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 16px 24px rgba(45, 64, 48, 0.11),
+    0 4px 10px rgba(220, 224, 216, 0.42),
+    0 -12px 18px rgba(26, 36, 29, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  clip-path: none;
+  transform: none;
+  transform-origin: center top;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.engine-rules-list .rule-card:nth-child(1) .rule-card-toggle {
+  background: #cad8e5f0;
+}
+.engine-rules-list .rule-card:nth-child(2) .rule-card-toggle {
+  background: #f5ddd0f0;
+}
+.engine-rules-list .rule-card:nth-child(3) .rule-card-toggle {
+  background: #e8e5edf0;
+}
+.engine-rules-list .rule-card:nth-child(4) .rule-card-toggle {
+  background: #f8ebddf0;
+}
+.engine-rules-list .rule-card:nth-child(5) .rule-card-toggle {
+  background: #f8f1e8f2;
+}
+.engine-rules-list .rule-card:nth-child(6) .rule-card-toggle {
+  background: #fafbf8f2;
+}
+.engine-rules-list .rule-card:nth-child(7) .rule-card-toggle {
+  background: #f5ddd0f0;
+}
+.engine-rules-list .rule-card:nth-child(8) .rule-card-toggle {
+  background: #e8e5edf0;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-toggle::before,
+body[data-page="engine"] .engine-rules-list .rule-card-toggle::before,
+body[data-page="potion"] .engine-rules-list .rule-card-toggle::before {
+  content: none;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-toggle::after,
+body[data-page="engine"] .engine-rules-list .rule-card-toggle::after,
+body[data-page="potion"] .engine-rules-list .rule-card-toggle::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -11px;
+  height: 14px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, rgba(196, 203, 194, 0.45), rgba(196, 203, 194, 0));
+  transform: scaleY(0.88);
+  pointer-events: none;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-body,
+body[data-page="engine"] .engine-rules-list .rule-card-body,
+body[data-page="potion"] .engine-rules-list .rule-card-body {
+  position: relative;
+  display: block;
+  margin-top: -8px;
+  line-height: 1.4;
+  white-space: normal;
+  word-break: break-word;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-body::after,
+body[data-page="engine"] .engine-rules-list .rule-card-body::after,
+body[data-page="potion"] .engine-rules-list .rule-card-body::after {
+  content: none;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-arrow,
+body[data-page="engine"] .engine-rules-list .rule-card-arrow,
+body[data-page="potion"] .engine-rules-list .rule-card-arrow {
+  display: none;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card:hover .rule-card-toggle,
+body[data-page="tangent"] .engine-rules-list .rule-card:focus-within .rule-card-toggle,
+body[data-page="engine"] .engine-rules-list .rule-card:hover .rule-card-toggle,
+body[data-page="engine"] .engine-rules-list .rule-card:focus-within .rule-card-toggle,
+body[data-page="potion"] .engine-rules-list .rule-card:hover .rule-card-toggle,
+body[data-page="potion"] .engine-rules-list .rule-card:focus-within .rule-card-toggle {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 28px rgba(45, 64, 48, 0.14),
+    0 5px 12px rgba(220, 224, 216, 0.45),
+    0 -14px 20px rgba(26, 36, 29, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}.info-strip {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--game-surface);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  z-index: 4;
+}
+
+body[data-page="tangent"] .info-strip {
+  display: none;
+}
+
+.scene-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.formula-shelf {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 260px;
+  display: grid;
+  gap: 14px;
+  background: var(--game-surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: calc(16px * var(--font-scale));
+}
+
+.formula-chip {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 8px;
+  font-size: calc(14px * var(--font-scale));
+  text-align: left;
+  cursor: pointer;
+}
+
+.formula-chip.active { background: #dce9ff; border-color: #1f4ba0; }
+
+.order-board {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 260px;
+  border: 1px solid var(--line);
+  background: var(--game-surface);
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.potion-pot {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 210px;
+  border-radius: 0 0 120px 120px;
+  border: 8px solid var(--line);
+  background: var(--panel);
+  overflow: hidden;
+}
+
+body[data-page="potion"] .center-stage {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+body[data-page="potion"] .game-box {
+  min-height: 0;
+  height: 100%;
+}
+
+body[data-page="potion"] .potion-formula-shelf {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% - 88px);
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+
+body[data-page="potion"] .potion-lab-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+body[data-page="potion"] .potion-drop-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: 470px;
+  height: 560px;
+  display: grid;
+  place-items: end center;
+  overflow: visible;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+body[data-page="potion"] .potion-drop-zone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+  transition: transform .22s ease, filter .22s ease;
+  overflow: visible;
+}
+
+body[data-page="potion"] .potion-drop-zone.is-over {
+  transform: translateY(-6px) scale(1.01);
+  filter: drop-shadow(0 24px 30px rgba(76, 127, 115, 0.2));
+}
+
+body[data-page="potion"] .potion-bottle-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 18px 28px rgba(22, 36, 33, 0.14));
+}
+
+body[data-page="potion"] .potion-drop-overlay {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 13%;
+  min-height: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+body[data-page="potion"] .potion-drop-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 56px;
+  transition: opacity .22s ease;
+}
+
+body[data-page="potion"] .potion-drop-chip {
+  pointer-events: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #203731;
+  padding: 0;
+  font-size: 19px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+body[data-page="potion"] .potion-drop-chip:hover {
+  opacity: 0.72;
+}
+
+body[data-page="potion"] .potion-drop-list.is-fading {
+  opacity: 0;
+}
+
+body[data-page="potion"] .formula-chip {
+  position: relative;
+  --bubble-offset: 0px;
+  position: absolute;
+  width: var(--bubble-size, 118px);
+  min-height: var(--bubble-size, 118px);
+  border: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    url("../image/bubble.png") center / cover no-repeat;
+  padding: 20px 16px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  color: #15453d;
+  box-shadow: 0 10px 18px rgba(22, 40, 32, 0.08);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, opacity .18s ease;
+  animation: potion-bubble-float 4.6s ease-in-out infinite;
+  pointer-events: auto;
+}
+
+body[data-page="potion"] .formula-chip-label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 84px;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  font-size: calc(15px * var(--font-scale));
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+body[data-page="potion"] .formula-chip-label sup,
+body[data-page="potion"] .potion-drop-chip sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+body[data-page="potion"] .potion-drop-chip {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  font-style: normal;
+}
+
+body[data-page="potion"] .formula-frac,
+body[data-page="potion"] .potion-drop-chip .formula-frac {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: center;
+  vertical-align: middle;
+  margin: 0 0.02em;
+  line-height: 1;
+}
+
+body[data-page="potion"] .formula-frac-top,
+body[data-page="potion"] .formula-frac-bottom {
+  display: block;
+  padding: 0 0.12em;
+  white-space: nowrap;
+}
+
+body[data-page="potion"] .formula-frac-top {
+  border-bottom: 1.6px solid currentColor;
+  padding-bottom: 0.05em;
+}
+
+body[data-page="potion"] .formula-frac-bottom {
+  padding-top: 0.02em;
+}
+
+body[data-page="potion"] .formula-term {
+  display: inline-block;
+  margin-left: 0.06em;
+}
+
+body[data-page="potion"] .formula-chip::before {
+  content: "";
+  position: absolute;
+  inset: 8% 11% 21% 11%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.12) 34%, rgba(255, 255, 255, 0) 62%);
+  pointer-events: none;
+}
+
+body[data-page="potion"] .formula-chip[data-float-index="1"] {
+  --bubble-offset: 8px;
+  animation-duration: 5.3s;
+}
+
+body[data-page="potion"] .formula-chip[data-float-index="2"] {
+  --bubble-offset: -4px;
+  animation-duration: 4.8s;
+}
+
+body[data-page="potion"] .formula-chip[data-float-index="3"] {
+  --bubble-offset: 10px;
+  animation-duration: 5.8s;
+}
+
+body[data-page="potion"] .formula-chip[data-float-index="4"] {
+  --bubble-offset: -8px;
+  animation-duration: 4.4s;
+}
+
+body[data-page="potion"] .formula-chip:hover,
+body[data-page="potion"] .formula-chip:focus-visible {
+  box-shadow: 0 18px 28px rgba(22, 40, 32, 0.16);
+  filter: saturate(1.08) brightness(1.03);
+}
+
+body[data-page="potion"] .formula-chip.dragging {
+  opacity: 0.42;
+  cursor: grabbing;
+}
+
+body[data-page="potion"] .formula-chip.in-pot {
+  opacity: 1;
+  filter: grayscale(0.12) saturate(0.82) brightness(0.94);
+  box-shadow:
+    inset 0 0 0 2px rgba(105, 141, 132, 0.34),
+    0 10px 18px rgba(22, 40, 32, 0.06);
+}
+
+body[data-page="potion"] .center-controls {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  z-index: 5;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+body[data-page="potion"] .center-controls .secondary,
+body[data-page="potion"] .center-controls .dark {
+  flex: 0 0 auto;
+}
+
+body[data-page="potion"] .potion-drop-zone.is-celebrating {
+  animation: potion-bottle-celebrate 2.5s ease-in-out;
+}
+
+body[data-page="potion"] .potion-drop-zone.is-celebrating .potion-bottle-image {
+  animation: potion-bottle-glow 2.5s ease-in-out;
+}
+
+body[data-page="potion"] .potion-drop-zone.is-brewing {
+  animation: potion-bottle-brew 1.15s ease-in-out;
+}
+
+body[data-page="potion"] .potion-drop-zone.is-brewing .potion-bottle-image {
+  animation: potion-bottle-shake 1.15s ease-in-out;
+}
+
+body[data-page="tangent"] .game-box {
+  border-radius: 14px;
+  min-height: 0;
+}
+
+#lockBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: saturate(0.94) contrast(0.96);
+}
+
+#lockHoleStage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  height: 320px;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  z-index: 2;
+}
+
+#lockHoleStage::after {
+  content: "";
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 234, 150, 0.42) 0%, rgba(255, 219, 102, 0.18) 42%, rgba(255, 219, 102, 0) 72%);
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+#lockHoleStage.step-cleared {
+  animation: lock-celebrate 2s ease-in-out;
+}
+
+#lockHoleStage.step-cleared::after {
+  animation: lock-aura 2s ease-in-out;
+}
+
+body[data-page="tangent"] .scene-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.geo-tangent,
+.geo-radius,
+.geo-radius-mark,
+.geo-line,
+.geo-chord {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.geo-circle {
+  fill: #ffffff;
+  stroke: var(--geo-main);
+  stroke-width: 16;
+}
+
+.geo-tangent {
+  stroke: var(--geo-tangent);
+  stroke-width: 16;
+}
+
+.geo-radius,
+.geo-radius-mark {
+  stroke: var(--geo-radius);
+  stroke-width: 15;
+}
+
+.geo-radius-mark {
+  stroke-linejoin: round;
+}
+
+.geo-radius-guide {
+  stroke: var(--geo-radius);
+  stroke-width: 13;
+  stroke-dasharray: 8 8;
+  opacity: 0.75;
+}
+
+.geo-line {
+  stroke: var(--geo-line);
+  stroke-width: 15;
+}
+
+.geo-chord {
+  stroke: var(--geo-chord);
+  stroke-width: 16;
+}
+
+.geo-equal {
+  fill: var(--geo-line);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.geo-point {
+  fill: var(--geo-line);
+}
+
+body[data-page="tangent"] #ctrlStep1,
+body[data-page="tangent"] #ctrlStep2,
+body[data-page="tangent"] #ctrlStep3 {
+  left: 14px;
+  top: auto;
+  bottom: 12px;
+  width: 290px;
+  z-index: 4;
+}
+
+body[data-page="tangent"] .center-controls {
+  justify-content: flex-start;
+}
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+}
+
+.intro-overlay.show {
+  display: block;
+}
+
+.intro-monster {
+  position: absolute;
+  left: 2%;
+  bottom: 0;
+  width: min(52vw, 760px);
+  height: min(86vh, 760px);
+  overflow: hidden;
+}
+
+.intro-monster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+body[data-page="tangent"] .intro-monster img,
+body[data-page="engine"] .intro-monster img,
+body[data-page="potion"] .intro-monster img {
+  animation: game-character-sway 5.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.intro-card {
+  position: absolute;
+  right: 8%;
+  top: 12%;
+  width: min(520px, 42vw);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 20px 14px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  overflow: visible;
+}
+
+.intro-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.35rem;
+  width: 2.4rem;
+  height: 1.95rem;
+  background: var(--panel);
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  border-bottom-left-radius: 0.35rem;
+  clip-path: polygon(0 82%, 100% 0, 100% 100%);
+  transform: translateX(-108%);
+  box-shadow: -0.22rem 0.38rem 0.8rem rgba(45, 64, 48, 0.08);
+}
+
+.intro-card h3 {
+  margin: 0 0 10px;
+  font-size: calc(26px * var(--font-scale));
+}
+
+.intro-card p {
+  margin: 0 0 16px;
+  min-height: 120px;
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+body[data-page="engine"] .intro-card {
+  max-width: min(520px, 44vw);
+}
+
+.potion-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(#7d70db, #3f319f);
+  transition: height .25s;
+}
+
+.gear {
+  transform-origin: center;
+  transition: transform .3s;
+}
+
+body[data-page="engine"] .game-box {
+  min-height: 660px;
+  overflow: visible;
+}
+
+.engine-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 18px 112px 34px;
+}
+
+.engine-board {
+  position: relative;
+  width: min(100%, 748px);
+  aspect-ratio: 1 / 1;
+  min-width: 320px;
+  transform: translateX(16px) translateY(-2px) scale(1.12);
+  transform-origin: center top;
+}
+
+.engine-energy {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 18%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 212, 118, 0.78) 0%, rgba(255, 212, 118, 0.3) 45%, rgba(255, 212, 118, 0) 75%);
+  opacity: 0.2;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+
+.engine-gear {
+  position: absolute;
+  width: 29.5%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  --gear-phase: 0deg;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.engine-gear.current-step {
+  transform: translate(-50%, -53%) scale(1.03);
+  filter:
+    drop-shadow(0 0 10px rgba(255, 214, 102, 0.58))
+    drop-shadow(0 0 18px rgba(255, 196, 84, 0.32))
+    drop-shadow(0 10px 18px rgba(255, 193, 72, 0.22));
+  z-index: 6;
+}
+
+.engine-gear.online {
+  transform: translate(-50%, -56%) scale(1.07);
+  filter:
+    drop-shadow(0 0 18px rgba(255, 220, 120, 0.92))
+    drop-shadow(0 0 34px rgba(255, 188, 84, 0.62))
+    drop-shadow(0 14px 28px rgba(255, 184, 77, 0.38));
+  z-index: 4;
+}
+
+.engine-gear.celebrating {
+  z-index: 5;
+  animation: engine-gear-solved 2.4s ease-out;
+}
+
+.engine-gear:hover,
+.engine-gear:focus-within {
+  transform: translate(-50%, -53%) scale(1.03);
+  filter: drop-shadow(0 12px 22px rgba(20, 35, 55, 0.22));
+}
+
+.engine-gear.online:hover,
+.engine-gear.online:focus-within {
+  transform: translate(-50%, -56%) scale(1.07);
+}
+
+.engine-gear.current-step:hover,
+.engine-gear.current-step:focus-within {
+  transform: translate(-50%, -53%) scale(1.03);
+  filter:
+    drop-shadow(0 0 10px rgba(255, 214, 102, 0.58))
+    drop-shadow(0 0 18px rgba(255, 196, 84, 0.32))
+    drop-shadow(0 10px 18px rgba(255, 193, 72, 0.22));
+}
+
+.engine-gear-1 { left: 34.5%; top: 17.5%; --gear-phase: 0deg; }
+.engine-gear-2 { left: 60%; top: 17.5%; --gear-phase: 22.5deg; }
+.engine-gear-3 { left: 21.5%; top: 41.5%; --gear-phase: 22.5deg; }
+.engine-gear-4 { left: 47%; top: 41.5%; --gear-phase: 0deg; }
+.engine-gear-5 { left: 72.5%; top: 41.5%; --gear-phase: 22.5deg; }
+.engine-gear-6 { left: 59.8%; top: 64.5%; --gear-phase: 0deg; }
+
+.gear-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(20, 35, 55, 0.18));
+  transform: rotate(var(--gear-phase));
+}
+
+.engine-gear.online .gear-photo {
+  animation: none;
+}
+
+.engine-gear.gear-reverse.online .gear-photo {
+  animation: none;
+}
+
+.gear-core {
+  position: absolute;
+  left: 49.5%;
+  top: 51.5%;
+  width: 43%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0;
+  padding: 0;
+  z-index: 2;
+  box-shadow: 0 6px 14px rgba(20, 35, 55, 0.12);
+}
+
+.gear-action-zone {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  overflow: visible;
+  cursor: pointer;
+  border: 0;
+  outline: min(0.42vw, 4px) solid #4caf50;
+  outline-offset: 0;
+  box-shadow:
+    0 0 0 min(0.2vw, 2px) rgba(33, 86, 38, 0.18),
+    0 8px 18px rgba(20, 35, 55, 0.16);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.gear-action-zone:hover {
+  box-shadow:
+    0 0 0 min(0.26vw, 3px) rgba(76, 175, 80, 0.28),
+    0 10px 22px rgba(20, 35, 55, 0.18);
+}
+
+.gear-action-zone:focus-visible {
+  box-shadow:
+    0 0 0 min(0.38vw, 4px) rgba(76, 175, 80, 0.38),
+    0 10px 22px rgba(20, 35, 55, 0.18);
+}
+
+.gear-action-zone.current-step {
+  box-shadow:
+    0 0 0 min(0.42vw, 4px) rgba(255, 206, 96, 0.48),
+    0 0 10px rgba(255, 214, 102, 0.22),
+    0 10px 22px rgba(20, 35, 55, 0.18);
+}
+
+.engine-gear.online .gear-action-zone {
+  box-shadow:
+    0 0 0 min(0.46vw, 4px) rgba(255, 214, 102, 0.82),
+    0 0 18px rgba(255, 214, 102, 0.55),
+    0 10px 22px rgba(20, 35, 55, 0.2);
+  cursor: default;
+}
+
+.engine-gear.celebrating .gear-action-zone {
+  animation: engine-gear-zone-solved 2.4s ease-out;
+}
+
+.gear-scene-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transform: scale(1.00);
+  transform-origin: center bottom;
+}
+
+.gear-scene-stroke {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gear-scene-circle {
+  fill: #ffffff;
+  stroke: var(--geo-main);
+  stroke-width: 4.8;
+}
+
+.gear-scene-tangent {
+  stroke: var(--geo-tangent);
+  stroke-width: 4.8;
+}
+
+.gear-scene-radius {
+  stroke: var(--geo-radius);
+  stroke-width: 4.2;
+}
+
+.gear-scene-line {
+  stroke: var(--geo-line);
+  stroke-width: 4.2;
+}
+
+.gear-scene-chord {
+  stroke: var(--geo-chord);
+  stroke-width: 4.8;
+}
+
+.gear-scene-guide {
+  stroke: var(--geo-radius);
+  stroke-width: 3.4;
+  stroke-dasharray: 4 4;
+  opacity: 0.78;
+}
+
+.gear-scene-point {
+  fill: var(--geo-line);
+}
+
+.gear-scene-mark {
+  fill: none;
+  stroke: var(--geo-radius);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gear-scene-mark.ok {
+  stroke: var(--ok);
+}
+
+.gear-scene-text {
+  fill: var(--geo-line);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.gear-scene-text.ok {
+  fill: var(--ok);
+}
+
+.gear-scene-eq {
+  fill: var(--geo-chord);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gear-scene-eq.ok {
+  fill: var(--ok);
+}
+
+.gear-scene-handle {
+  fill: #ffffff;
+  stroke: var(--geo-tangent);
+  stroke-width: 3.2;
+  cursor: grab;
+  paint-order: stroke fill;
+  touch-action: none;
+}
+
+.gear-scene-handle.dragging {
+  cursor: grabbing;
+}
+
+.engine-readout-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+}
+
+@keyframes lock-celebrate {
+  0% { transform: translate(-50%, -50%) translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 215, 92, 0)); }
+  24% { transform: translate(-50%, -50%) translateY(-15px) scale(1.04); filter: drop-shadow(0 0 12px rgba(255, 215, 92, 0.55)); }
+  58% { transform: translate(-50%, -50%) translateY(-8px) scale(1.03); filter: drop-shadow(0 0 24px rgba(255, 215, 92, 0.78)); }
+  82% { transform: translate(-50%, -50%) translateY(-4px) scale(1.01); filter: drop-shadow(0 0 12px rgba(255, 215, 92, 0.42)); }
+  100% { transform: translate(-50%, -50%) translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 215, 92, 0)); }
+}
+
+@keyframes lock-aura {
+  0% { opacity: 0; transform: scale(0.92); }
+  22% { opacity: 0.92; transform: scale(1.04); }
+  64% { opacity: 0.74; transform: scale(1.12); }
+  84% { opacity: 0.34; transform: scale(1.16); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes engine-gear-solved {
+  0% {
+    transform: translate(-50%, -56%) scale(1.07);
+    filter:
+      drop-shadow(0 0 18px rgba(255, 220, 120, 0.92))
+      drop-shadow(0 0 34px rgba(255, 188, 84, 0.62))
+      drop-shadow(0 14px 28px rgba(255, 184, 77, 0.38));
+  }
+  28% {
+    transform: translate(-50%, -58%) scale(1.15);
+    filter:
+      drop-shadow(0 0 24px rgba(255, 226, 136, 0.98))
+      drop-shadow(0 0 44px rgba(255, 196, 92, 0.78))
+      drop-shadow(0 16px 32px rgba(255, 184, 77, 0.42));
+  }
+  100% {
+    transform: translate(-50%, -56%) scale(1.07);
+    filter:
+      drop-shadow(0 0 18px rgba(255, 220, 120, 0.92))
+      drop-shadow(0 0 34px rgba(255, 188, 84, 0.62))
+      drop-shadow(0 14px 28px rgba(255, 184, 77, 0.38));
+  }
+}
+
+@keyframes engine-gear-zone-solved {
+  0% {
+    box-shadow:
+      0 0 0 min(0.46vw, 4px) rgba(255, 214, 102, 0.82),
+      0 0 18px rgba(255, 214, 102, 0.55),
+      0 10px 22px rgba(20, 35, 55, 0.2);
+  }
+  28% {
+    box-shadow:
+      0 0 0 min(0.62vw, 6px) rgba(255, 225, 138, 0.96),
+      0 0 26px rgba(255, 216, 108, 0.75),
+      0 12px 24px rgba(20, 35, 55, 0.22);
+  }
+  100% {
+    box-shadow:
+      0 0 0 min(0.46vw, 4px) rgba(255, 214, 102, 0.82),
+      0 0 18px rgba(255, 214, 102, 0.55),
+      0 10px 22px rgba(20, 35, 55, 0.2);
+  }
+}
+
+@media (max-width: 1200px) {
+  .screen-grid { grid-template-columns: 250px 1fr 270px; }
+}
+
+@media (max-width: 1024px) {
+  .screen-grid,
+  .screen-grid.lobby-layout { grid-template-columns: 1fr; height: auto; }
+  .left-panel, .right-panel { padding: 0; }
+  #lobbyCards { grid-template-columns: 1fr; padding-left: 10px; }
+  .rules-card { max-height: none; }
+  body[data-page="tangent"] .right-panel,
+  body[data-page="engine"] .right-panel,
+  body[data-page="potion"] .right-panel { padding-bottom: 72px; }
+  .monster.lobby-monster img { max-height: 260px; }
+  body[data-page="tangent"] #ctrlStep1,
+  body[data-page="tangent"] #ctrlStep2,
+  body[data-page="tangent"] #ctrlStep3 {
+    width: min(88vw, 340px);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+  }
+  body[data-page="tangent"] .game-box {
+    min-height: 520px;
+  }
+  body[data-page="engine"] .game-box {
+    min-height: 680px;
+  }
+  .engine-stage {
+    padding: 4px 10px 124px 14px;
+  }
+  .engine-board {
+    width: min(92vw, 620px);
+    min-width: 0;
+    transform: translateY(6px);
+  }
+  body[data-page="engine"] #ctrl1,
+  body[data-page="engine"] #ctrl2,
+  body[data-page="engine"] #ctrl3,
+  body[data-page="engine"] #ctrl4,
+  body[data-page="engine"] #ctrl5,
+  body[data-page="engine"] #ctrl6 {
+    width: min(82vw, 440px);
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    z-index: 4;
+  }
+  .intro-monster { width: min(62vw, 420px); height: min(64vh, 420px); }
+  .intro-card { width: min(92vw, 560px); right: 4%; top: 8%; }
+
+  body[data-page="engine"] .intro-card {
+    max-width: min(92vw, 560px);
+  }
+
+  .engine-gear {
+    width: 30.5%;
+  }
+
+  .engine-gear-1 { left: 34.5%; top: 18.5%; }
+  .engine-gear-2 { left: 60%; top: 18.5%; }
+  .engine-gear-3 { left: 21.5%; top: 42.5%; }
+  .engine-gear-4 { left: 47%; top: 42.5%; }
+  .engine-gear-5 { left: 72.5%; top: 42.5%; }
+  .engine-gear-6 { left: 59.8%; top: 65.5%; }
+
+  body[data-page="potion"] .game-box {
+    min-height: 980px;
+    height: auto;
+  }
+
+  body[data-page="potion"] .potion-formula-shelf {
+    left: 12px;
+    right: 12px;
+    top: 14px;
+    width: auto;
+    height: auto;
+    max-height: 360px;
+  }
+
+  body[data-page="potion"] .potion-drop-wrap {
+    left: 50%;
+    right: auto;
+    bottom: 118px;
+    width: min(78vw, 470px);
+    height: min(94vw, 560px);
+    transform: translateX(-50%);
+  }
+
+  body[data-page="potion"] .center-controls {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+  }
+}
+
+@keyframes potion-bottle-celebrate {
+  0% { transform: translateY(0) scale(1); }
+  22% { transform: translateY(-12px) scale(1.02); }
+  56% { transform: translateY(-6px) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes potion-bottle-brew {
+  0% { transform: translateY(0); }
+  24% { transform: translateY(-6px); }
+  54% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes potion-bottle-shake {
+  0% { transform: rotate(0deg); }
+  14% { transform: rotate(-2.8deg); }
+  28% { transform: rotate(2.6deg); }
+  42% { transform: rotate(-2.2deg); }
+  58% { transform: rotate(2deg); }
+  74% { transform: rotate(-1.4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes potion-bottle-glow {
+  0% {
+    filter:
+      drop-shadow(0 18px 28px rgba(22, 36, 33, 0.14))
+      drop-shadow(0 0 0 rgba(255, 219, 118, 0));
+  }
+  26% {
+    filter:
+      drop-shadow(0 18px 30px rgba(22, 36, 33, 0.18))
+      drop-shadow(0 0 26px rgba(255, 223, 132, 0.92))
+      drop-shadow(0 0 60px rgba(255, 206, 96, 0.68));
+  }
+  64% {
+    filter:
+      drop-shadow(0 18px 32px rgba(22, 36, 33, 0.2))
+      drop-shadow(0 0 30px rgba(255, 228, 148, 0.82))
+      drop-shadow(0 0 74px rgba(255, 206, 96, 0.52));
+  }
+  100% {
+    filter:
+      drop-shadow(0 18px 28px rgba(22, 36, 33, 0.14))
+      drop-shadow(0 0 0 rgba(255, 219, 118, 0));
+  }
+}
+
+@keyframes game-character-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  50% { transform: rotate(0.8deg); }
+  75% { transform: rotate(2deg); }
+}
+
+body[data-page="engine"] #ctrl1,
+body[data-page="engine"] #ctrl2,
+body[data-page="engine"] #ctrl3,
+body[data-page="engine"] #ctrl4,
+body[data-page="engine"] #ctrl5,
+body[data-page="engine"] #ctrl6 {
+  left: 18px;
+  top: auto;
+  bottom: 96px;
+  width: min(50vw, 280px);
+  transform: none;
+  z-index: 4;
+}
+
+body[data-page="engine"] .center-controls {
+  position: absolute;
+  z-index: 5;
+  left: 34px;
+  bottom: 12px;
+  margin-top: 0;
+  transform: translateY(10px);
+  margin-top: 0;
+  padding-left: 0;
+  padding-bottom: 0;
+  justify-content: flex-start;
+}
+
+body[data-page="engine"] .center-controls .secondary,
+body[data-page="engine"] .center-controls .dark {
+  flex: 0 0 auto;
+}
+
+body[data-page="engine"] .info-strip {
+  display: none;
+}
+
+@keyframes potion-bubble-float {
+  0% { transform: translateY(var(--bubble-offset)) scale(1); }
+  22% { transform: translateY(calc(var(--bubble-offset) - 10px)) scale(1.02); }
+  58% { transform: translateY(calc(var(--bubble-offset) + 6px)) scale(0.992); }
+  100% { transform: translateY(var(--bubble-offset)) scale(1); }
+}
+
+/* Unified blue-tint lobby background based on a game section */
+body[data-page="tangent"] .screen,
+body[data-page="engine"] .screen,
+body[data-page="potion"] .screen,
+body[data-page="lobby"] .screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, #e7e7f3 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, #9cb8fd33 0%, transparent 50%),
+    radial-gradient(circle at 62% 18%, rgba(255,255,255,0.62) 0%, transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(208, 235, 244, 0.42) 0%, transparent 28%),
+    linear-gradient(180deg, #f0f0fa 0%, #eef2fb 100%);
+}
+
+body[data-page="tangent"] .screen::before,
+body[data-page="engine"] .screen::before,
+body[data-page="potion"] .screen::before,
+body[data-page="lobby"] .screen::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(circle at var(--ambient-a-x, 26%) var(--ambient-a-y, 34%), rgba(150, 212, 171, 0.36) 0%, transparent 10%);
+  filter: blur(28px);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body[data-page="tangent"] .screen::after,
+body[data-page="engine"] .screen::after,
+body[data-page="potion"] .screen::after,
+body[data-page="lobby"] .screen::after {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background:
+    radial-gradient(circle at var(--ambient-b-x, 72%) var(--ambient-b-y, 62%), rgba(190, 171, 232, 0.34) 0%, transparent 10%);
+  filter: blur(24px);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body[data-page="tangent"] .screen-grid,
+body[data-page="engine"] .screen-grid,
+body[data-page="potion"] .screen-grid,
+body[data-page="lobby"] .left-panel,
+body[data-page="lobby"] .center-stage {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-page="lobby"] .speech,
+body[data-page="lobby"] .lobby-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(248, 250, 255, 0.72));
+  border: 1px solid rgba(255,255,255,0.44);
+  box-shadow: 0 18px 36px rgba(30, 41, 59, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+
+
+body[data-page="lobby"] #lobbyCards {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 34px;
+  height: auto;
+  min-height: 100%;
+  padding: 12px 18px 24px 18px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  width: min(100%, 520px);
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+body[data-page="lobby"] .lobby-card:hover {
+  transform: translateY(-4px);
+  box-shadow: none;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] {
+  margin-left: 14px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  margin-left: 120px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  margin-left: 44px;
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(247,250,255,0.78));
+  border: 8px solid rgba(255,255,255,0.82);
+  box-shadow: 0 22px 46px rgba(30, 41, 59, 0.14);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body[data-page="lobby"] .lobby-orbit-card::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(58, 87, 149, 0.22);
+  animation: lobbyOrbitSpin 18s linear infinite;
+}
+
+body[data-page="lobby"] .lobby-orbit-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,0.92), transparent 34%),
+    radial-gradient(circle at 72% 72%, rgba(156,184,253,0.22), transparent 38%),
+    linear-gradient(180deg, rgba(240,240,250,0.72), rgba(238,242,251,0.34));
+  filter: blur(10px);
+  z-index: -1;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 188px;
+  height: 188px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.78);
+  animation: lobbyFloat 5.8s ease-in-out infinite;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] .mini img {
+  transform: translateX(-8px);
+}
+
+body[data-page="lobby"] .lobby-card .stars {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  line-height: 1;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 20px rgba(30, 41, 59, 0.10);
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: 20px 22px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(248,250,255,0.72));
+  border: 1px solid rgba(255,255,255,0.54);
+  box-shadow: 0 18px 36px rgba(30, 41, 59, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  margin: 0;
+  font-size: 31px;
+  line-height: 1.02;
+  text-align: left;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: left;
+  align-self: auto;
+}
+
+@keyframes lobbyOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lobbyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (max-width: 1100px) {
+  body[data-page="lobby"] .lobby-card[data-card-index="0"],
+  body[data-page="lobby"] .lobby-card[data-card-index="1"],
+  body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+    margin-left: 0;
+  }
+
+  body[data-page="lobby"] .lobby-card-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  body[data-page="lobby"] .lobby-orbit-card {
+    width: 220px;
+    height: 220px;
+  }
+
+  body[data-page="lobby"] .lobby-card .mini {
+    width: 166px;
+    height: 166px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="lobby"] #lobbyCards {
+    align-items: stretch;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  body[data-page="lobby"] .lobby-card {
+    width: 100%;
+  }
+
+  body[data-page="lobby"] .lobby-card-shell {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body[data-page="lobby"] .lobby-card-copy {
+    width: min(100%, 420px);
+  }
+}
+
+body[data-page="lobby"] .center-stage {
+  grid-template-rows: auto;
+  align-content: start;
+  overflow: visible;
+}
+
+body[data-page="lobby"] .game-box {
+  min-height: 880px;
+  height: auto;
+  overflow: visible;
+}
+
+body[data-page="lobby"] #lobbyCards {
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="lobby"] .game-box {
+    min-height: 760px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="lobby"] .game-box {
+    min-height: auto;
+  }
+}
+
+body[data-page="lobby"] #lobbyCards {
+  gap: 16px;
+  padding: 6px 10px 10px 10px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  width: min(100%, 468px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] {
+  margin-left: 8px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  margin-left: 76px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  margin-left: 26px;
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 18px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  width: 188px;
+  height: 188px;
+  border-width: 6px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card::before {
+  inset: 11px;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 142px;
+  height: 142px;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 114px;
+  height: 114px;
+}
+
+body[data-page="lobby"] .lobby-card .stars {
+  top: 12px;
+  right: 12px;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 24px;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  font-size: 26px;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+body[data-page="lobby"] .game-box {
+  min-height: 0;
+}
+
+body[data-page="lobby"] #lobbyCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "top top"
+    "left right";
+  align-items: start;
+  justify-items: center;
+  gap: 18px 26px;
+  padding: 0 8px 8px 8px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  width: 100%;
+  max-width: 500px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] {
+  grid-area: top;
+  margin-left: 0;
+  transform: translateX(-10px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  grid-area: left;
+  margin-left: 0;
+  justify-self: start;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  grid-area: right;
+  margin-left: 0;
+  justify-self: end;
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  width: 220px;
+  height: 220px;
+  border-width: 7px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card::before {
+  inset: 12px;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 168px;
+  height: 168px;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 136px;
+  height: 136px;
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  padding: 18px 18px;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  font-size: 28px;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  font-size: 16px;
+}
+
+body[data-page="lobby"] .game-box {
+  min-height: 720px;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="lobby"] #lobbyCards {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "top"
+      "left"
+      "right";
+    justify-items: center;
+  }
+
+  body[data-page="lobby"] .lobby-card[data-card-index="0"],
+  body[data-page="lobby"] .lobby-card[data-card-index="1"],
+  body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+    justify-self: center;
+    transform: none;
+  }
+
+  body[data-page="lobby"] .lobby-card-shell {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  body[data-page="lobby"] .lobby-orbit-card {
+    width: 200px;
+    height: 200px;
+  }
+
+  body[data-page="lobby"] .lobby-card .mini {
+    width: 152px;
+    height: 152px;
+  }
+
+  body[data-page="lobby"] .game-box {
+    min-height: 900px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="lobby"] .lobby-card-shell {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  body[data-page="lobby"] .game-box {
+    min-height: auto;
+  }
+}
+
+body[data-page="lobby"] #lobbyCards {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "leftTop right"
+    "leftBottom right";
+  align-items: center;
+  gap: 22px 28px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] {
+  grid-area: leftTop;
+  justify-self: start;
+  align-self: end;
+  transform: none;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  grid-area: leftBottom;
+  justify-self: start;
+  align-self: start;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  grid-area: right;
+  justify-self: end;
+  align-self: center;
+}
+
+body[data-page="lobby"] .game-box {
+  min-height: 640px;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="lobby"] #lobbyCards {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "leftTop"
+      "leftBottom"
+      "right";
+  }
+
+  body[data-page="lobby"] .lobby-card[data-card-index="0"],
+  body[data-page="lobby"] .lobby-card[data-card-index="1"],
+  body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+    justify-self: center;
+    align-self: auto;
+  }
+}
+
+body[data-page="lobby"] #lobbyCards {
+  gap: 34px 16px;
+  padding: 24px 26px 12px 48px;
+}
+
+body[data-page="lobby"] .lobby-card[data-card-index="0"],
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  justify-self: center;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  justify-self: start;
+}
+
+body[data-page="lobby"] #lobbyCards {
+  gap: 42px 14px;
+  padding: 30px 18px 18px 92px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  max-width: 560px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  align-self: end;
+  transform: translateY(36px);
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  grid-template-columns: 246px minmax(0, 1fr);
+  gap: 20px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  width: 246px;
+  height: 246px;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 188px;
+  height: 188px;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 150px;
+  height: 150px;
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  padding: 20px 20px;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  font-size: 31px;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  font-size: 17px;
+}
+
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  align-self: center;
+  justify-self: start;
+  transform: translateY(-18px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translateX(20px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .lobby-card-copy {
+  max-width: 240px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translateX(44px);
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 8px 10px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .lobby-card-copy {
+  max-width: none;
+  padding: 8px 10px;
+}
+
+body[data-page="lobby"] .lobby-card .stars {
+  top: -14px;
+  right: 50%;
+  transform: translateX(50%);
+  padding: 8px 14px;
+  min-width: 92px;
+  text-align: center;
+  z-index: 3;
+}
+
+body[data-page="lobby"] .lobby-card .stars {
+  top: 8px;
+  z-index: 10;
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 24px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  max-width: 620px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  width: 272px;
+  height: 272px;
+  position: relative;
+}
+
+body[data-page="lobby"] .lobby-orbit-halo {
+  z-index: 0;
+  opacity: 0.68;
+}
+
+body[data-page="lobby"] .lobby-card .mini,
+body[data-page="lobby"] .lobby-card-copy,
+body[data-page="lobby"] .lobby-card .stars {
+  position: relative;
+  z-index: 2;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 206px;
+  height: 206px;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 166px;
+  height: 166px;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  font-size: 34px;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  font-size: 18px;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translateX(76px);
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  grid-template-columns: 286px minmax(0, 1fr);
+  gap: 24px;
+}
+
+body[data-page="lobby"] .lobby-card {
+  max-width: 650px;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  width: 286px;
+  height: 286px;
+  background: transparent;
+  isolation: isolate;
+}
+
+body[data-page="lobby"] .lobby-orbit-card::before {
+  z-index: 1;
+}
+
+body[data-page="lobby"] .lobby-orbit-halo {
+  z-index: 0;
+  opacity: 0.52;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 216px;
+  height: 216px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 176px;
+  height: 176px;
+}
+
+body[data-page="lobby"] .lobby-card-copy,
+body[data-page="lobby"] .lobby-card .mini,
+body[data-page="lobby"] .lobby-card .stars {
+  position: relative;
+  z-index: 3;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translateX(92px);
+  z-index: 5;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  transform: translate(-24px, -18px);
+  z-index: 2;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translateX(92px);
+  z-index: 2;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  transform: translate(-24px, -18px);
+  z-index: 4;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
+  transform: translate(92px, -28px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  transform: translate(-24px, -54px);
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  display: grid;
+  place-items: center;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  width: 188px;
+  height: 188px;
+  object-fit: contain;
+  object-position: center;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] .mini img,
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .mini img,
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .mini img {
+  transform: none;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
+  transform: translate(-24px, -78px);
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  display: block;
+  width: 202px;
+  height: 202px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center center;
+  margin: 0;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .lobby-orbit-halo {
+  inset: 10px;
+  opacity: 0.38;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .mini img {
+  width: 210px;
+  height: 210px;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 216px;
+  height: 216px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+  overflow: hidden;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 202px;
+  height: 202px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center center;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] .mini img,
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .mini img,
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .mini img {
+  transform: translate(-50%, -50%);
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  position: relative;
+  z-index: 6;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .lobby-orbit-halo {
+  inset: 14px;
+  opacity: 0.28;
+  filter: blur(6px);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .mini img {
+  width: 198px;
+  height: 198px;
+  transform: translate(-46%, -50%);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] .mini img {
+  width: 204px;
+  height: 204px;
+  transform: translate(-50%, -50%);
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .mini img {
+  width: 206px;
+  height: 206px;
+  transform: translate(-49%, -50%);
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .lobby-orbit-halo {
+  inset: 22px !important;
+  opacity: 0.16 !important;
+  filter: blur(3px) !important;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  width: 216px !important;
+  height: 216px !important;
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 216px !important;
+  height: 216px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.9) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7) !important;
+  overflow: hidden !important;
+  will-change: transform !important;
+  animation: lobbyFloatFinal 4.8s ease-in-out infinite !important;
+}
+
+body[data-page="lobby"] .lobby-card .mini img {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  display: block !important;
+  margin: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] .mini img {
+  width: 206px !important;
+  height: 206px !important;
+  transform: translate(-48%, -49%) !important;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] .mini img {
+  width: 206px !important;
+  height: 206px !important;
+  transform: translate(-40%, -48%) !important;
+}
+
+body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] .mini img {
+  width: 210px !important;
+  height: 210px !important;
+  transform: translate(-47%, -48%) !important;
+}
+
+body[data-page="lobby"] .lobby-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+}
+
+body[data-page="lobby"] .lobby-card .stars {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: 10px !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, 0) !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-width: 96px !important;
+  text-align: center !important;
+  z-index: 12 !important;
+}
+
+@keyframes lobbyFloatFinal {
+  0%, 100% { transform: translateY(-2px) scale(1); }
+  50% { transform: translateY(-12px) scale(1.018); }
+}
+
+@keyframes lobbyFloatFinalSoft {
+  0%, 100% { transform: translateY(2px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.01); }
+}
+
+body[data-page="lobby"] .lobby-card .mini {
+  animation: lobbyFloatFinalSoft 5.2s ease-in-out infinite !important;
+}

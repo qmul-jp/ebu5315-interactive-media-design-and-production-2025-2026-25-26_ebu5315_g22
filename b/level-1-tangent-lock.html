@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tangent Lock</title>
+  <link rel="stylesheet" href="styles/shell.css">
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="head-unify.css">
+  <link rel="stylesheet" href="chat-widget.css">
+</head>
+<body data-page="tangent">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand brand-link" href="../a/index.html"><img src="image/logo.jpeg" alt="logo"><span id="siteTitle"></span></a>
+      <div class="breadcrumb"><span class="breadcrumb-sep">&rsaquo;</span><a id="crumbGame" href="lobby.html">Game</a> &rsaquo; <span id="crumbPage"></span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="settingsToggle" type="button">&#9881;</button>
+        <div class="profile-icon" aria-hidden="true"></div>
+      </div>
+      <div class="settings-menu" id="settingsMenu">
+        <button class="settings-item" id="toggleLang" type="button"><span>&#127760;</span><span id="settingLabel1"></span><span class="value" id="settingValue1"></span></button>
+        <button class="settings-item" id="toggleMode" type="button"><span>&#9881;</span><span id="settingLabel2"></span><span class="value" id="settingValue2"></span></button>
+        <button class="settings-item" id="toggleVoice" type="button"><span>&#128066;</span><span id="settingLabel3"></span><span class="value" id="settingValue3"></span></button>
+        <button class="settings-item" id="toggleFontSize" type="button"><span>Aa</span><span id="settingLabel4"></span><span class="value" id="settingValue4"></span></button>
+      </div>
+    </header>
+
+    <main class="screen">
+      <div class="screen-grid">
+        <section class="left-panel">
+          <div class="progress-card">
+            <div class="progress-head">
+              <span id="progressLabel">Progress</span>
+              <span id="progressText">0/3</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <div class="speech" id="speechText"></div>
+          <div class="monster"><img src="image/game1.jpeg" alt="monster1"></div>
+        </section>
+
+        <section class="center-stage">
+          <div class="game-box">
+            <img id="lockBg" src="image/fPDDQfw9Y.jpeg" alt="lock">
+            <div id="lockHoleStage">
+              <svg class="scene-svg" viewBox="0 0 600 600">
+                <circle class="geo-circle" cx="300" cy="300" r="292"></circle>
+                <line id="lineTangent" x1="70" y1="8" x2="530" y2="8" class="geo-tangent" />
+                <line id="radiusGuide" x1="300" y1="300" x2="300" y2="8" class="geo-radius-guide" />
+                <g id="rightAngleHint" class="hidden">
+                  <path id="rightAnglePath" d="M300 52 L344 52 L344 8" fill="none" class="geo-radius-mark" />
+                </g>
+                <g id="radiusMark" class="hidden">
+                  <line x1="300" y1="300" x2="300" y2="8" class="geo-radius" />
+                  <path d="M300 26 L318 26 L318 8" fill="none" class="geo-radius-mark" />
+                </g>
+                <circle id="centerPoint" cx="300" cy="300" r="10" class="geo-point hidden"></circle>
+                <g>
+                  <line id="lineL" x1="300" y1="300" x2="48" y2="438" class="geo-line" />
+                  <line id="lineR" x1="300" y1="300" x2="48" y2="162" class="geo-line" />
+                  <line id="step2Chord" x1="48" y1="438" x2="48" y2="162" class="geo-chord hidden" />
+                </g>
+                <g id="equalMark" class="hidden">
+                  <text id="equalMarkA" x="106" y="210" class="geo-equal">=</text>
+                  <text id="equalMarkB" x="106" y="404" class="geo-equal">=</text>
+                </g>
+                <g id="chordGroup" class="hidden">
+                  <line id="step3Chord" x1="90" y1="420" x2="510" y2="420" class="geo-chord" />
+                  <line id="step3Bisector" x1="300" y1="300" x2="300" y2="420" class="geo-radius-guide" />
+                  <circle id="step3Mid" cx="300" cy="420" r="10" class="geo-point"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="info-strip" id="stageInfo"></div>
+            <div class="formula-shelf" id="ctrlStep1"><label><span id="lblTangentAngle">Tangent angle</span> <input id="tangentRange" type="range" min="-45" max="45" value="-20"></label></div>
+            <div class="formula-shelf hidden" id="ctrlStep2"><label><span id="lblLeftArm">Left arm</span> <input id="leftRange" type="range" min="0" max="359" value="130"></label><label><span id="lblRightArm">Right arm</span> <input id="rightRange" type="range" min="0" max="359" value="230"></label></div>
+            <div class="formula-shelf hidden" id="ctrlStep3">
+              <label><span id="lblChordY">Chord Y</span> <input id="chordYRange" type="range" min="70" max="530" value="360"></label>
+              <label><span id="lblChordX">Chord X</span> <input id="chordXRange" type="range" min="70" max="530" value="300"></label>
+              <label><span id="lblChordAngle">Chord angle</span> <input id="chordAngleRange" type="range" min="-80" max="80" value="0"></label>
+            </div>
+          </div>
+          <div class="center-controls"><button class="secondary" id="verifyBtn" type="button">Verify</button><button class="dark" id="finishBtn" type="button" disabled>Finish</button></div>
+        </section>
+
+        <aside class="right-panel"><div class="rules-card"><h3 id="rulesTitle">Rules</h3><ul id="rulesList"></ul></div></aside>
+      </div>
+    </main>
+
+    <footer class="bottom"><span id="askIcon">?</span></footer>
+  </div>
+
+  <div class="modal" id="doneModal"><div class="modal-card"><div style="font-size:4.25rem;">&#10003;</div><h2 id="doneTitle"></h2><div class="stars">★★★★★</div><div class="btn-row" style="justify-content:center;"><button class="primary" id="doneBtn1" type="button"></button><button class="primary" id="doneBtn2" type="button"></button><button class="dark" id="doneBtn3" type="button"></button></div></div></div>
+  <div class="intro-overlay show" id="introOverlay">
+    <div class="intro-monster"><img src="image/game1.jpeg" alt="intro-monster"></div>
+    <div class="intro-card" id="introCard">
+      <h3 id="introTitle"></h3>
+      <p id="introText"></p>
+      <div class="btn-row"><button class="primary" id="introOkBtn" type="button">OK</button></div>
+    </div>
+  </div>
+
+  <script src="scripts/content.js"></script>
+  <script src="scripts/common.js"></script>
+  <script src="head-unify.js"></script>
+  <script src="ambient-blobs.js"></script>
+  <script src="scripts/level1.js"></script>
+  <script src="chat-widget.js"></script>
+</body>
+</html>
+
+

@@ -6,6 +6,7 @@ An interactive web-based learning platform designed to help students master **ci
 
 ## 🚀 Features
 
+<<<<<<< HEAD
 ### 🎠 Interactive Carousel
 * Drag to slide through 11 theorem images
 * Smooth **page-flip style animation**
@@ -21,6 +22,13 @@ An interactive web-based learning platform designed to help students master **ci
 * Floating chat icon on the right side
 * Expandable chatbox with input field and send button
 * Supports connection with **Doubao API**
+=======
+Zhou Ruoxuan, 2024213577, 241118854, 2024213577@bupt.cn，game
+
+Gui Yutong, 2024213580, 241118083, 2700358023@qq.com，quiz
+
+Wang Jiayue，2024213601，241118544，2024213601@bupt.cn，homepage
+>>>>>>> main
 
 ### 🌍 Language Toggle
 * Supports **English / Chinese** switching
