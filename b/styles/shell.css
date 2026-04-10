@@ -7,6 +7,9 @@
   --muted: #5f6b78;
   --card-bg: #efeff1;
   --speech-bg: #f4f4f6;
+  --speech-bg-soft: #f7f9f3;
+  --speech-border: rgba(255, 255, 255, 0.52);
+  --speech-tail-shadow: rgba(45, 64, 48, 0.08);
   --overlay-bg: rgba(11, 18, 28, 0.7);
   --game-surface: rgba(255, 255, 255, 0.72);
   --lock-overlay: rgba(236, 240, 246, 0.78);
@@ -22,6 +25,29 @@
   --ok: #1f8a4c;
   --bad: #b64a3a;
   --shadow: 0 8px 24px rgba(20, 35, 55, 0.08);
+  --lobby-screen-top: #f0f0fa;
+  --lobby-screen-bottom: #eef2fb;
+  --lobby-screen-glow-a: rgba(255, 255, 255, 0.62);
+  --lobby-screen-glow-b: rgba(208, 235, 244, 0.42);
+  --lobby-ambient-a: rgba(150, 212, 171, 0.36);
+  --lobby-ambient-b: rgba(190, 171, 232, 0.34);
+  --lobby-glass-top: rgba(255, 255, 255, 0.88);
+  --lobby-glass-bottom: rgba(248, 250, 255, 0.74);
+  --lobby-glass-border: rgba(255, 255, 255, 0.52);
+  --lobby-glass-shadow: rgba(30, 41, 59, 0.12);
+  --lobby-orbit-shell-top: rgba(255, 255, 255, 0.92);
+  --lobby-orbit-shell-bottom: rgba(247, 250, 255, 0.78);
+  --lobby-orbit-shell-border: rgba(255, 255, 255, 0.82);
+  --lobby-orbit-ring: rgba(58, 87, 149, 0.22);
+  --lobby-halo-highlight: rgba(255, 255, 255, 0.92);
+  --lobby-halo-accent: rgba(156, 184, 253, 0.22);
+  --lobby-halo-base-top: rgba(240, 240, 250, 0.72);
+  --lobby-halo-base-bottom: rgba(238, 242, 251, 0.34);
+  --lobby-mini-bg: rgba(255, 255, 255, 0.9);
+  --lobby-mini-border: rgba(255, 255, 255, 0.7);
+  --lobby-stars-bg: rgba(255, 255, 255, 0.9);
+  --lobby-stars-shadow: rgba(30, 41, 59, 0.1);
+  --lobby-arrow: rgba(58, 87, 149, 0.16);
 }
 
 * { box-sizing: border-box; }
@@ -41,6 +67,9 @@ body[data-mode="1"] {
   --muted: #b8c4d0;
   --card-bg: #364454;
   --speech-bg: #323f4d;
+  --speech-bg-soft: #2b3744;
+  --speech-border: rgba(159, 179, 198, 0.22);
+  --speech-tail-shadow: rgba(0, 0, 0, 0.24);
   --overlay-bg: rgba(4, 8, 14, 0.8);
   --game-surface: rgba(24, 34, 46, 0.72);
   --lock-overlay: rgba(40, 56, 73, 0.8);
@@ -49,6 +78,29 @@ body[data-mode="1"] {
   --geo-radius: #69d18e;
   --geo-line: #c0cada;
   --geo-chord: #c6a5f2;
+  --lobby-screen-top: #1d2732;
+  --lobby-screen-bottom: #24303d;
+  --lobby-screen-glow-a: rgba(118, 136, 175, 0.18);
+  --lobby-screen-glow-b: rgba(78, 119, 168, 0.16);
+  --lobby-ambient-a: rgba(94, 168, 124, 0.18);
+  --lobby-ambient-b: rgba(138, 118, 186, 0.2);
+  --lobby-glass-top: rgba(51, 63, 77, 0.9);
+  --lobby-glass-bottom: rgba(40, 52, 66, 0.78);
+  --lobby-glass-border: rgba(159, 179, 198, 0.2);
+  --lobby-glass-shadow: rgba(0, 0, 0, 0.24);
+  --lobby-orbit-shell-top: rgba(57, 72, 89, 0.92);
+  --lobby-orbit-shell-bottom: rgba(43, 56, 69, 0.82);
+  --lobby-orbit-shell-border: rgba(153, 175, 198, 0.16);
+  --lobby-orbit-ring: rgba(148, 180, 255, 0.34);
+  --lobby-halo-highlight: rgba(139, 181, 255, 0.16);
+  --lobby-halo-accent: rgba(118, 146, 225, 0.2);
+  --lobby-halo-base-top: rgba(54, 68, 84, 0.36);
+  --lobby-halo-base-bottom: rgba(35, 47, 61, 0.08);
+  --lobby-mini-bg: rgba(63, 77, 92, 0.92);
+  --lobby-mini-border: rgba(173, 191, 208, 0.16);
+  --lobby-stars-bg: rgba(56, 70, 86, 0.94);
+  --lobby-stars-shadow: rgba(0, 0, 0, 0.22);
+  --lobby-arrow: rgba(148, 180, 255, 0.24);
 }
 
 body[data-mode="2"] {
@@ -59,6 +111,9 @@ body[data-mode="2"] {
   --muted: #607664;
   --card-bg: #eaf1df;
   --speech-bg: #f2f8eb;
+  --speech-bg-soft: #edf5e4;
+  --speech-border: rgba(191, 207, 180, 0.56);
+  --speech-tail-shadow: rgba(58, 78, 50, 0.08);
   --overlay-bg: rgba(32, 48, 30, 0.55);
   --game-surface: rgba(240, 248, 233, 0.75);
   --lock-overlay: rgba(223, 236, 214, 0.78);
@@ -67,6 +122,29 @@ body[data-mode="2"] {
   --geo-radius: #2f8d4d;
   --geo-line: #607664;
   --geo-chord: #8a62be;
+  --lobby-screen-top: #edf4e8;
+  --lobby-screen-bottom: #e7f0df;
+  --lobby-screen-glow-a: rgba(247, 252, 240, 0.72);
+  --lobby-screen-glow-b: rgba(198, 222, 184, 0.3);
+  --lobby-ambient-a: rgba(154, 201, 142, 0.26);
+  --lobby-ambient-b: rgba(201, 189, 147, 0.2);
+  --lobby-glass-top: rgba(249, 252, 244, 0.9);
+  --lobby-glass-bottom: rgba(236, 244, 228, 0.8);
+  --lobby-glass-border: rgba(197, 212, 188, 0.68);
+  --lobby-glass-shadow: rgba(88, 112, 77, 0.12);
+  --lobby-orbit-shell-top: rgba(250, 252, 246, 0.94);
+  --lobby-orbit-shell-bottom: rgba(238, 245, 231, 0.84);
+  --lobby-orbit-shell-border: rgba(216, 228, 206, 0.9);
+  --lobby-orbit-ring: rgba(111, 138, 93, 0.26);
+  --lobby-halo-highlight: rgba(255, 255, 255, 0.78);
+  --lobby-halo-accent: rgba(184, 212, 160, 0.24);
+  --lobby-halo-base-top: rgba(237, 244, 232, 0.72);
+  --lobby-halo-base-bottom: rgba(229, 238, 220, 0.3);
+  --lobby-mini-bg: rgba(249, 252, 244, 0.94);
+  --lobby-mini-border: rgba(206, 220, 196, 0.76);
+  --lobby-stars-bg: rgba(249, 252, 244, 0.94);
+  --lobby-stars-shadow: rgba(93, 115, 83, 0.12);
+  --lobby-arrow: rgba(111, 138, 93, 0.18);
 }
 
  .app {
