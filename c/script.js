@@ -11,7 +11,7 @@
   circle_area_circumference: "images/topics/circle_area_circumference.png",
   sector_arc_segment: "images/topics/sector_arc_segment.png"
 };
-
+  
 const topicMeta = [
   {
     key: "tangent_radius_perpendicular",
@@ -167,6 +167,9 @@ const uiText = {
     quiz: "Quiz",
     topics: "Quiz Menu",
     darkMode: "Dark Mode",
+    blankAnswer: "Your Answer",
+    blankPlaceholder: "Type your answer here",
+    pleaseTypeAnswer: "Please type your answer first."
   },
   zh: {
     langBtn: "EN",
@@ -231,6 +234,9 @@ const uiText = {
     quiz: "测验",
     topics: "测验菜单",
     darkMode: "黑夜",
+    blankAnswer: "你的答案",
+    blankPlaceholder: "请在这里输入答案",
+    pleaseTypeAnswer: "请先输入答案。"
   }
 };
 
@@ -280,19 +286,23 @@ const questionBank = {
     Challenge: [
       {
         id: "trp_c_1",
+        type: "blank",
         caption: {
           en: "Figure: Radius OA meets tangent AB at A.",
           zh: "图示：半径 OA 与切线 AB 在 A 点相交。"
         },
         question: {
-          en: "If ∠OAB = x, which value must x take?",
-          zh: "若 ∠OAB = x，则 x 必定是多少？"
+          en: "If ∠OAB = x, find x.",
+          zh: "若 ∠OAB = x，求 x。"
         },
-        options: { en: ["30°", "45°", "90°", "120°"], zh: ["30°", "45°", "90°", "120°"] },
         correctAnswer: { en: "90°", zh: "90°" },
+        acceptedAnswers: {
+          en: ["90°", "90"],
+          zh: ["90°", "90"]
+        },
         explanation: {
-          en: "The tangent-radius angle is always a right angle.",
-          zh: "切线与半径形成的角一定是直角。"
+          en: "A tangent is perpendicular to the radius at the point of tangency.",
+          zh: "切线在切点处与半径垂直。"
         }
       }
     ]
@@ -346,19 +356,23 @@ const questionBank = {
     Challenge: [
       {
         id: "tri_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: O is the centre, OA = OB, and ∠OAB = 35°.",
-          zh: "图示：O 为圆心，OA = OB，且 ∠OAB = 35°。"
+          en: "Figure: OA and OB are radii of the same circle.",
+          zh: "图示：OA 和 OB 是同一圆的两条半径。"
         },
         question: {
-          en: "Find ∠AOB.",
-          zh: "求 ∠AOB。"
+          en: "If triangle OAB is formed, complete: OA ___ OB.",
+          zh: "若构成三角形 OAB，填空：OA ___ OB。"
         },
-        options: { en: ["35°", "70°", "110°", "145°"], zh: ["35°", "70°", "110°", "145°"] },
-        correctAnswer: { en: "110°", zh: "110°" },
+        correctAnswer: { en: "=", zh: "=" },
+        acceptedAnswers: {
+          en: ["=", "equals"],
+          zh: ["=", "等于"]
+        },
         explanation: {
-          en: "Base angles are equal, so angles at A and B are both 35°. Sum of angles in triangle gives 180° - 70° = 110°.",
-          zh: "底角相等，所以 A、B 两角均为 35°。三角形内角和为 180°，因此 ∠AOB = 180° - 70° = 110°。"
+          en: "All radii of the same circle are equal.",
+          zh: "同一圆的所有半径都相等。"
         }
       }
     ]
@@ -412,22 +426,23 @@ const questionBank = {
     Challenge: [
       {
         id: "pbc_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: AB is a chord, M is its midpoint, O is the centre.",
-          zh: "图示：AB 是弦，M 为其中点，O 为圆心。"
+          en: "Figure: AB is a chord and its perpendicular bisector is drawn.",
+          zh: "图示：AB 是一条弦，作出了它的垂直平分线。"
         },
         question: {
-          en: "Which statement is always true?",
-          zh: "以下哪一项恒成立？"
+          en: "The perpendicular bisector of chord AB passes through the ___.",
+          zh: "弦 AB 的垂直平分线经过圆的___。"
         },
-        options: {
-          en: ["OA = AB", "OM ⟂ AB", "OM ∥ AB", "M is on the circumference"],
-          zh: ["OA = AB", "OM ⟂ AB", "OM ∥ AB", "M 在圆周上"]
+        correctAnswer: { en: "centre", zh: "圆心" },
+        acceptedAnswers: {
+          en: ["centre", "center"],
+          zh: ["圆心"]
         },
-        correctAnswer: { en: "OM ⟂ AB", zh: "OM ⟂ AB" },
         explanation: {
-          en: "A chord’s perpendicular bisector passes through the centre, so OM is perpendicular to AB.",
-          zh: "弦的垂直平分线经过圆心，因此 OM 垂直于 AB。"
+          en: "The perpendicular bisector of any chord passes through the centre of the circle.",
+          zh: "任意弦的垂直平分线都经过圆心。"
         }
       }
     ]
@@ -475,19 +490,23 @@ const questionBank = {
     Challenge: [
       {
         id: "cat_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: ∠AOB = 2∠ACB.",
-          zh: "图示：∠AOB = 2∠ACB。"
+          en: "Figure: The angle at the centre and the angle at the circumference stand on the same arc.",
+          zh: "图示：圆心角和圆周角所对的是同一条弧。"
         },
         question: {
-          en: "If the angle at the centre is 150°, what is the angle at the circumference on the same arc?",
-          zh: "若圆心角为 150°，则同弧所对的圆周角是多少？"
+          en: "If the angle at the circumference is 35°, the angle at the centre is ___.",
+          zh: "若圆周角为 35°，则圆心角为___。"
         },
-        options: { en: ["45°", "60°", "75°", "150°"], zh: ["45°", "60°", "75°", "150°"] },
-        correctAnswer: { en: "75°", zh: "75°" },
+        correctAnswer: { en: "70°", zh: "70°" },
+        acceptedAnswers: {
+          en: ["70°", "70"],
+          zh: ["70°", "70"]
+        },
         explanation: {
-          en: "The circumference angle is half the central angle: 150° ÷ 2 = 75°.",
-          zh: "圆周角是圆心角的一半：150° ÷ 2 = 75°。"
+          en: "The angle at the centre is twice the angle at the circumference.",
+          zh: "同弧所对的圆心角等于圆周角的两倍。"
         }
       }
     ]
@@ -538,19 +557,23 @@ const questionBank = {
     Challenge: [
       {
         id: "ais_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: AB is diameter, C is on the circle, and ∠ABC = 28°.",
-          zh: "图示：AB 为直径，C 在圆上，且 ∠ABC = 28°。"
+          en: "Figure: AB is a diameter and C lies on the circle.",
+          zh: "图示：AB 是直径，C 在圆上。"
         },
         question: {
-          en: "Find ∠BAC.",
-          zh: "求 ∠BAC。"
+          en: "Find ∠ACB.",
+          zh: "求 ∠ACB。"
         },
-        options: { en: ["28°", "34°", "62°", "90°"], zh: ["28°", "34°", "62°", "90°"] },
-        correctAnswer: { en: "62°", zh: "62°" },
+        correctAnswer: { en: "90°", zh: "90°" },
+        acceptedAnswers: {
+          en: ["90°", "90"],
+          zh: ["90°", "90"]
+        },
         explanation: {
-          en: "∠ACB = 90°. So ∠BAC = 180° - 90° - 28° = 62°.",
-          zh: "∠ACB = 90°，所以 ∠BAC = 180° - 90° - 28° = 62°。"
+          en: "The angle in a semicircle is always 90 degrees.",
+          zh: "半圆所对的圆周角恒为 90°。"
         }
       }
     ]
@@ -601,19 +624,23 @@ const questionBank = {
     Challenge: [
       {
         id: "sse_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: AB is a chord, and C and D lie on the same segment.",
-          zh: "图示：AB 是弦，C 与 D 位于同一弧段上。"
+          en: "Figure: Two angles stand on the same chord AB.",
+          zh: "图示：两个圆周角都对着同一条弦 AB。"
         },
         question: {
-          en: "If ∠ADB = x and ∠ACB = 3x - 20, find x.",
-          zh: "若 ∠ADB = x，∠ACB = 3x - 20，求 x。"
+          en: "Angles in the same segment are ___.",
+          zh: "同弧所对的圆周角___。"
         },
-        options: { en: ["8", "10", "12", "14"], zh: ["8", "10", "12", "14"] },
-        correctAnswer: { en: "10", zh: "10" },
+        correctAnswer: { en: "equal", zh: "相等" },
+        acceptedAnswers: {
+          en: ["equal"],
+          zh: ["相等"]
+        },
         explanation: {
-          en: "Same-segment angles are equal, so x = 3x - 20. Hence 2x = 20, x = 10.",
-          zh: "同弧所对圆周角相等，所以 x = 3x - 20，解得 2x = 20，x = 10。"
+          en: "Angles standing on the same chord or arc in the same segment are equal.",
+          zh: "同弧或同弦所对的圆周角相等。"
         }
       }
     ]
@@ -660,20 +687,24 @@ const questionBank = {
     ],
     Challenge: [
       {
-        id: "cq_c_1",
+        id: "cyq_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: ABCD is cyclic and ∠B = x + 20, ∠D = 2x - 15.",
-          zh: "图示：ABCD 为圆内接四边形，∠B = x + 20，∠D = 2x - 15。"
+          en: "Figure: ABCD is a cyclic quadrilateral.",
+          zh: "图示：ABCD 是圆内接四边形。"
         },
         question: {
-          en: "Find x.",
-          zh: "求 x。"
+          en: "If one angle is 112°, the opposite angle is ___.",
+          zh: "若一个内角为 112°，则它的对角为___。"
         },
-        options: { en: ["55", "58", "60", "65"], zh: ["55", "58", "60", "65"] },
-        correctAnswer: { en: "58", zh: "58" },
+        correctAnswer: { en: "68°", zh: "68°" },
+        acceptedAnswers: {
+          en: ["68°", "68"],
+          zh: ["68°", "68"]
+        },
         explanation: {
-          en: "Opposite angles are supplementary: (x + 20) + (2x - 15) = 180, so 3x + 5 = 180, x = 175/3 ≈ 58 in this rounded multiple-choice version.",
-          zh: "对角互补：(x + 20) + (2x - 15) = 180，整理后 x 约为 58，本题按四舍五入选项设置。"
+          en: "Opposite angles in a cyclic quadrilateral sum to 180 degrees.",
+          zh: "圆内接四边形的对角互补。"
         }
       }
     ]
@@ -723,24 +754,29 @@ const questionBank = {
     ],
     Challenge: [
       {
-        id: "et_c_1",
+        id: "eqt_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: PA and PB are tangents from P, with PA = 2x + 1 and PB = 11.",
-          zh: "图示：PA、PB 是从 P 引出的两条切线，PA = 2x + 1，PB = 11。"
+          en: "Figure: Two tangents are drawn from the same external point P.",
+          zh: "图示：从圆外同一点 P 引出两条切线。"
         },
         question: {
-          en: "Find x.",
-          zh: "求 x。"
+          en: "If PA and PB are tangents from P, then PA ___ PB.",
+          zh: "若 PA 和 PB 是从 P 引出的两条切线，则 PA ___ PB。"
         },
-        options: { en: ["4", "5", "6", "7"], zh: ["4", "5", "6", "7"] },
-        correctAnswer: { en: "5", zh: "5" },
+        correctAnswer: { en: "=", zh: "=" },
+        acceptedAnswers: {
+          en: ["=", "equals"],
+          zh: ["=", "等于"]
+        },
         explanation: {
-          en: "Equal tangents give 2x + 1 = 11, so x = 5.",
-          zh: "由切线相等得 2x + 1 = 11，解得 x = 5。"
+          en: "Tangents drawn from the same external point are equal in length.",
+          zh: "从圆外同一点引出的两条切线长度相等。"
         }
       }
     ]
   },
+  
 
   alternate_segment: {
     Basic: [
@@ -786,20 +822,24 @@ const questionBank = {
     ],
     Challenge: [
       {
-        id: "as_c_1",
+        id: "alt_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: The tangent-chord angle is x + 5 and the opposite segment angle is 2x - 15.",
-          zh: "图示：切线与弦所成角为 x + 5，对弧所对圆周角为 2x - 15。"
+          en: "Figure: A tangent and a chord meet at the point of contact.",
+          zh: "图示：切线与弦在切点处相交。"
         },
         question: {
-          en: "Find x.",
-          zh: "求 x。"
+          en: "The angle between a tangent and a chord equals the angle in the opposite ___.",
+          zh: "切线与弦所成的角等于对侧___所对的圆周角。"
         },
-        options: { en: ["15", "18", "20", "25"], zh: ["15", "18", "20", "25"] },
-        correctAnswer: { en: "20", zh: "20" },
+        correctAnswer: { en: "segment", zh: "弧" },
+        acceptedAnswers: {
+          en: ["segment"],
+          zh: ["弧", "弓形"]
+        },
         explanation: {
-          en: "Alternate segment theorem gives x + 5 = 2x - 15, so x = 20.",
-          zh: "由弦切角定理得 x + 5 = 2x - 15，解得 x = 20。"
+          en: "This is the alternate segment theorem.",
+          zh: "这就是弦切角定理。"
         }
       }
     ]
@@ -847,19 +887,23 @@ const questionBank = {
     Challenge: [
       {
         id: "cac_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: A circle has diameter 12.",
-          zh: "图示：圆的直径为 12。"
+          en: "Figure: A circle has radius 7 cm.",
+          zh: "图示：一个圆的半径为 7 cm。"
         },
         question: {
-          en: "Find the circumference.",
-          zh: "求圆周长。"
+          en: "Find the circumference in terms of π.",
+          zh: "求这个圆的周长，用 π 表示。"
         },
-        options: { en: ["6π", "12π", "24π", "36π"], zh: ["6π", "12π", "24π", "36π"] },
-        correctAnswer: { en: "12π", zh: "12π" },
+        correctAnswer: { en: "14π", zh: "14π" },
+        acceptedAnswers: {
+          en: ["14π", "14pi", "14*pi"],
+          zh: ["14π", "14pi", "14*pi"]
+        },
         explanation: {
-          en: "Circumference = πd = π × 12 = 12π.",
-          zh: "圆周长 = πd = π × 12 = 12π。"
+          en: "Circumference = 2πr = 2π × 7 = 14π.",
+          zh: "圆周长 = 2πr = 2π × 7 = 14π。"
         }
       }
     ]
@@ -910,16 +954,20 @@ const questionBank = {
     Challenge: [
       {
         id: "sas_c_1",
+        type: "blank",
         caption: {
-          en: "Figure: Radius = 6, angle = 90°.",
-          zh: "图示：半径 = 6，圆心角 = 90°。"
+          en: "Figure: Radius = 6 cm, central angle = 90°.",
+          zh: "图示：半径 = 6 cm，圆心角 = 90°。"
         },
         question: {
-          en: "Find the sector area.",
-          zh: "求扇形面积。"
+          en: "Find the sector area in terms of π.",
+          zh: "求扇形面积，用 π 表示。"
         },
-        options: { en: ["6π", "9π", "18π", "36π"], zh: ["6π", "9π", "18π", "36π"] },
         correctAnswer: { en: "9π", zh: "9π" },
+        acceptedAnswers: {
+          en: ["9π", "9pi", "9*pi"],
+          zh: ["9π", "9pi", "9*pi"]
+        },
         explanation: {
           en: "Sector area = (90/360) × π × 6² = 9π.",
           zh: "扇形面积 = (90/360) × π × 6² = 9π。"
@@ -1019,6 +1067,8 @@ const hintCloseBtn = document.getElementById("hintCloseBtn");
 const currentTopicChip = document.getElementById("currentTopicChip");
 const quizLevelTitle = document.getElementById("quizLevelTitle");
 const exitToTopicsBtn = document.getElementById("exitToTopicsBtn");
+const blankAnswerWrap = document.getElementById("blankAnswerWrap");
+const blankAnswerInput = document.getElementById("blankAnswerInput");
 
 // modals
 const correctModal = document.getElementById("correctModal");
@@ -1057,6 +1107,8 @@ const retryHintPopup = document.getElementById("retryHintPopup");
 const retryHintContent = document.getElementById("retryHintContent");
 const retryHintCloseBtn = document.getElementById("retryHintCloseBtn");
 const backToErrorsBtn = document.getElementById("backToErrorsBtn");
+const retryBlankAnswerWrap = document.getElementById("retryBlankAnswerWrap");
+const retryBlankAnswerInput = document.getElementById("retryBlankAnswerInput");
 
 // retry result
 const retryResultModal = document.getElementById("retryResultModal");
@@ -1088,8 +1140,9 @@ function t(key) {
 }
 
 function pickText(value) {
+  if (value == null) return "";
   if (typeof value === "string") return value;
-  return value[currentLang];
+  return value[currentLang] ?? "";
 }
 
 function currentTopicMeta() {
@@ -1151,6 +1204,8 @@ function init() {
   renderTopicCards();
   renderBreadcrumb();
   applyGlobalFontScale();
+  blankAnswerLabel.textContent = t("blankAnswer");
+  blankAnswerInput.placeholder = t("blankPlaceholder");
 }
 
 function bindEvents() {
@@ -1551,7 +1606,7 @@ function renderTopicCards() {
       <div class="accordion-panel-content">
         <div class="accordion-panel-overlay"></div>
         <div class="accordion-panel-number">${String(index + 1).padStart(2, "0")}</div>
-        <div class="accordion-panel-title">${pickText(topic.title)}</div>
+        <div class="accordion-panel-title">${pickText(topic.subtitle)}</div>
       </div>
     `;
 
@@ -1651,34 +1706,45 @@ function renderQuestion() {
 
   progressFill.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
   scoreValue.textContent = score;
+
   optionsList.innerHTML = "";
+  selectedAnswer = null;
+  if (blankAnswerInput) blankAnswerInput.value = "";
 
-  pickText(q.options).forEach((option, index) => {
-    const optionId = `option-${q.id}-${index}`;
-    const wrapper = document.createElement("label");
-    wrapper.className = "option-item";
-    wrapper.setAttribute("for", optionId);
+  if (isBlankQuestion(q)) {
+    optionsList.classList.add("hidden");
+    blankAnswerWrap.classList.remove("hidden");
+  } else {
+    blankAnswerWrap.classList.add("hidden");
+    optionsList.classList.remove("hidden");
 
-    const radio = document.createElement("input");
-    radio.type = "radio";
-    radio.name = "quizOption";
-    radio.id = optionId;
-    radio.value = option;
+    pickText(q.options).forEach((option, index) => {
+      const optionId = `option-${q.id}-${index}`;
+      const wrapper = document.createElement("label");
+      wrapper.className = "option-item";
+      wrapper.setAttribute("for", optionId);
 
-    if (selectedAnswer === option) radio.checked = true;
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "quizOption";
+      radio.id = optionId;
+      radio.value = option;
 
-    radio.addEventListener("change", () => {
-      selectedAnswer = option;
+      if (selectedAnswer === option) radio.checked = true;
+
+      radio.addEventListener("change", () => {
+        selectedAnswer = option;
+      });
+
+      const text = document.createElement("span");
+      text.className = "option-text";
+      text.textContent = option;
+
+      wrapper.appendChild(radio);
+      wrapper.appendChild(text);
+      optionsList.appendChild(wrapper);
     });
-
-    const text = document.createElement("span");
-    text.className = "option-text";
-    text.textContent = option;
-
-    wrapper.appendChild(radio);
-    wrapper.appendChild(text);
-    optionsList.appendChild(wrapper);
-  });
+  }
 }
 
 function toggleHintPopup() {
@@ -1692,12 +1758,14 @@ function handleSubmit() {
   const q = questions[currentQuestionIndex];
   if (!q) return;
 
-  if (!selectedAnswer) {
+  if (!hasAnswered(q)) {
     showNotice(t("pleaseSelect"));
     return;
   }
 
-  if (selectedAnswer === getCorrectAnswer(q)) {
+  const userAnswer = isBlankQuestion(q) ? blankAnswerInput.value.trim() : selectedAnswer;
+
+  if (isQuestionCorrect(q)) {
     correctCount++;
     score += 100;
     markErrorAsMasteredIfExists(q.id);
@@ -1705,7 +1773,7 @@ function handleSubmit() {
     correctModalText.textContent = t("correctPrefix") + pickText(q.explanation);
     showModal(correctModal);
   } else {
-    addToErrorCollection(q, selectedAnswer);
+    addToErrorCollection(q, userAnswer);
 
     wrongTitle.textContent = t("incorrectPrefix") + getCorrectAnswer(q);
     wrongDesc.textContent = pickText(q.explanation);
@@ -1743,10 +1811,12 @@ function addToErrorCollection(questionObj, userAnswer) {
     topicKey: currentTopicKey,
     topicTitle: currentTopicMeta().title,
     level: questionObj.__level || currentMode,
+    type: questionObj.type || "",
     question: questionObj.question,
     caption: questionObj.caption,
-    options: questionObj.options,
+    options: questionObj.options || null,
     correctAnswer: questionObj.correctAnswer,
+    acceptedAnswers: questionObj.acceptedAnswers || null,
     explanation: questionObj.explanation,
     userAnswer,
     mastered: false
@@ -2090,12 +2160,26 @@ function createErrorStackCard(item, index, total) {
   card.style.pointerEvents = isTop ? "auto" : "none";
   card.style.transform = `translate(-50%, calc(-50% + ${offsetY}px)) scale(${scale})`;
 
-  const optionsHtml = pickText(item.options).map(option => `
-    <label class="error-stack-option ${state.selectedAnswer === option ? "selected" : ""}" data-stack-option="${option.replace(/"/g, '&quot;')}">
-      <input type="radio" name="stack-option-${item.questionId}" value="${option}" ${state.selectedAnswer === option ? "checked" : ""}>
-      <span class="error-stack-option-text">${option}</span>
-    </label>
-  `).join("");
+  const isBlank = item.type === "blank" || item.level === "Challenge";
+
+  const optionsHtml = isBlank
+    ? `
+      <div class="error-stack-blank-wrap">
+        <input
+          type="text"
+          class="error-stack-blank-input"
+          data-stack-blank-input
+          value="${(state.selectedAnswer || "").replace(/"/g, "&quot;")}"
+          placeholder="${currentLang === "en" ? "Type your answer here" : "请在这里输入答案"}"
+        >
+      </div>
+    `
+    : pickText(item.options).map(option => `
+        <label class="error-stack-option ${state.selectedAnswer === option ? "selected" : ""}" data-stack-option="${option.replace(/"/g, '&quot;')}">
+          <input type="radio" name="stack-option-${item.questionId}" value="${option}" ${state.selectedAnswer === option ? "checked" : ""}>
+          <span class="error-stack-option-text">${option}</span>
+        </label>
+      `).join("");
 
   const imgSrc = topicImageMap[item.topicKey] || "";
   const hintText = pickText(item.explanation);
@@ -2205,6 +2289,13 @@ function bindErrorStackEvents() {
     });
   });
 
+  const blankInput = topCard.querySelector("[data-stack-blank-input]");
+  if (blankInput) {
+    blankInput.addEventListener("input", () => {
+      state.selectedAnswer = blankInput.value.trim();
+    });
+  }
+
   const explainBtn = topCard.querySelector("[data-stack-explain]");
   if (explainBtn) {
     explainBtn.addEventListener("click", () => {
@@ -2244,7 +2335,12 @@ function handleStackCardSubmit(questionId, cardEl) {
     return;
   }
 
-  const isCorrect = state.selectedAnswer === pickText(item.correctAnswer);
+  const isBlank = item.type === "blank" || item.level === "Challenge";
+
+  const isCorrect = isBlank
+    ? (item.acceptedAnswers ? pickText(item.acceptedAnswers) : [pickText(item.correctAnswer)])
+        .some(ans => normalizeAnswer(ans) === normalizeAnswer(state.selectedAnswer))
+    : state.selectedAnswer === pickText(item.correctAnswer);
   const hintBox = cardEl.querySelector("[data-stack-hint]");
 
   item.userAnswer = state.selectedAnswer;
@@ -2341,5 +2437,36 @@ function applyGlobalFontScale() {
   fontSizeValue.textContent = `${Math.round(scale * 100)}%`;
 }
 
+//填空题
+function isBlankQuestion(q) {
+  return q && (q.type === "blank" || q.__level === "Challenge");
+}
+
+function normalizeAnswer(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "");
+}
+
+function getAcceptedAnswers(q) {
+  if (q.acceptedAnswers) return pickText(q.acceptedAnswers);
+  return [pickText(q.correctAnswer)];
+}
+
+function hasAnswered(q) {
+  if (isBlankQuestion(q)) {
+    return blankAnswerInput && blankAnswerInput.value.trim() !== "";
+  }
+  return !!selectedAnswer;
+}
+
+function isQuestionCorrect(q) {
+  if (isBlankQuestion(q)) {
+    const userValue = blankAnswerInput.value;
+    return getAcceptedAnswers(q).some(ans => normalizeAnswer(ans) === normalizeAnswer(userValue));
+  }
+  return selectedAnswer === getCorrectAnswer(q);
+}
 
 
