@@ -96,7 +96,7 @@
 
     cards.innerHTML = p.cards.map((c, index) => {
       const done = localStorage.getItem(doneKey(c.id)) === "1";
-      const title = c.title.replace(/\\n/g, " ");
+      const title = /[\u4e00-\u9fff]/.test(c.title) ? c.title.replace(/\\n/g, "") : c.title.replace(/\\n/g, " ");
       return `
       <article class="lobby-card" data-href="${hrefMap[c.id]}" data-card-index="${index}">
         <div class="lobby-card-shell">
@@ -119,6 +119,84 @@
         if (href) location.href = href;
       });
     });
+
+    requestAnimationFrame(drawLobbyArrows);
+  }
+
+  function cardCircleCenter(boxRect, selector) {
+    const circle = document.querySelector(selector)?.querySelector(".lobby-orbit-card");
+    if (!circle) return null;
+    const rect = circle.getBoundingClientRect();
+    return {
+      x: rect.left - boxRect.left + rect.width / 2,
+      y: rect.top - boxRect.top + rect.height / 2,
+      r: rect.width / 2
+    };
+  }
+
+  function pointOnCircleToward(from, to, radius) {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    return {
+      x: from.x + (dx / dist) * radius,
+      y: from.y + (dy / dist) * radius
+    };
+  }
+
+  function buildCurve(start, end, pullY = 0, pullX = 0) {
+    const midX = (start.x + end.x) / 2;
+    return `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} C ${(midX + pullX).toFixed(1)} ${(start.y + pullY).toFixed(1)}, ${(midX - pullX).toFixed(1)} ${(end.y - pullY).toFixed(1)}, ${end.x.toFixed(1)} ${end.y.toFixed(1)}`;
+  }
+
+  function drawLobbyArrows() {
+    if (state.page !== "lobby") return;
+    const box = document.querySelector('body[data-page="lobby"] .game-box');
+    if (!box || window.innerWidth <= 1180) return;
+
+    const boxRect = box.getBoundingClientRect();
+    if (!boxRect.width || !boxRect.height) return;
+
+    const tangent = cardCircleCenter(boxRect, '.lobby-card[data-href="level-1-tangent-lock.html"]');
+    const engine = cardCircleCenter(boxRect, '.lobby-card[data-href="level-2-circle-engine.html"]');
+    const potion = cardCircleCenter(boxRect, '.lobby-card[data-href="level-3-formula-potion-lab.html"]');
+    if (!tangent || !engine || !potion) return;
+
+    let svg = box.querySelector(".lobby-arrow-overlay");
+    if (!svg) {
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "lobby-arrow-overlay");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = `
+        <defs>
+          <marker id="lobbyArrowHead" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0,0 L12,6 L0,12" class="lobby-arrow-head"></path>
+          </marker>
+        </defs>
+        <path class="lobby-arrow-path lobby-arrow-path-1"></path>
+        <path class="lobby-arrow-path lobby-arrow-path-2"></path>
+        <path class="lobby-arrow-path lobby-arrow-path-3"></path>`;
+      box.appendChild(svg);
+    }
+
+    svg.setAttribute("viewBox", `0 0 ${boxRect.width} ${boxRect.height}`);
+
+    const p1End = pointOnCircleToward(engine, tangent, engine.r);
+    const p2End = pointOnCircleToward(potion, engine, potion.r);
+    const p3End = { x: boxRect.width - 72, y: boxRect.height - 54 };
+
+    svg.querySelector(".lobby-arrow-path-1")?.setAttribute(
+      "d",
+      `M ${tangent.x.toFixed(1)} ${tangent.y.toFixed(1)} C ${(tangent.x - 86).toFixed(1)} ${(tangent.y + 84).toFixed(1)}, ${(p1End.x - 42).toFixed(1)} ${(p1End.y - 28).toFixed(1)}, ${p1End.x.toFixed(1)} ${p1End.y.toFixed(1)}`
+    );
+    svg.querySelector(".lobby-arrow-path-2")?.setAttribute(
+      "d",
+      `M ${engine.x.toFixed(1)} ${engine.y.toFixed(1)} C ${(engine.x + 98).toFixed(1)} ${(engine.y + 78).toFixed(1)}, ${(p2End.x - 74).toFixed(1)} ${(p2End.y + 46).toFixed(1)}, ${p2End.x.toFixed(1)} ${p2End.y.toFixed(1)}`
+    );
+    svg.querySelector(".lobby-arrow-path-3")?.setAttribute(
+      "d",
+      `M ${potion.x.toFixed(1)} ${potion.y.toFixed(1)} C ${(potion.x + 42).toFixed(1)} ${(potion.y + 118).toFixed(1)}, ${(p3End.x - 162).toFixed(1)} ${(p3End.y - 34).toFixed(1)}, ${p3End.x.toFixed(1)} ${p3End.y.toFixed(1)}`
+    );
   }
 
   function initSettings() {
@@ -184,6 +262,9 @@
     renderLobby();
     initSettings();
     initModalButtons();
+    window.addEventListener("resize", drawLobbyArrows);
+    document.addEventListener("app:font-size", () => requestAnimationFrame(drawLobbyArrows));
+    document.addEventListener("app:lang", () => requestAnimationFrame(drawLobbyArrows));
   });
 
   window.AppShell = {
