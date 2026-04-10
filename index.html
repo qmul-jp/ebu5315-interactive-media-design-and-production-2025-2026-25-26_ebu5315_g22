@@ -1,12 +1,14 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GeomCircle GCSE</title>
+  <link rel="stylesheet" href="head-unify.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chat-widget.css">
 </head>
-<body>
+<body class="unified-head-c">
   <div class="app-shell">
 
     <!-- SETTINGS PANEL -->
@@ -70,11 +72,13 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
         <div class="right-actions">
-          <div class="profile-icon">◎</div>
           <div class="settings-wrapper">
             <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
           </div>
+          <div class="profile-icon" aria-hidden="true"></div>
         </div>
       </header>
 
@@ -121,12 +125,13 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
-        <div class="right-actions">
-          <div class="profile-icon">◎</div>
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
 
+        <div class="right-actions">
           <div class="settings-wrapper">
             <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
           </div>
+          <div class="profile-icon" aria-hidden="true"></div>
         </div>
       </header>
 
@@ -134,22 +139,11 @@
         <div class="breadcrumb breadcrumb-nav"></div>
       </div>
 
-      <div class="subbar">
-        <button class="back-home-btn" id="topicBackQuizEntryBtn">
-          <span class="arrow">←</span>
-          <span id="topicBackQuizEntryText">Back to Quiz</span>
-        </button>
-
-        <div class="topic-page-title-wrap">
+      <main class="topic-main topic-main-accordion">
+        <div class="topic-page-title-wrap topic-page-title-block">
           <div class="topic-page-title" id="topicPageTitle">Basic Quiz Menu</div>
           <div class="topic-page-subtitle" id="topicPageSubtitle">Hover across the accordion pages and pick a topic.</div>
         </div>
-
-        <div class="topic-placeholder-right"></div>
-      </div>
-
-      <main class="topic-main topic-main-accordion">
-        <div class="topic-level-badge" id="topicLevelBadge">Basic</div>
         <div class="accordion-stage" id="accordionStage">
           <div class="accordion-rail" id="topicAccordion"></div>
           <div class="accordion-knowledge" id="accordionKnowledge"></div>
@@ -165,30 +159,22 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
-        <div class="top-actions">
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
+
+        <div class="right-actions">
+          <div class="settings-wrapper">
+            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
+          </div>
+          <div class="profile-icon" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <div class="subbar quiz-page-subbar">
+        <div class="top-actions quiz-subbar-actions">
           <button class="nav-tab active-tab" data-level="Basic">Basic</button>
           <button class="nav-tab" data-level="Advanced">Advanced</button>
           <button class="nav-tab" data-level="Challenge">Challenge</button>
         </div>
-
-        <div class="right-actions">
-          <div class="profile-icon">◎</div>
-
-          <div class="settings-wrapper">
-            <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
-          </div>
-        </div>
-      </header>
-
-      <div class="breadcrumb-bar">
-        <div class="breadcrumb breadcrumb-nav"></div>
-      </div>
-
-      <div class="subbar">
-        <button class="back-home-btn" id="exitToTopicsBtn">
-          <span class="arrow">←</span>
-          <span id="exitToTopicsText">Back to Quiz Menu</span>
-        </button>
 
         <div class="progress-wrap">
           <div class="progress-bar">
@@ -203,7 +189,7 @@
         </div>
       </div>
 
-      <main class="quiz-main">
+      <main class="quiz-main"> 
         <div class="figure-box">
           <div class="figure-real-wrapper">
             <img id="questionFigureImage" class="figure-real-image" src="" alt="Topic figure" />
@@ -220,8 +206,17 @@
           <h2 class="level-title" id="quizLevelTitle"></h2>
 
           <div class="question-text" id="questionText"></div>
-
           <div class="options-list" id="optionsList"></div>
+          <div class="blank-answer-wrap hidden" id="blankAnswerWrap">
+            <label class="blank-answer-label" id="blankAnswerLabel">Your Answer</label>
+            <input
+              type="text"
+              id="blankAnswerInput"
+              class="blank-answer-input"
+              placeholder="Type your answer here"
+              autocomplete="off"
+            />
+          </div>
 
           <div class="action-row">
             <div class="hint-pop-wrapper">
@@ -234,11 +229,6 @@
             </div>
 
             <button class="submit-btn" id="submitBtn">SUBMIT</button>
-          </div>
-
-          <div class="help-row">
-            <div class="help-emoji">😊</div>
-            <div class="help-box" id="helpBoxText">Do you need some help?</div>
           </div>
         </div>
       </main>
@@ -261,8 +251,7 @@
         <div class="modal-icon wrong-icon">⌛</div>
         <div class="wrong-title" id="wrongTitle"></div>
         <div class="wrong-desc" id="wrongDesc"></div>
-        <div class="modal-actions three-btn">
-          <button class="primary-blue-btn" id="goErrorCollectionBtn">Error Collection</button>
+        <div class="modal-actions two-btn">
           <button class="primary-blue-btn" id="tryAgainBtn">Try Again</button>
           <button class="primary-blue-btn" id="wrongNextBtn">Next Question</button>
         </div>
@@ -287,12 +276,13 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
-        <div class="right-actions">
-          <div class="profile-icon">◎</div>
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
 
+        <div class="right-actions">
           <div class="settings-wrapper">
             <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
           </div>
+          <div class="profile-icon" aria-hidden="true"></div>
         </div>
       </header>
 
@@ -301,30 +291,32 @@
       </div>
 
       <main class="complete-main">
-        <h1 class="complete-title" id="completeTitle">Quiz Complete!</h1>
+        <div class="complete-card">
+          <div class="complete-hero-icon">🏆</div>
+          <h1 class="complete-title" id="completeTitle">Quiz Complete!</h1>
+          <p class="complete-subtitle" id="completeSubtitle">You finished all levels in this topic.</p>
 
-        <div class="divider"></div>
+          <div class="summary-row">
+            <div class="summary-item">
+              <div class="summary-icon">✓</div>
+              <div class="summary-value" id="finalCorrectCount">0/0 Correct</div>
+            </div>
 
-        <div class="summary-row">
-          <div class="summary-item">
-            <div class="summary-icon">✓</div>
-            <div class="summary-value" id="finalCorrectCount">0/0 Correct</div>
+            <div class="summary-item">
+              <div class="summary-icon">◷</div>
+              <div class="summary-value" id="finalTimeValue">00:00</div>
+            </div>
+
+            <div class="summary-item">
+              <div class="summary-icon">🏆</div>
+              <div class="summary-value" id="finalBadgeText">Circle Master</div>
+            </div>
           </div>
 
-          <div class="summary-item">
-            <div class="summary-icon">◷</div>
-            <div class="summary-value" id="finalTimeValue">00:00</div>
+          <div class="complete-buttons">
+            <button class="home-green-btn" id="returnHomeBtn">Return to Quiz</button>
+            <button class="review-blue-btn" id="reviewErrorsBtn">Review Errors</button>
           </div>
-
-          <div class="summary-item">
-            <div class="summary-icon">🏆</div>
-            <div class="summary-value" id="finalBadgeText">Circle Master</div>
-          </div>
-        </div>
-
-        <div class="complete-buttons">
-          <button class="home-green-btn" id="returnHomeBtn">Return to Quiz</button>
-          <button class="review-blue-btn" id="reviewErrorsBtn">Review Errors</button>
         </div>
       </main>
     </section>
@@ -337,15 +329,14 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
-        <div class="error-title-center" id="errorPageTitle">Error Collection</div>
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
 
         <div class="error-right">
           <button class="clear-all-btn" id="clearAllBtn">Clear All</button>
-          <div class="profile-icon">◎</div>
-
           <div class="settings-wrapper">
             <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
           </div>
+          <div class="profile-icon" aria-hidden="true"></div>
         </div>
       </header>
 
@@ -376,17 +367,14 @@
           <div class="brand-text">GeomCircle GCSE</div>
         </div>
 
-        <div class="top-actions retry-top-center">
-          <div class="retry-page-title" id="retryPageTitle">Retry Question</div>
-        </div>
+        <div class="breadcrumb breadcrumb-nav page-top-breadcrumb"></div>
 
         <div class="right-actions">
-          <div class="profile-icon">◎</div>
-          <button class="back-error-btn" id="backToErrorsBtn">← Back to Errors</button>
-
           <div class="settings-wrapper">
             <button class="settings-btn settings-btn-mirror" aria-label="Settings" data-open-settings="true">⚙</button>
           </div>
+          <button class="back-error-btn" id="backToErrorsBtn">← Back to Errors</button>
+          <div class="profile-icon" aria-hidden="true"></div>
         </div>
       </header>
 
@@ -425,8 +413,17 @@
           <h2 class="level-title" id="retryLevel"></h2>
 
           <div class="question-text" id="retryQuestionText"></div>
-
           <div class="options-list" id="retryOptionsList"></div>
+          <div class="blank-answer-wrap hidden" id="retryBlankAnswerWrap">
+            <label class="blank-answer-label" id="retryBlankAnswerLabel">Your Answer</label>
+            <input
+              type="text"
+              id="retryBlankAnswerInput"
+              class="blank-answer-input"
+              placeholder="Type your answer here"
+              autocomplete="off"
+            />
+          </div>
 
           <div class="action-row">
             <div class="hint-pop-wrapper">
@@ -439,11 +436,6 @@
             </div>
 
             <button class="submit-btn" id="retrySubmitBtn">Submit Retry</button>
-          </div>
-
-          <div class="help-row">
-            <div class="help-emoji">😊</div>
-            <div class="help-box" id="retryHelpText">Retry this question carefully.</div>
           </div>
         </div>
       </main>
@@ -477,5 +469,13 @@
   <div id="pageZoomTransition" class="page-zoom-transition hidden"></div>
 
   <script src="script.js"></script>
+  <script src="settings-sync.js"></script>
+  <script src="ambient-blobs.js"></script>
+  <script src="chat-widget.js"></script>
 </body>
 </html>
+
+
+
+
+
