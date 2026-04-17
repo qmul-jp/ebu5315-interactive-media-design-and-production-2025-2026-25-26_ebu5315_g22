@@ -26,6 +26,9 @@ All notable changes to this project will be documented in this file.
 - Added fill-in-the-blank support for Challenge questions in the main quiz flow.
 - Added blank-answer input fields and styling for Challenge-mode question presentation.
 - Added compatibility support for fill-in-the-blank questions inside the error collection and retry workflow.
+- Added unified glass-style header support for quiz-related pages to align the quiz experience with the homepage header design.
+- Added a dedicated quiz header layout patch to better coordinate fixed top navigation, quiz subbars, and centered viewport-based content.
+- Added viewport-fitting adjustments for quiz and retry screens so full question content can be displayed without page scrolling in standard desktop layouts.
 
 ### Changed
 - Refined the homepage layout and interaction flow for the main entry buttons.
@@ -43,6 +46,12 @@ All notable changes to this project will be documented in this file.
 - Updated quiz rendering logic so Challenge questions show an answer input box instead of options.
 - Updated accordion expanded-card content to display theorem descriptions rather than only theorem names.
 - Adjusted figure and caption sizing so diagram presentation and explanatory text feel more balanced.
+- Updated quiz and retry page layout so the fixed head and quiz subbar behave as a unified two-layer header structure.
+- Rebalanced question-area proportions by enlarging the outer container slightly while scaling down diagrams, text blocks, options, and buttons for better viewport fit.
+- Updated figure presentation to use a white base background with the diagram layered on top, reducing visible color mismatch around image edges.
+- Reduced quiz diagram scale slightly and increased figure-caption prominence to improve readability.
+- Adjusted error-collection card sizing and spacing so review cards stay visually centered while exposing more usable content area.
+- Tuned action-button positioning in stacked review cards so primary actions sit higher and remain visible without scrolling.
 
 ### Fixed
 - Fixed homepage buttons not responding in certain states.
@@ -63,6 +72,14 @@ All notable changes to this project will be documented in this file.
 - Fixed layout mismatch between image panels and question panels in the quiz page.
 - Fixed error-collection crashes caused by Challenge questions no longer having option arrays after conversion to fill-in-the-blank format.
 - Fixed unsafe text-picking behavior by guarding against undefined localized values.
+- Fixed the visual gap between the unified top header and quiz subbar after converting quiz pages to fixed layered headers.
+- Fixed duplicated breadcrumb rows below the fixed header so navigation no longer appears twice on quiz-related pages.
+- Fixed quiz-page overflow that previously forced vertical scrolling and cut off buttons or lower controls on desktop screens.
+- Fixed error-collection pages continuing to scroll vertically when the stacked-card review layout was intended to stay centered and fixed.
+- Fixed hidden hint placeholders in stacked review cards still occupying layout space and pushing actions off-screen.
+- Fixed explanation popups and hint areas competing with action buttons for vertical space in review cards.
+- Fixed inconsistent diagram-area coloring by forcing white figure containers and transparent diagram image backgrounds.
+- Fixed bottom action buttons being pushed too low in error-collection cards because of auto-spacing and hidden-but-still-laid-out helper blocks.
 
 ### Improved
 - Improved the smoothness of card-based error review transitions.
@@ -73,6 +90,10 @@ All notable changes to this project will be documented in this file.
 - Improved quiz readability by pairing theorem questions with clearer supporting diagrams.
 - Improved figure scaling and caption readability inside the quiz content area.
 - Improved the consistency of Challenge-mode interaction across quiz, retry, and error-collection flows.
+- Improved desktop viewport fit for quiz questions so the main figure, prompt, options, and actions are more likely to appear together within one screen.
+- Improved stacked error-card readability by reducing oversized internal controls and balancing text, options, and action density.
+- Improved diagram legibility in review cards by shrinking the image slightly and giving captions stronger visual weight.
+- Improved fixed-header behavior so quiz, retry, and review pages feel more stable and app-like during interaction.
 
 ### Refactored
 - Refactored parts of the error collection logic to better separate:
@@ -85,6 +106,8 @@ All notable changes to this project will be documented in this file.
 - Improved maintainability of page-switching and UI-refresh behavior.
 - Refactored Challenge-question handling so rendering and answer validation can support both multiple-choice and fill-in-the-blank structures.
 - Refactored topic-image rendering to better separate image-path lookup, fallback display, and diagram presentation logic.
+- Refactored quiz-page layout overrides so header behavior, viewport sizing, and figure-area presentation can be tuned independently from base component styles.
+- Simplified review-card layout behavior by separating true pop-up overlays from helper elements that should not reserve space while hidden.
 
 ### In Progress
 - Expanding the settings panel with a complete dark mode theme.
@@ -93,3 +116,4 @@ All notable changes to this project will be documented in this file.
 - Continuing to refine motion smoothness and accessibility behavior.
 - Further standardizing Challenge questions so all topics use equally natural result-based fill-in-the-blank prompts.
 - Continuing to polish quiz-menu accordion presentation and theorem-content display density.
+- Further refining fixed-layout behavior across more screen sizes so quiz and review cards remain fully visible without manual page scrolling.

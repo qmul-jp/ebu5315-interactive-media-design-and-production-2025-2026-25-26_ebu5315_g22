@@ -1,0 +1,159 @@
+:root {
+  --unified-header-height: 92px;
+  --unified-subbar-height: 88px;
+  --unified-glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(248, 250, 255, 0.60));
+  --unified-glass-border: rgba(255, 255, 255, 0.52);
+  --unified-glass-shadow: 0 18px 36px rgba(30, 41, 59, 0.12);
+  --unified-subbar-shadow: 0 12px 28px rgba(30, 41, 59, 0.08);
+}
+
+body.unified-head-c {
+  overflow-x: hidden;
+}
+
+body.unified-head-c .app-shell {
+  overflow-x: hidden;
+}
+
+body.unified-head-c .page > .breadcrumb-bar {
+  display: none !important;
+}
+
+body.unified-head-c .page.active > .topbar,
+body.unified-head-c .page.active > .error-topbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9998;
+  margin: 0 !important;
+  background: var(--unified-glass-bg) !important;
+  border-bottom: 1px solid var(--unified-glass-border) !important;
+  box-shadow: var(--unified-glass-shadow) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* 只有 quiz / retry 页第二层题目头固定在统一 head 下方 */
+body.unified-head-c #quizPage.active > .subbar,
+body.unified-head-c #retryPage.active > .subbar {
+  position: fixed !important;
+  top: var(--unified-header-height);
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9997;
+  margin: 0 !important;
+  min-height: var(--unified-subbar-height);
+  background: var(--unified-glass-bg) !important;
+  border-bottom: 1px solid var(--unified-glass-border) !important;
+  box-shadow: var(--unified-subbar-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 只有一层 head 的页面整体下移 */
+body.unified-head-c #quizEntryPage.active,
+body.unified-head-c #topicPage.active,
+body.unified-head-c #completePage.active,
+body.unified-head-c #errorPage.active {
+  padding-top: var(--unified-header-height) !important;
+}
+
+/* quiz / retry 两层都 fixed，所以内容整体下移两层高度 */
+body.unified-head-c #quizPage.active,
+body.unified-head-c #retryPage.active {
+  padding-top: calc(var(--unified-header-height) + var(--unified-subbar-height)) !important;
+}
+
+/* 主内容不要再自己额外制造顶部空白 */
+body.unified-head-c #quizPage.active > main.quiz-main,
+body.unified-head-c #retryPage.active > main.quiz-main {
+  margin-top: 0 !important;
+  padding-top: 32px !important;
+}
+
+body.unified-head-c #topicPage.active > main,
+body.unified-head-c #quizEntryPage.active > main,
+body.unified-head-c #completePage.active > main,
+body.unified-head-c #errorPage.active > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* quiz / retry 的题目头细节 */
+body.unified-head-c .quiz-page-subbar,
+body.unified-head-c .retry-subbar {
+  border-top: 0 !important;
+}
+
+/* 避免 subbar 和内容之间出现细缝 */
+body.unified-head-c #quizPage.active > .subbar + main,
+body.unified-head-c #retryPage.active > .subbar + main {
+  margin-top: 0 !important;
+}
+
+/* 顶部图标保持在毛玻璃层上方 */
+body.unified-head-c .settings-btn,
+body.unified-head-c .profile-icon {
+  position: relative;
+  z-index: 2;
+}
+
+/* settings 面板要比 head 更高 */
+body.unified-head-c .settings-panel,
+body.unified-head-c .unified-settings-panel {
+  z-index: 10000 !important;
+}
+
+/* 如果某些页面切换时残留位移，统一清掉 */
+body.unified-head-c .page > .topbar + .subbar,
+body.unified-head-c .page > .error-topbar + .subbar {
+  margin-top: 0 !important;
+}
+
+/* 可选：让锚点滚动时不被 fixed 头遮住 */
+html {
+  scroll-padding-top: calc(var(--unified-header-height) + var(--unified-subbar-height));
+}
+
+/* 小屏适配 */
+@media (max-width: 1100px) {
+  :root {
+    --unified-header-height: 92px;
+    --unified-subbar-height: 96px;
+  }
+
+  body.unified-head-c #quizPage.active,
+  body.unified-head-c #retryPage.active {
+    padding-top: calc(var(--unified-header-height) + var(--unified-subbar-height)) !important;
+  }
+
+  body.unified-head-c #quizPage.active > .subbar,
+  body.unified-head-c #retryPage.active > .subbar {
+    min-height: var(--unified-subbar-height);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --unified-header-height: 108px;
+    --unified-subbar-height: 118px;
+  }
+
+  body.unified-head-c .page.active > .topbar,
+  body.unified-head-c .page.active > .error-topbar {
+    min-height: var(--unified-header-height);
+  }
+
+  body.unified-head-c #quizPage.active,
+  body.unified-head-c #retryPage.active {
+    padding-top: calc(var(--unified-header-height) + var(--unified-subbar-height)) !important;
+  }
+
+  body.unified-head-c #quizPage.active > .subbar,
+  body.unified-head-c #retryPage.active > .subbar {
+    min-height: var(--unified-subbar-height);
+  }
+}
