@@ -28,12 +28,14 @@
 }
 
 .progress-card {
-  border: 2px solid var(--line);
+  border: 2px solid #c7ced8;
   border-radius: 16px;
-  background: var(--panel);
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96));
   padding: 12px 14px;
   display: grid;
   gap: 10px;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.12);
+  margin-left: 38px;
 }
 
 .progress-head {
@@ -61,7 +63,7 @@
 
 .speech {
   border: 1px solid var(--speech-border);
-  margin: 8rem 0 0 4.5rem;
+  margin: 9.4rem 0 0 2.8rem;
   width: min(calc(100% - 1.5rem), 21.5rem);
   justify-self: start;
   align-self: start;
@@ -268,10 +270,20 @@ body[data-page="engine"] .center-stage {
 
 .center-controls .secondary,
 .center-controls .dark {
-  border: 0;
+  border: 2px solid #c7ced8;
   border-radius: 14px;
   box-shadow: 0 12px 24px rgba(20, 35, 55, 0.14);
   transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.center-controls .secondary {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96));
+  color: #111111;
+}
+
+.center-controls .dark {
+  background: linear-gradient(180deg, #24324d, #18233a);
+  color: #ffffff;
 }
 
 .center-controls .secondary:hover,
@@ -283,6 +295,67 @@ body[data-page="engine"] .center-stage {
 .center-controls .dark:disabled {
   opacity: 0.72;
   box-shadow: 0 8px 16px rgba(20, 35, 55, 0.1);
+}
+
+.left-panel-controls {
+  justify-content: flex-start;
+  gap: 18px;
+  padding-left: 0;
+  margin-top: -8px;
+  margin-bottom: 4px;
+  position: static;
+  left: auto;
+  bottom: auto;
+  top: auto;
+  width: 100%;
+  transform: none;
+  z-index: auto;
+}
+
+.left-panel-controls .secondary,
+.left-panel-controls .dark,
+.left-panel-controls .primary {
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+body[data-page="tangent"] .left-panel-controls,
+body[data-page="engine"] .left-panel-controls,
+body[data-page="potion"] .left-panel-controls {
+  margin-top: -16px;
+  margin-bottom: 0;
+  position: static;
+  left: auto;
+  bottom: auto;
+  top: auto;
+  width: auto;
+  transform: none;
+  z-index: auto;
+}
+
+body[data-page="tangent"] .left-panel-controls .secondary,
+body[data-page="tangent"] .left-panel-controls .dark,
+body[data-page="engine"] .left-panel-controls .secondary,
+body[data-page="engine"] .left-panel-controls .dark,
+body[data-page="potion"] .left-panel-controls .secondary,
+body[data-page="potion"] .left-panel-controls .dark {
+  min-width: 0;
+}
+
+body[data-page="engine"] .left-panel .left-panel-controls {
+  position: static;
+  left: auto;
+  bottom: auto;
+  top: auto;
+  width: 100%;
+  transform: none;
+  padding-left: 0;
+}
+
+body[data-page="tangent"] .speech,
+body[data-page="engine"] .speech,
+body[data-page="potion"] .speech {
+  margin: 9.8rem 0 0 2.8rem;
 }
 
 .right-panel {
@@ -298,6 +371,8 @@ body[data-page="engine"] .center-stage {
   width: 100%;
   box-sizing: border-box;
   overflow: auto;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .rules-card h3 {
@@ -546,6 +621,8 @@ body[data-page="tangent"] .info-strip {
   border-radius: 10px;
   padding: 10px;
   font-size: calc(16px * var(--font-scale));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .formula-chip {
@@ -1029,30 +1106,35 @@ body[data-page="potion"] .intro-monster img {
 .intro-card {
   position: absolute;
   right: 8%;
-  top: 12%;
+  top: 16%;
   width: min(520px, 42vw);
-  background: var(--panel);
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  padding: 20px 20px 14px;
-  box-shadow: var(--shadow);
+  min-height: 340px;
+  background: linear-gradient(180deg, var(--speech-bg), var(--speech-bg-soft));
+  border: 1px solid var(--speech-border);
+  border-radius: 1.5rem;
+  padding: 1.25rem 1.5rem 0.9rem;
+  box-shadow:
+    0 1.125rem 2.25rem rgba(45, 64, 48, 0.12),
+    0 0.25rem 0.75rem rgba(45, 64, 48, 0.08);
   color: var(--text);
   overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
 
 .intro-card::before {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0.35rem;
-  width: 2.4rem;
-  height: 1.95rem;
-  background: var(--panel);
-  border-left: 2px solid var(--line);
-  border-bottom: 2px solid var(--line);
+  bottom: 1.2rem;
+  width: 3rem;
+  height: 2.35rem;
+  background: linear-gradient(180deg, var(--speech-bg), var(--speech-bg-soft));
+  border-left: 1px solid var(--speech-border);
+  border-bottom: 1px solid var(--speech-border);
   border-bottom-left-radius: 0.35rem;
   clip-path: polygon(0 82%, 100% 0, 100% 100%);
-  transform: translateX(-108%);
+  transform: translateX(-82%);
   box-shadow: -0.22rem 0.38rem 0.8rem rgba(45, 64, 48, 0.08);
 }
 
@@ -1063,10 +1145,31 @@ body[data-page="potion"] .intro-monster img {
 
 .intro-card p {
   margin: 0 0 16px;
-  min-height: 120px;
+  min-height: 0;
+  height: 200px;
   font-size: calc(18px * var(--font-scale));
   line-height: 1.45;
   white-space: pre-wrap;
+  overflow: visible;
+}
+
+.intro-card .btn-row {
+  justify-content: flex-end;
+}
+
+.intro-card .primary {
+  min-width: 92px;
+  border-radius: 14px;
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+  box-shadow: 0 10px 18px rgba(17, 24, 39, 0.18);
+}
+
+.intro-card .primary:hover,
+.intro-card .primary:focus-visible {
+  background: #0f172a;
+  border-color: #0f172a;
 }
 
 body[data-page="engine"] .intro-card {
@@ -1623,6 +1726,44 @@ body[data-page="engine"] .info-strip {
   display: none;
 }
 
+body[data-page="tangent"] .left-panel .left-panel-controls,
+body[data-page="engine"] .left-panel .left-panel-controls,
+body[data-page="potion"] .left-panel .left-panel-controls {
+  position: static;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  width: 100%;
+  transform: none;
+  justify-content: flex-start;
+  gap: 14px;
+  padding-left: 0;
+  margin-top: -4px;
+  margin-bottom: 0;
+  margin-left: 38px;
+  width: calc(100% - 38px);
+  z-index: auto;
+}
+
+body[data-page="tangent"] .left-panel .left-panel-controls .secondary,
+body[data-page="tangent"] .left-panel .left-panel-controls .dark,
+body[data-page="engine"] .left-panel .left-panel-controls .secondary,
+body[data-page="engine"] .left-panel .left-panel-controls .dark,
+body[data-page="potion"] .left-panel .left-panel-controls .secondary,
+body[data-page="potion"] .left-panel .left-panel-controls .dark {
+  min-width: 140px;
+  padding-left: 28px;
+  padding-right: 28px;
+  flex: 1 1 0;
+}
+
+body[data-page="tangent"] .speech,
+body[data-page="engine"] .speech,
+body[data-page="potion"] .speech {
+  margin: 8rem 0 0 2.8rem;
+}
+
 @keyframes potion-bubble-float {
   0% { transform: translateY(var(--bubble-offset)) scale(1); }
   22% { transform: translateY(calc(var(--bubble-offset) - 10px)) scale(1.02); }
@@ -1760,8 +1901,8 @@ body[data-page="lobby"] .lobby-orbit-card::before {
   inset: 14px;
   border-radius: 50%;
   background-color: var(--lobby-orbit-ring);
-  -webkit-mask: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='white' stroke-width='1.5' stroke-dasharray='10 7'/%3E%3C/svg%3E");
-  mask: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='white' stroke-width='1.5' stroke-dasharray='10 7'/%3E%3C/svg%3E");
+  -webkit-mask: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='white' stroke-width='1.1' stroke-dasharray='6 3'/%3E%3C/svg%3E");
+  mask: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='white' stroke-width='1.1' stroke-dasharray='6 3'/%3E%3C/svg%3E");
   animation: lobbyOrbitSpin 18s linear infinite;
 }
 
@@ -2536,10 +2677,14 @@ body[data-page="lobby"] .lobby-card .mini {
   height: 216px !important;
   border-radius: 50% !important;
   background: rgba(255,255,255,0.9) !important;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7) !important;
+  box-shadow: 0 14px 28px rgba(30, 41, 59, 0.12), 0 4px 10px rgba(30, 41, 59, 0.06), inset 0 0 0 1px rgba(255,255,255,0.7) !important;
   overflow: hidden !important;
   will-change: transform !important;
   animation: lobbyFloatFinal 4.8s ease-in-out infinite !important;
+}
+
+body[data-page="lobby"] .lobby-card .mini::before {
+  content: none !important;
 }
 
 body[data-page="lobby"] .lobby-card .mini img {
@@ -2759,7 +2904,7 @@ body[data-page="lobby"] .lobby-arrow-path,
 body[data-page="lobby"] .lobby-arrow-head {
   fill: none;
   stroke: var(--lobby-arrow);
-  stroke-width: 2;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
