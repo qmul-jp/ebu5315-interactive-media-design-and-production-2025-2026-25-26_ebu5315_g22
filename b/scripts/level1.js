@@ -18,6 +18,7 @@
   const q = (id) => document.getElementById(id);
   let typingTimer = null;
   let stepTimer = null;
+  let hintTimer = null;
 
   function pointOn(circle, deg) {
     const r = (deg * Math.PI) / 180;

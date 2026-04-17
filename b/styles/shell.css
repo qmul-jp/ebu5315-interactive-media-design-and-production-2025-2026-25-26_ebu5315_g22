@@ -6,9 +6,9 @@
   --text: #252a31;
   --muted: #5f6b78;
   --card-bg: #efeff1;
-  --speech-bg: #f4f4f6;
-  --speech-bg-soft: #f7f9f3;
-  --speech-border: rgba(255, 255, 255, 0.52);
+  --speech-bg: #ffffff;
+  --speech-bg-soft: #f7f9ff;
+  --speech-border: rgba(205, 214, 230, 0.72);
   --speech-tail-shadow: rgba(45, 64, 48, 0.08);
   --overlay-bg: rgba(11, 18, 28, 0.7);
   --game-surface: rgba(255, 255, 255, 0.72);
@@ -20,7 +20,7 @@
   --geo-chord: #7a46b5;
   --blue: #2c69d8;
   --blue-deep: #1f4ba0;
-  --dark-btn: #1c2a40;
+  --dark-btn: linear-gradient(180deg, #24324d, #18233a);
   --star: #ff9b00;
   --ok: #1f8a4c;
   --bad: #b64a3a;
@@ -48,6 +48,14 @@
   --lobby-stars-bg: rgba(255, 255, 255, 0.9);
   --lobby-stars-shadow: rgba(30, 41, 59, 0.1);
   --lobby-arrow: rgba(58, 87, 149, 0.16);
+  --rule-card-bg: rgba(255, 255, 255, 0.92);
+  --rule-card-border: rgba(228, 233, 241, 0.9);
+  --rule-card-shadow-a: rgba(45, 64, 48, 0.11);
+  --rule-card-shadow-b: rgba(220, 224, 216, 0.42);
+  --rule-card-shadow-c: rgba(26, 36, 29, 0.09);
+  --rule-card-bottom-shadow: rgba(196, 203, 194, 0.45);
+  --modal-card-bg: #ffffff;
+  --modal-card-border: #cf8d43;
 }
 
 * { box-sizing: border-box; }
@@ -66,10 +74,10 @@ body[data-mode="1"] {
   --text: #f0f4f8;
   --muted: #b8c4d0;
   --card-bg: #364454;
-  --speech-bg: #323f4d;
-  --speech-bg-soft: #2b3744;
-  --speech-border: rgba(159, 179, 198, 0.22);
-  --speech-tail-shadow: rgba(0, 0, 0, 0.24);
+  --speech-bg: rgba(44, 56, 70, 0.96);
+  --speech-bg-soft: rgba(36, 47, 60, 0.94);
+  --speech-border: rgba(122, 145, 171, 0.42);
+  --speech-tail-shadow: rgba(15, 23, 42, 0.12);
   --overlay-bg: rgba(4, 8, 14, 0.8);
   --game-surface: rgba(24, 34, 46, 0.72);
   --lock-overlay: rgba(40, 56, 73, 0.8);
@@ -78,6 +86,7 @@ body[data-mode="1"] {
   --geo-radius: #69d18e;
   --geo-line: #c0cada;
   --geo-chord: #c6a5f2;
+  --dark-btn: linear-gradient(180deg, #41546b, #2a394d);
   --lobby-screen-top: #1d2732;
   --lobby-screen-bottom: #24303d;
   --lobby-screen-glow-a: rgba(118, 136, 175, 0.18);
@@ -101,6 +110,14 @@ body[data-mode="1"] {
   --lobby-stars-bg: rgba(56, 70, 86, 0.94);
   --lobby-stars-shadow: rgba(0, 0, 0, 0.22);
   --lobby-arrow: rgba(148, 180, 255, 0.24);
+  --rule-card-bg: rgba(47, 59, 74, 0.96);
+  --rule-card-border: rgba(113, 134, 157, 0.4);
+  --rule-card-shadow-a: rgba(0, 0, 0, 0.16);
+  --rule-card-shadow-b: rgba(120, 138, 158, 0.16);
+  --rule-card-shadow-c: rgba(0, 0, 0, 0.12);
+  --rule-card-bottom-shadow: rgba(160, 177, 196, 0.28);
+  --modal-card-bg: #334252;
+  --modal-card-border: #d5a05c;
 }
 
 body[data-mode="2"] {
@@ -110,9 +127,9 @@ body[data-mode="2"] {
   --text: #2d4030;
   --muted: #607664;
   --card-bg: #eaf1df;
-  --speech-bg: #f2f8eb;
-  --speech-bg-soft: #edf5e4;
-  --speech-border: rgba(191, 207, 180, 0.56);
+  --speech-bg: rgba(255, 255, 255, 0.97);
+  --speech-bg-soft: rgba(252, 253, 248, 0.95);
+  --speech-border: rgba(214, 222, 203, 0.78);
   --speech-tail-shadow: rgba(58, 78, 50, 0.08);
   --overlay-bg: rgba(32, 48, 30, 0.55);
   --game-surface: rgba(240, 248, 233, 0.75);
@@ -122,6 +139,7 @@ body[data-mode="2"] {
   --geo-radius: #2f8d4d;
   --geo-line: #607664;
   --geo-chord: #8a62be;
+  --dark-btn: linear-gradient(180deg, #56704d, #3f5538);
   --lobby-screen-top: #edf4e8;
   --lobby-screen-bottom: #e7f0df;
   --lobby-screen-glow-a: rgba(247, 252, 240, 0.72);
@@ -138,6 +156,14 @@ body[data-mode="2"] {
   --lobby-orbit-ring: rgba(111, 138, 93, 0.26);
   --lobby-halo-highlight: rgba(255, 255, 255, 0.78);
   --lobby-halo-accent: rgba(184, 212, 160, 0.24);
+  --rule-card-bg: rgba(255, 255, 255, 0.94);
+  --rule-card-border: rgba(216, 226, 205, 0.92);
+  --rule-card-shadow-a: rgba(88, 112, 77, 0.12);
+  --rule-card-shadow-b: rgba(231, 238, 222, 0.5);
+  --rule-card-shadow-c: rgba(79, 101, 69, 0.08);
+  --rule-card-bottom-shadow: rgba(186, 200, 173, 0.34);
+  --modal-card-bg: #f9fcf4;
+  --modal-card-border: #b68a49;
   --lobby-halo-base-top: rgba(237, 244, 232, 0.72);
   --lobby-halo-base-bottom: rgba(229, 238, 220, 0.3);
   --lobby-mini-bg: rgba(249, 252, 244, 0.94);
@@ -434,6 +460,7 @@ body[data-mode="2"] {
   padding: 10px 16px;
   font-size: calc(18px * var(--font-scale));
   cursor: pointer;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.14);
 }
 
 .btn-row {
@@ -457,8 +484,8 @@ body[data-mode="2"] {
 
 .modal-card {
   width: min(880px, 90vw);
-  background: #fff;
-  border: 2px solid #cf8d43;
+  background: var(--modal-card-bg);
+  border: 2px solid var(--modal-card-border);
   box-shadow: var(--shadow);
   padding: 28px;
   text-align: center;
