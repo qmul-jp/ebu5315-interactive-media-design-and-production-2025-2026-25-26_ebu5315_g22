@@ -44,6 +44,7 @@
   const q = (id) => document.getElementById(id);
   const drag = { type: null, pointerId: null };
   let typingTimer = null;
+  let hintTimer = null;
   const celebrationTimers = Array(6).fill(null);
 
   const prompts = [

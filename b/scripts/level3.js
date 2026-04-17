@@ -16,6 +16,7 @@
   let draggedFormulaId = null;
   let celebrationTimer = null;
   let brewingTimer = null;
+  let hintTimer = null;
 
   const formulas = [
     { id: "area", label: { en: "&pi;r<sup>2</sup>", zh: "&pi;r<sup>2</sup>" } },
@@ -69,42 +70,60 @@
       required: ["area"],
       title: { en: "Quantity 1: Area", zh: "第 1 题：面积" },
       done: { en: "Area confirmed. The potion brightened.", zh: "面积配方确认完成，药水亮起来了。" },
-      hint: { en: "This quantity needs the area formula.", zh: "这一题需要面积公式。" }
+      hint: {
+        en: "Choose the expression that measures the entire space enclosed by a circle. It tells you how much surface is covered inside the boundary.",
+        zh: "找那个用来表示整个圆内部面积的表达式。它描述的是圆边界以内一共覆盖了多少空间。"
+      }
     },
     {
       key: "circumference",
       required: ["circumference-diameter", "circumference-radius"],
       title: { en: "Quantity 2: Circumference", zh: "第 2 题：周长" },
       done: { en: "Both circumference formulas are in. Order complete.", zh: "两种周长公式都放进去了，这一题完成。" },
-      hint: { en: "Circumference needs both kinds of circumference formulas.", zh: "这一题需要两种周长公式都加入。" }
+      hint: {
+        en: "This step needs the pair that describes the full distance around the edge of a circle. They are two equivalent ways to express the same perimeter.",
+        zh: "这一题要找那一对表示圆周总长度的表达式。它们是在用两种等价的方法写同一个周长。"
+      }
     },
     {
       key: "sector",
       required: ["sector"],
       title: { en: "Quantity 3: Sector Area", zh: "第 3 题：扇形面积" },
       done: { en: "Sector area formula accepted.", zh: "扇形面积公式已确认。" },
-      hint: { en: "This quantity needs the sector area formula.", zh: "这一题需要扇形面积公式。" }
+      hint: {
+        en: "Pick the one that gives the area of a sector. It tells you how much of the circle's area belongs to a slice set by a central angle.",
+        zh: "找那个表示扇形面积的表达式。它计算的是由圆心角切出来的那一片区域占了多大面积。"
+      }
     },
     {
       key: "arc",
       required: ["arc"],
       title: { en: "Quantity 4: Arc Length", zh: "第 4 题：弧长" },
       done: { en: "Arc length formula accepted.", zh: "弧长公式已确认。" },
-      hint: { en: "This quantity needs the arc length formula.", zh: "这一题需要弧长公式。" }
+      hint: {
+        en: "Choose the one that measures only part of the circle's boundary. It gives the curved distance cut out by a central angle.",
+        zh: "找那个只计算圆周其中一段长度的表达式。它描述的是由圆心角截出来的那段弧到底有多长。"
+      }
     },
     {
       key: "triangle",
       required: ["triangle"],
       title: { en: "Quantity 5: Triangle Area", zh: "第 5 题：三角形面积" },
       done: { en: "Triangle area formula accepted.", zh: "三角形面积公式已确认。" },
-      hint: { en: "This quantity needs the triangle area formula.", zh: "这一题需要三角形面积公式。" }
+      hint: {
+        en: "Pick the expression used for the area of the triangle formed by two radii and the angle between them. It measures the flat region under those two sides.",
+        zh: "找那个用于计算两条半径和它们夹角所形成三角形面积的表达式。它表示的是这两条边围出来的平面区域大小。"
+      }
     },
     {
       key: "segment",
       required: ["segment"],
       title: { en: "Quantity 6: Segment Area", zh: "第 6 题：弓形面积" },
       done: { en: "Segment area formula accepted. The set is complete.", zh: "弓形面积公式已确认，整套药水完成。" },
-      hint: { en: "This quantity needs the segment area formula.", zh: "这一题需要弓形面积公式。" }
+      hint: {
+        en: "Choose the one for the area of a segment. It gives the space between a chord and the arc above it, after removing the triangular part from the larger slice.",
+        zh: "找那个表示弓形面积的表达式。它计算的是弦和上方弧线之间那一片区域，也就是从较大的扇形部分里去掉三角形后剩下的面积。"
+      }
     }
   ];
 
@@ -196,10 +215,11 @@
 
     box.innerHTML = formulas.map((formula, index) => {
       const inPot = state.dropped.includes(formula.id) || state.used.includes(formula.id);
+      const hinted = q("formulaShelf")?.classList.contains("hinting") && currentPrompt()?.required.includes(formula.id) && !inPot;
       const slot = bubbleSlots[index % bubbleSlots.length];
       return `
         <button
-          class="formula-chip${inPot ? " in-pot" : ""}"
+          class="formula-chip${inPot ? " in-pot" : ""}${hinted ? " hint-active" : ""}"
           data-formula-id="${formula.id}"
           data-float-index="${index % 5}"
           style="left:${slot.left}; top:${slot.top}; --bubble-size:${slot.size};"
@@ -325,6 +345,20 @@
     if (state.introVisible) return;
     const prompt = currentPrompt();
     if (!prompt) return;
+    const shelf = q("formulaShelf");
+    if (hintTimer) {
+      clearTimeout(hintTimer);
+      hintTimer = null;
+    }
+    shelf?.classList.remove("hinting");
+    void shelf?.offsetWidth;
+    shelf?.classList.add("hinting");
+    renderFormulas();
+    hintTimer = window.setTimeout(() => {
+      shelf?.classList.remove("hinting");
+      renderFormulas();
+      hintTimer = null;
+    }, 2200);
     setGuideText(prompt.hint.zh, prompt.hint.en);
   }
 

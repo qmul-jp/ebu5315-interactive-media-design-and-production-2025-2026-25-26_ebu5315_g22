@@ -14,6 +14,12 @@
   const t = () => window.GAME_CONTENT.languages[state.lang];
   const pageData = () => t()[state.page];
 
+  function plainText(html) {
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
+    return temp.textContent || temp.innerText || "";
+  }
+
   function attachRuleCards(list) {
     if (!list || list.dataset.ruleCardsBound === "1") return;
     list.dataset.ruleCardsBound = "1";
@@ -65,7 +71,7 @@
         q("rulesList").className = "engine-rules-list";
         q("rulesList").innerHTML = p.rules.map((r) => `
           <li class="rule-card">
-            <button class="rule-card-toggle" type="button" aria-expanded="false" aria-label="${r}">
+            <button class="rule-card-toggle" type="button" aria-expanded="false" aria-label="${plainText(r)}">
               <span class="rule-card-body">${r}</span>
               <span class="rule-card-arrow" aria-hidden="true"></span>
             </button>
@@ -182,7 +188,9 @@
     svg.setAttribute("viewBox", `0 0 ${boxRect.width} ${boxRect.height}`);
 
     const p1End = pointOnCircleToward(engine, tangent, engine.r);
-    const p2End = pointOnCircleToward(potion, engine, potion.r);
+    const p2Start = pointOnCircleToward(engine, { x: potion.x, y: potion.y - 44 }, engine.r);
+    const p2End = pointOnCircleToward(potion, { x: engine.x + 54, y: engine.y + 24 }, potion.r);
+    const p3Start = pointOnCircleToward(potion, { x: boxRect.width + 80, y: boxRect.height + 24 }, potion.r);
     const p3End = { x: boxRect.width - 72, y: boxRect.height - 54 };
 
     svg.querySelector(".lobby-arrow-path-1")?.setAttribute(
@@ -191,11 +199,11 @@
     );
     svg.querySelector(".lobby-arrow-path-2")?.setAttribute(
       "d",
-      `M ${engine.x.toFixed(1)} ${engine.y.toFixed(1)} C ${(engine.x + 98).toFixed(1)} ${(engine.y + 78).toFixed(1)}, ${(p2End.x - 74).toFixed(1)} ${(p2End.y + 46).toFixed(1)}, ${p2End.x.toFixed(1)} ${p2End.y.toFixed(1)}`
+      `M ${p2Start.x.toFixed(1)} ${p2Start.y.toFixed(1)} C ${(p2Start.x + 98).toFixed(1)} ${(p2Start.y + 14).toFixed(1)}, ${(p2End.x - 42).toFixed(1)} ${(p2End.y + 24).toFixed(1)}, ${p2End.x.toFixed(1)} ${p2End.y.toFixed(1)}`
     );
     svg.querySelector(".lobby-arrow-path-3")?.setAttribute(
       "d",
-      `M ${potion.x.toFixed(1)} ${potion.y.toFixed(1)} C ${(potion.x + 42).toFixed(1)} ${(potion.y + 118).toFixed(1)}, ${(p3End.x - 162).toFixed(1)} ${(p3End.y - 34).toFixed(1)}, ${p3End.x.toFixed(1)} ${p3End.y.toFixed(1)}`
+      `M ${p3Start.x.toFixed(1)} ${p3Start.y.toFixed(1)} C ${(p3Start.x + 54).toFixed(1)} ${(p3Start.y + 86).toFixed(1)}, ${(p3End.x - 162).toFixed(1)} ${(p3End.y - 34).toFixed(1)}, ${p3End.x.toFixed(1)} ${p3End.y.toFixed(1)}`
     );
   }
 

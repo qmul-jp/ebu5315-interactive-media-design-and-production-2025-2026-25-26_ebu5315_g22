@@ -46,6 +46,10 @@
   color: var(--text);
 }
 
+body[data-mode="1"] .progress-head {
+  color: #252a31;
+}
+
 .progress-track {
   height: 12px;
   border-radius: 999px;
@@ -67,6 +71,8 @@
   width: min(calc(100% - 1.5rem), 21.5rem);
   justify-self: start;
   align-self: start;
+  display: flex;
+  align-items: center;
   border-radius: 1.5rem;
   background: linear-gradient(180deg, var(--speech-bg), var(--speech-bg-soft));
   padding: 1.25rem 1.5rem;
@@ -293,8 +299,9 @@ body[data-page="engine"] .center-stage {
 }
 
 .center-controls .dark:disabled {
-  opacity: 0.72;
+  opacity: 1;
   box-shadow: 0 8px 16px rgba(20, 35, 55, 0.1);
+  filter: none;
 }
 
 .left-panel-controls {
@@ -356,6 +363,11 @@ body[data-page="tangent"] .speech,
 body[data-page="engine"] .speech,
 body[data-page="potion"] .speech {
   margin: 9.8rem 0 0 2.8rem;
+}
+
+body[data-page="potion"] .speech {
+  align-self: end;
+  margin: 0 0 1.1rem 2.8rem;
 }
 
 .right-panel {
@@ -486,7 +498,7 @@ body[data-page="potion"] .engine-rules-list .rule-card-toggle {
   padding: 0 24px 10px;
   border: 0;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--rule-card-bg);
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -496,10 +508,11 @@ body[data-page="potion"] .engine-rules-list .rule-card-toggle {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    0 16px 24px rgba(45, 64, 48, 0.11),
-    0 4px 10px rgba(220, 224, 216, 0.42),
-    0 -12px 18px rgba(26, 36, 29, 0.09),
+    0 16px 24px var(--rule-card-shadow-a),
+    0 4px 10px var(--rule-card-shadow-b),
+    0 -12px 18px var(--rule-card-shadow-c),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  outline: 1px solid var(--rule-card-border);
   clip-path: none;
   transform: none;
   transform-origin: center top;
@@ -507,28 +520,28 @@ body[data-page="potion"] .engine-rules-list .rule-card-toggle {
 }
 
 .engine-rules-list .rule-card:nth-child(1) .rule-card-toggle {
-  background: #cad8e5f0;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(2) .rule-card-toggle {
-  background: #f5ddd0f0;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(3) .rule-card-toggle {
-  background: #e8e5edf0;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(4) .rule-card-toggle {
-  background: #f8ebddf0;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(5) .rule-card-toggle {
-  background: #f8f1e8f2;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(6) .rule-card-toggle {
-  background: #fafbf8f2;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(7) .rule-card-toggle {
-  background: #f5ddd0f0;
+  background: var(--rule-card-bg);
 }
 .engine-rules-list .rule-card:nth-child(8) .rule-card-toggle {
-  background: #e8e5edf0;
+  background: var(--rule-card-bg);
 }
 
 body[data-page="tangent"] .engine-rules-list .rule-card-toggle::before,
@@ -547,7 +560,7 @@ body[data-page="potion"] .engine-rules-list .rule-card-toggle::after {
   bottom: -11px;
   height: 14px;
   border-radius: 0 0 12px 12px;
-  background: linear-gradient(180deg, rgba(196, 203, 194, 0.45), rgba(196, 203, 194, 0));
+  background: linear-gradient(180deg, var(--rule-card-bottom-shadow), rgba(196, 203, 194, 0));
   transform: scaleY(0.88);
   pointer-events: none;
 }
@@ -561,6 +574,12 @@ body[data-page="potion"] .engine-rules-list .rule-card-body {
   line-height: 1.4;
   white-space: normal;
   word-break: break-word;
+}
+
+body[data-page="tangent"] .engine-rules-list .rule-card-body,
+body[data-page="engine"] .engine-rules-list .rule-card-body,
+body[data-page="potion"] .engine-rules-list .rule-card-body {
+  text-align: center;
 }
 
 body[data-page="tangent"] .engine-rules-list .rule-card-body::after,
@@ -682,6 +701,8 @@ body[data-page="potion"] .potion-formula-shelf {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   overflow: visible;
   pointer-events: none;
   z-index: 3;
@@ -894,6 +915,26 @@ body[data-page="potion"] .formula-chip:focus-visible {
   box-shadow: 0 18px 28px rgba(22, 40, 32, 0.16);
   filter: saturate(1.08) brightness(1.03);
 }
+
+body[data-page="potion"] .formula-chip.hint-active {
+  animation:
+    potion-bubble-float 4.6s ease-in-out infinite,
+    potion-hint-glow 1.35s ease-in-out 2;
+  box-shadow:
+    0 0 0 1px rgba(183, 145, 245, 0.26),
+    0 0 12px rgba(177, 126, 246, 0.22),
+    0 0 24px rgba(160, 100, 240, 0.14),
+    0 10px 18px rgba(55, 24, 92, 0.1);
+  filter: saturate(1.08) brightness(1.03);
+}
+
+body[data-page="potion"] .formula-chip.hint-active .formula-chip-label {
+  color: #7a56b6;
+  text-shadow:
+    0 0 8px rgba(214, 196, 249, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
 
 body[data-page="potion"] .formula-chip.dragging {
   opacity: 0.42;
@@ -1770,6 +1811,31 @@ body[data-page="potion"] .speech {
   58% { transform: translateY(calc(var(--bubble-offset) + 6px)) scale(0.992); }
   100% { transform: translateY(var(--bubble-offset)) scale(1); }
 }
+
+@keyframes potion-hint-glow {
+  0% {
+    filter: saturate(1) brightness(1);
+    box-shadow:
+      0 8px 16px rgba(22, 40, 32, 0.08),
+      0 0 0 rgba(165, 92, 255, 0);
+  }
+  50% {
+    filter: saturate(1.1) brightness(1.04);
+    box-shadow:
+      0 0 0 2px rgba(198, 167, 247, 0.28),
+      0 0 16px rgba(182, 129, 247, 0.34),
+      0 0 30px rgba(161, 104, 240, 0.2),
+      0 12px 22px rgba(55, 24, 92, 0.12);
+  }
+  100% {
+    filter: saturate(1.03) brightness(1.01);
+    box-shadow:
+      0 0 0 1px rgba(188, 149, 245, 0.18),
+      0 0 8px rgba(177, 126, 246, 0.12),
+      0 10px 18px rgba(22, 40, 32, 0.08);
+  }
+}
+
 
 /* Unified blue-tint lobby background based on a game section */
 body[data-page="tangent"] .screen,
