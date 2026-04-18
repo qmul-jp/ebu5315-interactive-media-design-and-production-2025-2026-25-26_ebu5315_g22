@@ -345,6 +345,7 @@
     if (state.introVisible) return;
     const prompt = currentPrompt();
     if (!prompt) return;
+    AppShell.noteHintUse();
     const shelf = q("formulaShelf");
     if (hintTimer) {
       clearTimeout(hintTimer);
@@ -393,6 +394,7 @@
   }
 
   function resetLevel() {
+    AppShell.resetRunStats();
     state.step = 0;
     state.solved = [false, false, false, false, false, false];
     state.dropped = [];

@@ -1,13 +1,51 @@
 (function () {
-  const storage = { lang: "gc_lang", mode: "gc_mode", voice: "gc_voice", fontSize: "gc_font_size" };
+  const storage = {
+    lang: "gc_lang",
+    mode: "gc_mode",
+    voice: "gc_voice",
+    fontSize: "gc_font_size",
+    accessibility: "gc_unified_accessibility_mode",
+    bgm: "gc_bgm"
+  };
   const doneKey = (page) => `gc_done_${page}`;
+  const starKey = (page) => `gc_stars_${page}`;
   const fontScales = [0.9, 1, 1.12];
   const state = {
     lang: localStorage.getItem(storage.lang) || "en",
     mode: Number(localStorage.getItem(storage.mode) || 0),
     voice: localStorage.getItem(storage.voice) !== "off",
     fontSize: Number(localStorage.getItem(storage.fontSize) || 1),
+    bgm: localStorage.getItem(storage.bgm) !== "off",
+    hintsUsed: 0,
     page: document.body.dataset.page || "lobby"
+  };
+
+  const bgm = {
+    ctx: null,
+    master: null,
+    compressor: null,
+    pulse: null,
+    timer: null,
+    started: false,
+    step: 0,
+    loopBars: 4,
+    barSeconds: 4.8
+  };
+
+  const bgmPalette = {
+    chordSteps: [
+      [-5, 0, 4],
+      [-7, -2, 2],
+      [-9, -5, 0],
+      [-7, -2, 4]
+    ],
+    melodySteps: [
+      [4, 7, 9, 7, 4, 2],
+      [2, 4, 7, 9, 7, 4],
+      [0, 4, 7, 9, 7, 4],
+      [2, 4, 7, 11, 9, 7]
+    ],
+    bassSteps: [-17, -19, -21, -19]
   };
 
   const q = (id) => document.getElementById(id);
@@ -30,12 +68,298 @@
     document.documentElement.style.setProperty("--font-scale", String(scale));
   }
 
+  function clampStars(value) {
+    return Math.max(0, Math.min(5, Number(value) || 0));
+  }
+
+  function currentStars() {
+    return clampStars(5 - state.hintsUsed);
+  }
+
+  function getStoredStars(page) {
+    const raw = localStorage.getItem(starKey(page));
+    return raw == null ? null : clampStars(raw);
+  }
+
+  function renderStars(value) {
+    const count = clampStars(value);
+    return `${"★".repeat(count)}${"☆".repeat(5 - count)}`;
+  }
+
+  function stopBgmLoop() {
+    if (bgm.timer) {
+      clearTimeout(bgm.timer);
+      bgm.timer = null;
+    }
+    bgm.started = false;
+    if (bgm.master && bgm.ctx) {
+      bgm.master.gain.cancelScheduledValues(bgm.ctx.currentTime);
+      bgm.master.gain.setTargetAtTime(0.0001, bgm.ctx.currentTime, 0.2);
+    }
+  }
+
+  function noteFrequency(semitonesFromA4) {
+    return 440 * Math.pow(2, semitonesFromA4 / 12);
+  }
+
+  function playTone(freq, startTime, duration, gainValue, type = "sine", detune = 0) {
+    if (!bgm.ctx || !bgm.master) return;
+    const osc = bgm.ctx.createOscillator();
+    const gain = bgm.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    osc.detune.setValueAtTime(detune, startTime);
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(gainValue, startTime + 0.12);
+    gain.gain.exponentialRampToValueAtTime(Math.max(gainValue * 0.6, 0.0001), startTime + Math.max(duration - 0.6, 0.45));
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.connect(gain);
+    gain.connect(bgm.master);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.05);
+  }
+
+  function playPulse(startTime, duration) {
+    if (!bgm.ctx || !bgm.pulse) return;
+    bgm.pulse.gain.cancelScheduledValues(startTime);
+    bgm.pulse.gain.setValueAtTime(0.0001, startTime);
+    bgm.pulse.gain.linearRampToValueAtTime(0.04, startTime + 0.03);
+    bgm.pulse.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+  }
+
+  function playUnlockChime(startTime) {
+    playTone(noteFrequency(7), startTime, 0.16, 0.08, "triangle");
+    playTone(noteFrequency(11), startTime + 0.12, 0.2, 0.07, "triangle");
+    playTone(noteFrequency(14), startTime + 0.24, 0.3, 0.06, "sine");
+  }
+
+  function scheduleBgmBar() {
+    if (!bgm.ctx || !bgm.master || !state.bgm) return;
+    const now = bgm.ctx.currentTime + 0.05;
+    const barIndex = bgm.step % bgm.loopBars;
+    const chord = bgmPalette.chordSteps[barIndex];
+    const melody = bgmPalette.melodySteps[barIndex];
+    const bass = bgmPalette.bassSteps[barIndex];
+    const barStart = now;
+
+    chord.forEach((semi, index) => {
+      playTone(noteFrequency(semi - 12), barStart + index * 0.028, 3.9, 0.1, "triangle", index * 2);
+    });
+
+    melody.forEach((semi, index) => {
+      const beatStart = barStart + 0.42 + (index * 0.56);
+      playTone(noteFrequency(semi + 3), beatStart, 0.34, 0.075, "triangle");
+      playTone(noteFrequency(semi + 15), beatStart + 0.02, 0.22, 0.018, "sine");
+      playPulse(beatStart, 0.24);
+    });
+
+    playTone(noteFrequency(bass), barStart, 1.05, 0.085, "sine");
+    playTone(noteFrequency(bass + 5), barStart + 1.18, 0.95, 0.07, "sine");
+    playTone(noteFrequency(bass), barStart + 2.38, 1.08, 0.08, "sine");
+    playTone(noteFrequency(bass + 7), barStart + 3.34, 0.86, 0.062, "sine");
+
+    bgm.step += 1;
+    bgm.timer = setTimeout(scheduleBgmBar, bgm.barSeconds * 1000);
+  }
+
+  function ensureBgmContext() {
+    if (bgm.ctx) return bgm.ctx;
+    const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextCtor) return null;
+
+    bgm.ctx = new AudioContextCtor();
+    bgm.compressor = bgm.ctx.createDynamicsCompressor();
+    bgm.compressor.threshold.value = -22;
+    bgm.compressor.knee.value = 24;
+    bgm.compressor.ratio.value = 3.6;
+    bgm.compressor.attack.value = 0.01;
+    bgm.compressor.release.value = 0.18;
+    bgm.master = bgm.ctx.createGain();
+    bgm.master.gain.value = 0.0001;
+    bgm.master.connect(bgm.compressor);
+    bgm.compressor.connect(bgm.ctx.destination);
+
+    bgm.pulse = bgm.ctx.createGain();
+    bgm.pulse.gain.value = 0.0001;
+    const pulseFilter = bgm.ctx.createBiquadFilter();
+    pulseFilter.type = "lowpass";
+    pulseFilter.frequency.value = 680;
+    bgm.pulse.connect(pulseFilter);
+    pulseFilter.connect(bgm.master);
+    return bgm.ctx;
+  }
+
+  function startBgmLoop() {
+    if (!state.bgm) return;
+    const ctx = ensureBgmContext();
+    if (!ctx) return;
+
+    const startPlayback = () => {
+      if (!bgm.master || bgm.started) return;
+      bgm.master.gain.cancelScheduledValues(ctx.currentTime);
+      bgm.master.gain.setValueAtTime(Math.max(bgm.master.gain.value, 0.0001), ctx.currentTime);
+      bgm.master.gain.linearRampToValueAtTime(0.34, ctx.currentTime + 0.35);
+      playUnlockChime(ctx.currentTime + 0.03);
+      bgm.started = true;
+      scheduleBgmBar();
+    };
+
+    if (ctx.state === "suspended") {
+      ctx.resume().then(startPlayback).catch(() => {});
+      return;
+    }
+    startPlayback();
+  }
+
+  function initBgm() {
+    const unlock = () => {
+      if (!state.bgm) return;
+      startBgmLoop();
+    };
+
+    ["pointerdown", "keydown", "touchstart"].forEach((eventName) => {
+      document.addEventListener(eventName, unlock, { passive: true });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!bgm.ctx) return;
+      if (document.hidden) {
+        stopBgmLoop();
+        return;
+      }
+      startBgmLoop();
+    });
+
+    window.setTimeout(() => {
+      if (state.bgm) startBgmLoop();
+    }, 180);
+  }
+
+  function isVisualAssistEnabled() {
+    return document.body.classList.contains("accessibility-mode") || localStorage.getItem(storage.accessibility) === "1";
+  }
+
+  function shouldAutoSpeak() {
+    return state.voice && isVisualAssistEnabled();
+  }
+
+  function autoSpeak(text) {
+    if (!shouldAutoSpeak()) return;
+    speak(text);
+  }
+
+  function textFromLobbyCard(card) {
+    const title = normalizeSpeechText(card.querySelector("h3")?.textContent);
+    const desc = normalizeSpeechText(card.querySelector("p")?.textContent);
+    return normalizeSpeechText(`${title} ${desc}`);
+  }
+
+  function textFromReadoutRow(row) {
+    const parts = [...row.querySelectorAll("span")].map((node) => normalizeSpeechText(node.textContent)).filter(Boolean);
+    return normalizeSpeechText(parts.join(" "));
+  }
+
+  function textFromElement(target) {
+    if (!target) return "";
+    const selection = normalizeSpeechText(window.getSelection?.().toString());
+    if (selection) return selection;
+
+    if (target.matches?.('input[type="range"]')) return textFromRangeInput(target);
+
+    const candidate = target.closest?.(
+      '[data-speak-text], .lobby-card, .engine-readout-row, .rule-card-toggle, .formula-chip, .potion-drop-chip, .speech, .info-strip, .settings-item, button, a, label, li, h1, h2, h3, p'
+    );
+    if (!candidate) return "";
+
+    if (candidate.dataset?.speakText) return normalizeSpeechText(candidate.dataset.speakText);
+    if (candidate.matches('.lobby-card')) return textFromLobbyCard(candidate);
+    if (candidate.matches('.engine-readout-row')) return textFromReadoutRow(candidate);
+    if (candidate.matches('.rule-card-toggle')) {
+      return normalizeSpeechText(candidate.querySelector(".rule-card-body")?.textContent || candidate.textContent);
+    }
+    if (candidate.matches('.speech, .info-strip')) return normalizeSpeechText(candidate.textContent);
+    if (candidate.matches('input[type="range"]')) return textFromRangeInput(candidate);
+
+    const aria = normalizeSpeechText(candidate.getAttribute?.("aria-label"));
+    if (aria) return aria;
+
+    if (candidate.matches("img")) {
+      return normalizeSpeechText(candidate.getAttribute("alt"));
+    }
+
+    return normalizeSpeechText(candidate.textContent || candidate.value || "");
+  }
+
+  function speakTargetText(target) {
+    const text = textFromElement(target);
+    if (text) speak(text);
+  }
+
+  function normalizeSpeechText(text) {
+    return String(text || "")
+      .replace(/\s+/g, " ")
+      .replace(/[\u2022\u00B7\u25AA\u25AB]/g, " ")
+      .trim();
+  }
+
+  function preferredVoice(voices, lang) {
+    const preferredNames = lang === "zh"
+      ? ["xiaoxiao", "xiaoyi", "yunxi", "huihui", "yaoyao", "kangkang"]
+      : ["aria", "jenny", "guy", "sara", "libby", "davis"];
+    const prefix = lang === "zh" ? "zh" : "en";
+    const matching = voices.filter((voice) => voice.lang && voice.lang.toLowerCase().startsWith(prefix));
+    if (!matching.length) return null;
+
+    const exact = matching.find((voice) => preferredNames.some((name) => voice.name.toLowerCase().includes(name)));
+    return exact || matching.find((voice) => voice.default) || matching[0];
+  }
+
   function speak(text) {
-    if (!state.voice || !window.speechSynthesis || !text) return;
+    const spokenText = normalizeSpeechText(text);
+    if (!state.voice || !window.speechSynthesis || !spokenText) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(spokenText);
     u.lang = state.lang === "zh" ? "zh-CN" : "en-US";
+    const voice = preferredVoice(window.speechSynthesis.getVoices(), state.lang);
+    if (voice) u.voice = voice;
+    u.rate = state.lang === "zh" ? 1 : 0.98;
+    u.pitch = 1;
     window.speechSynthesis.speak(u);
+  }
+
+  function textFromRangeInput(input) {
+    const label = input.closest("label");
+    const labelText = normalizeSpeechText(label ? label.textContent.replace(String(input.value), "") : "");
+    const suffix = state.lang === "zh" ? `\u5f53\u524d\u6570\u503c ${input.value}` : `Current value ${input.value}`;
+    return normalizeSpeechText(`${labelText} ${suffix}`);
+  }
+
+  function initAutoSpeech() {
+    document.addEventListener("click", (event) => {
+      if (!shouldAutoSpeak()) return;
+
+      const delayedTarget = event.target.closest?.(".gear-action-zone, .lobby-card, #doneBtn1, #doneBtn2, #doneBtn3, #introOkBtn, #verifyBtn, #finishBtn");
+      if (delayedTarget) {
+        window.setTimeout(() => {
+          if (delayedTarget.matches(".gear-action-zone, #verifyBtn, #finishBtn, #introOkBtn")) {
+            const liveText = normalizeSpeechText(q("speechText")?.textContent || q("stageInfo")?.textContent);
+            if (liveText) {
+              speak(liveText);
+              return;
+            }
+          }
+          speakTargetText(delayedTarget);
+        }, 40);
+        return;
+      }
+
+      speakTargetText(event.target);
+    });
+
+    document.addEventListener("focusin", (event) => {
+      if (!shouldAutoSpeak()) return;
+      speakTargetText(event.target);
+    });
   }
 
   function renderShell() {
@@ -90,6 +414,10 @@
       q("doneBtn2").textContent = p.doneButtons[1];
       q("doneBtn3").textContent = p.doneButtons[2];
     }
+    const doneStars = q("doneModal")?.querySelector(".stars");
+    if (doneStars && state.page !== "lobby") {
+      doneStars.textContent = renderStars(getStoredStars(state.page) ?? 5);
+    }
   }
 
   function renderLobby() {
@@ -102,13 +430,14 @@
 
     cards.innerHTML = p.cards.map((c, index) => {
       const done = localStorage.getItem(doneKey(c.id)) === "1";
+      const stars = getStoredStars(c.id);
       const title = /[\u4e00-\u9fff]/.test(c.title) ? c.title.replace(/\\n/g, "") : c.title.replace(/\\n/g, " ");
       return `
       <article class="lobby-card" data-href="${hrefMap[c.id]}" data-card-index="${index}">
         <div class="lobby-card-shell">
           <div class="lobby-orbit-card">
             <div class="lobby-orbit-halo"></div>
-            <div class="stars ${done ? "done" : "pending"}">${c.stars}</div>
+            <div class="stars ${done ? "done" : "pending"}">${stars == null ? "☆☆☆☆☆" : renderStars(stars)}</div>
             <div class="mini"><img src="${imgMap[c.id]}" alt="${c.id}"></div>
           </div>
           <div class="lobby-card-copy">
@@ -270,6 +599,8 @@
     renderLobby();
     initSettings();
     initModalButtons();
+    initAutoSpeech();
+    initBgm();
     window.addEventListener("resize", drawLobbyArrows);
     document.addEventListener("app:font-size", () => requestAnimationFrame(drawLobbyArrows));
     document.addEventListener("app:lang", () => requestAnimationFrame(drawLobbyArrows));
@@ -279,11 +610,24 @@
     get lang() { return state.lang; },
     get page() { return state.page; },
     get copy() { return pageData(); },
+    autoSpeak,
+    noteHintUse() {
+      state.hintsUsed += 1;
+    },
+    resetRunStats() {
+      state.hintsUsed = 0;
+    },
+    currentStars,
+    stopBgm: stopBgmLoop,
+    startBgm: startBgmLoop,
     speak,
     showDoneModal() {
       if (state.page === "tangent" || state.page === "engine" || state.page === "potion") {
         localStorage.setItem(doneKey(state.page), "1");
+        localStorage.setItem(starKey(state.page), String(currentStars()));
       }
+      const doneStars = q("doneModal")?.querySelector(".stars");
+      if (doneStars && state.page !== "lobby") doneStars.textContent = renderStars(currentStars());
       q("doneModal")?.classList.add("show");
     },
     setInfo(msg) { q("stageInfo") && (q("stageInfo").textContent = msg); }
