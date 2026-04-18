@@ -1046,7 +1046,7 @@ body[data-page="tangent"] .scene-svg {
 
 .geo-circle {
   fill: #ffffff;
-  stroke: var(--geo-main);
+  stroke: #000000;
   stroke-width: 16;
 }
 
@@ -1149,7 +1149,7 @@ body[data-page="potion"] .intro-monster img {
   right: 8%;
   top: 16%;
   width: min(520px, 42vw);
-  min-height: 340px;
+  min-height: 365px;
   background: linear-gradient(180deg, var(--speech-bg), var(--speech-bg-soft));
   border: 1px solid var(--speech-border);
   border-radius: 1.5rem;
@@ -1195,7 +1195,10 @@ body[data-page="potion"] .intro-monster img {
 }
 
 .intro-card .btn-row {
-  justify-content: flex-end;
+  display: flex; /* */
+  justify-content: flex-end; /* */
+  margin-top: auto; /* 核心修改：这会将按钮行推到对话框底部 */
+  padding-top: 10px; /* 给文字和按钮之间留点呼吸空间 */
 }
 
 .intro-card .primary {
@@ -1370,23 +1373,23 @@ body[data-page="engine"] .game-box {
   overflow: visible;
   cursor: pointer;
   border: 0;
-  outline: min(0.42vw, 4px) solid #4caf50;
+  outline: min(0.42vw, 4px) solid #000000;
   outline-offset: 0;
   box-shadow:
-    0 0 0 min(0.2vw, 2px) rgba(33, 86, 38, 0.18),
+    0 0 0 min(0.2vw, 2px) rgba(0, 0, 0, 0.18),
     0 8px 18px rgba(20, 35, 55, 0.16);
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .gear-action-zone:hover {
   box-shadow:
-    0 0 0 min(0.26vw, 3px) rgba(76, 175, 80, 0.28),
+    0 0 0 min(0.26vw, 3px) rgba(0, 0, 0, 0.28),
     0 10px 22px rgba(20, 35, 55, 0.18);
 }
 
 .gear-action-zone:focus-visible {
   box-shadow:
-    0 0 0 min(0.38vw, 4px) rgba(76, 175, 80, 0.38),
+    0 0 0 min(0.38vw, 4px) rgba(0, 0, 0, 0.38),
     0 10px 22px rgba(20, 35, 55, 0.18);
 }
 
@@ -1497,7 +1500,7 @@ body[data-page="engine"] .game-box {
 
 .gear-scene-handle {
   fill: #ffffff;
-  stroke: var(--geo-tangent);
+  stroke: #000000;
   stroke-width: 3.2;
   cursor: grab;
   paint-order: stroke fill;

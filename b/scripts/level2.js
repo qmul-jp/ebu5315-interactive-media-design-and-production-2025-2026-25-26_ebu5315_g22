@@ -3,6 +3,7 @@
     step: null,
     solved: [false, false, false, false, false, false],
     celebrating: [false, false, false, false, false, false],
+    guideOverride: null,
     ins: 44,
     cen: 88,
     gear1ChordY: 66,
@@ -49,34 +50,39 @@
 
   const prompts = [
     {
-      zh: "齿轮1：弦保持水平并位于圆心下方。你可以上下移动弦，也可以沿圆周移动圆周角顶点，观察圆心角始终是圆周角的两倍。",
-      en: "Gear 1: keep the chord horizontal below the centre. Move the chord up or down and move the inscribed-angle point around the circle to observe that the central angle is always double."
+      zh: "先试着拖动齿轮上的圆点，让水平弦上下移动，再沿圆周移动另一个点，看看圆心角和圆周角之间有什么固定关系。",
+      en: "Start by dragging the dots on the gear. Move the horizontal chord up or down, then move the point on the circle and watch for the fixed relationship between the central and inscribed angles."
     },
     {
-      zh: "齿轮2：调节半圆上的圆周角，把它校准到 90°。",
-      en: "Gear 2: adjust the angle in the semicircle until it reaches 90 degrees."
+      zh: "拖动圆点，慢慢把半圆上的圆周角调整到 90°。",
+      en: "Drag the dot and gently adjust the angle in the semicircle until it reaches 90 degrees."
     },
     {
-      zh: "齿轮3：调节同弧所对的两个圆周角，让它们相等。",
-      en: "Gear 3: adjust the two same-segment angles until they are equal."
+      zh: "拖动这两个圆点，观察同弧所对的两个圆周角，并把它们调整到相等。",
+      en: "Drag the two dots, compare the same-segment angles, and adjust them until they are equal."
     },
     {
-      zh: "齿轮4：调节圆内接四边形的对角，让它们加起来等于 180°。",
-      en: "Gear 4: adjust the opposite angles of the cyclic quadrilateral until they add up to 180 degrees."
+      zh: "拖动圆点，调整圆内接四边形的对角，让它们的和回到 180°。",
+      en: "Drag the dots and adjust the opposite angles of the cyclic quadrilateral until their sum returns to 180 degrees."
     },
     {
-      zh: "齿轮5：调节同一个圆外点引出的两条切线长度，让它们相等。",
-      en: "Gear 5: adjust the two tangent lengths from the same external point until they match."
+      zh: "拖动圆外的那个点，比较两条切线的长度，让它们重新保持一致。",
+      en: "Drag the outside point, compare the two tangent lengths, and bring them back into balance."
     },
     {
-      zh: "齿轮6：调节弦切角和对侧弓形中的圆周角，让它们相等。",
-      en: "Gear 6: adjust the tangent-chord angle until it matches the angle in the opposite segment."
+      zh: "拖动圆点，看看弦切角和对侧弓形里的圆周角怎样对应，再把它们调成相等。",
+      en: "Drag the dots, see how the tangent-chord angle relates to the angle in the opposite segment, and adjust them until they match."
     },
     {
       zh: "六个齿轮都修好了，点击完成。",
       en: "All six gears are repaired. Click Finish."
     }
   ];
+
+  const idleGuide = {
+    zh: "先选一个齿轮，再拖动齿轮上的圆点来调整位置；觉得修好了，就点“完成”看看。",
+    en: "Choose a gear first, then drag the dots on it to adjust the positions. When it looks right, click Finish and see how it goes."
+  };
 
   function pointOn(cx, cy, r, deg) {
     const rad = (deg * Math.PI) / 180;
@@ -260,13 +266,22 @@
     if (q("speechText")) q("speechText").textContent = text;
   }
 
+  function setGuideOverride(zhText, enText) {
+    state.guideOverride = { zh: zhText, en: enText };
+    setGuideText(zhText, enText);
+  }
+
   function setCurrentGuide() {
+    if (state.guideOverride) {
+      setGuideText(state.guideOverride.zh, state.guideOverride.en);
+      return;
+    }
     if (state.solved.every(Boolean)) {
       setGuideText(prompts[6].zh, prompts[6].en);
       return;
     }
     if (state.step == null) {
-      setGuideText("现在可以自由选择修理顺序了，先点击任意一个还没完成的齿轮开始。", "You can freely choose the next unfinished gear to repair.");
+      setGuideText(idleGuide.zh, idleGuide.en);
       return;
     }
     setGuideText(prompts[state.step].zh, prompts[state.step].en);
@@ -291,7 +306,7 @@
   function markGearSolved(index, zhText, enText) {
     state.solved[index] = true;
     celebrateSolvedGear(index);
-    setGuideText(zhText, enText);
+    setGuideOverride(zhText, enText);
   }
 
   function setControlsEnabled(enabled) {
@@ -552,45 +567,45 @@
   function verify() {
     if (state.introVisible || state.step == null) {
       if (!state.introVisible) {
-        setGuideText("先点击一个还没完成的齿轮，再使用下面对应的操作区。", "Click an unfinished gear first, then use the matching controls below.");
+        setGuideText(idleGuide.zh, idleGuide.en);
       }
       return;
     }
 
     if (state.step === 0) {
       if (state.gear1MovedChord && state.gear1MovedInscribed && closeEnough(state.cen, state.ins * 2, 2)) {
-        markGearSolved(0, "齿轮1完成：你已经观察到，弦保持水平时，无论上下移动还是改变圆周角顶点，圆心角始终是圆周角的两倍。", "Gear 1 done: you observed that while the horizontal chord moves and the inscribed point changes, the central angle stays double.");
+        markGearSolved(0, "这个齿轮已经顺起来了。这里用到的是圆心角定理：同弧所对的圆心角等于圆周角的两倍，所以你看到的关系一直是“圆心角 = 2 × 圆周角”。", "This gear is running smoothly again. It follows the central-angle theorem: for the same arc, the angle at the centre is twice the angle at the circumference, so the pattern stays central angle = 2 x inscribed angle.");
       } else {
-        setGuideText("先上下移动那条水平弦，再移动圆周角顶点，观察角度显示始终满足：圆心角 = 2 × 圆周角。", "First move the horizontal chord up or down, then move the inscribed point and observe that central angle = 2 x inscribed angle.");
+        setGuideText("先拖动水平弦，再移动圆周上的那个点，留意两边的角度显示是不是一直保持“圆心角 = 2 × 圆周角”。", "Move the horizontal chord first, then move the point on the circle and watch whether the readings keep the pattern central angle = 2 x inscribed angle.");
       }
     } else if (state.step === 1) {
       if (state.gear2MovedPoint && closeEnough(state.semi, 90, 1)) {
-        markGearSolved(1, "齿轮2完成：半圆上的圆周角已经稳定在 90°。", "Gear 2 done: the angle in the semicircle is locked at 90 degrees.");
+        markGearSolved(1, "这一步调得很稳。半圆上的圆周角已经回到 90°，对应的就是半圆定理：半圆所对的圆周角恒为直角。", "Nice work, this one is nicely aligned. The angle in the semicircle is back at 90 degrees, which is exactly the semicircle theorem: the angle subtended by a diameter is always a right angle.");
       } else {
-        setGuideText("继续调节，把半圆上的圆周角校准到 90°。", "Keep adjusting until the angle in the semicircle reaches 90 degrees.");
+        setGuideText("继续拖动圆点，把半圆上的圆周角慢慢调到 90°。", "Keep dragging the dot until the angle in the semicircle settles at 90 degrees.");
       }
     } else if (state.step === 2) {
       if (state.gear3MovedChord && closeEnough(state.sameA, state.sameB, 1)) {
-        markGearSolved(2, "齿轮3完成：同弧所对的两个圆周角已经相等。", "Gear 3 done: the two same-segment angles now match.");
+        markGearSolved(2, "这对角度已经对齐了。这里体现的是同弧定理：同一条弧所对的圆周角总是相等，所以这两个角会重合到同一个数值。", "These two angles are lined up now. This shows the same-segment theorem: angles standing on the same arc are equal, so both readings settle to the same value.");
       } else {
-        setGuideText("继续调节，直到同弧所对的两个圆周角相等。", "Keep adjusting until the two same-segment angles are equal.");
+        setGuideText("继续调整这两个点，直到同弧所对的两个圆周角显示成一样。", "Keep adjusting the two points until the same-segment angles show the same value.");
       }
     } else if (state.step === 3) {
       if (state.gear4MovedChord && closeEnough(state.a + state.c, 180, 1)) {
-        markGearSolved(3, "齿轮4完成：圆内接四边形的对角和已经到 180°。", "Gear 4 done: the opposite angles in the cyclic quadrilateral now sum to 180 degrees.");
+        markGearSolved(3, "这一组也恢复平衡了。这里对应圆内接四边形性质：对角互补，所以两角相加会回到 180°。", "This set is balanced again too. It uses the cyclic-quadrilateral property: opposite angles are supplementary, so together they return to 180 degrees.");
       } else {
-        setGuideText("继续调节，让对角和等于 180°。", "Keep adjusting until the opposite angles add up to 180 degrees.");
+        setGuideText("继续拖动圆点，让这两个对角加起来正好等于 180°。", "Keep dragging the dots until the two opposite angles add up to exactly 180 degrees.");
       }
     } else if (state.step === 4) {
       if (state.gear5MovedPoint && closeEnough(state.tanLeft, state.tanRight, 0.2)) {
-        markGearSolved(4, "齿轮5完成：两条切线长度已经相等。", "Gear 5 done: the two tangent lengths are now equal.");
+        markGearSolved(4, "很好，这个外点已经找回平衡了。从同一个圆外点引出的两条切线长度相等，所以两边的读数应该一致。", "Great, the outside point is back in balance. Tangents drawn from the same external point to a circle are equal in length, so the two readings should match.");
       } else {
-        setGuideText("继续调节，把两条切线长度校准为相等。", "Keep adjusting until the two tangent lengths are equal.");
+        setGuideText("继续移动圆外那个点，把两条切线的长度调整到一致。", "Keep moving the outside point until the two tangent lengths match.");
       }
     } else if ((state.gear6MovedChord || state.gear6MovedOpp) && closeEnough(state.altTan, state.altOpp, 1)) {
-      markGearSolved(5, "齿轮6完成：弦切角已经等于对侧弓形中的圆周角。", "Gear 6 done: the tangent-chord angle now matches the angle in the opposite segment.");
+      markGearSolved(5, "最后这个齿轮也接上了。这里用的是弦切角定理：切线和弦所夹的角，等于对侧弓形上的圆周角，所以这两个角最终会相等。", "The last gear has clicked into place as well. This uses the tangent-chord theorem: the angle between a tangent and a chord equals the angle in the opposite segment, so the two angles end up equal.");
     } else {
-      setGuideText("继续调节，让弦切角和对侧弓形中的圆周角相等。", "Keep adjusting until the tangent-chord angle matches the angle in the opposite segment.");
+      setGuideText("继续拖动圆点，让弦切角和对侧弓形里的圆周角慢慢对上。", "Keep dragging the dots until the tangent-chord angle lines up with the angle in the opposite segment.");
     }
 
     if (!state.solved.every(Boolean) && state.step != null && state.solved[state.step]) {
@@ -602,14 +617,17 @@
 
   function selectGear(index) {
     if (state.introVisible || state.solved[index]) return;
+    state.guideOverride = null;
     state.step = index;
     render();
   }
 
   function resetLevel() {
+    AppShell.resetRunStats();
     state.step = null;
     state.solved = [false, false, false, false, false, false];
     state.celebrating = [false, false, false, false, false, false];
+    state.guideOverride = null;
     celebrationTimers.forEach((timer, index) => {
       if (timer) clearTimeout(timer);
       celebrationTimers[index] = null;
@@ -754,11 +772,11 @@
   function showHintSafe() {
     if (state.introVisible || state.step == null) {
       if (!state.introVisible) {
-        setGuideText("先点击一个还没完成的齿轮，再使用下面对应的操作区。", "Click an unfinished gear first, then use the matching controls below.");
+        setGuideText(idleGuide.zh, idleGuide.en);
       }
       return;
     }
-
+    AppShell.noteHintUse();
     setGuideText(prompts[state.step].zh, prompts[state.step].en);
   }
 
