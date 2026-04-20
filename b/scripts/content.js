@@ -37,9 +37,9 @@ window.GAME_CONTENT = {
         introTitle: "The Locked Gate",
         introOk: "OK",
         introStory: [
-          "I am the castle guard, and I am responsible for checking whether this gate lock is still working properly.",
-          "Something feels wrong with the lock core, so I need your help to inspect it step by step.",
-          "Please help me check the touch point, the radii, and the moving chord so we can confirm the lock is safe."
+          "Hi, welcome. I am Circle, the guardian of the city gate and your guide in this unlocking game.",
+          "If you want to open the gate before you, luck alone will not be enough. You will need a little observation, a little patience, and the courage to try.",
+          "Follow the clues and move forward slowly. Look around, notice the details, and perhaps in an unexpected moment, the closed gate will quietly open for you."
         ],
         guideByStep: {
           start: [
@@ -83,9 +83,9 @@ window.GAME_CONTENT = {
         introTitle: "The Engine Room",
         introOk: "OK",
         introStory: [
-          "The circle engine under the tower has started slipping, and every gear depends on the next one.",
-          "I need you to repair the machine step by step by checking the circle theorems hidden in each mechanism.",
-          "Wake each gear in order so the whole engine can run smoothly again."
+          "Hi, I’m Circle. Here, I’m the mechanic of the engine room.",
+          "The circle engine beyond the gate has been quiet for too long. Some gears have grown hesitant, and some parts no longer move in harmony.",
+          "If you want to set it running again, you will need to understand how each mechanism connects, find the right pattern, and awaken them one by one. Don’t chase speed too quickly. What matters most is bringing every turn back to its proper place."
         ],
         controlLabels: {
           selectNodes: "Select 2 nodes:",
@@ -116,17 +116,17 @@ window.GAME_CONTENT = {
         introTitle: "Potion Orders",
         introOk: "OK",
         introStory: [
-          "The lab is open, but the potion orders are piling up and every formula must go into the cauldron correctly.",
-          "We need to match each order with the right circle formula before the mixture turns unstable.",
-          "Follow the recipe list carefully so all three potion orders are completed in the right sequence."
+          "Hi, I’m Circle, and this time I’m the formula keeper of the potion lab.",
+          "The cauldrons, bottles, and recipe scrolls are all ready, but the true result depends on each formula you choose to place inside.",
+          "This is not a room of force, and it is not a game of luck. It is a place for finding the most fitting answer within the confusion. Choose slowly, place carefully, and the next glow rising from the potion may be the sign that you found the right formula."
         ],
         rules: [
-          "Circle area: A = πr².",
-          "Circumference: C = πD = 2πr.",
-          "Sector area: (x/360) × πr².",
-          "Arc length: (x/360) × 2πr.",
-          "Segment area: Sector area - Triangle area.",
-          "Triangle area in a segment setup: 1/2 r² sin x."
+          'Circle area:<br>A = &pi;r<sup>2</sup>.',
+          'Circumference:<br>C = &pi;D = 2&pi;r.',
+          'Sector area:<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">&pi;r<sup>2</sup></span>.',
+          'Arc length:<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">2&pi;r</span>.',
+          'Segment area:<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">&pi;r<sup>2</sup></span> - <span class="formula-frac"><span class="formula-frac-top">1</span><span class="formula-frac-bottom">2</span></span><span class="formula-term">r<sup>2</sup> sin x</span>.',
+          'Triangle area in a segment setup:<br><span class="formula-frac"><span class="formula-frac-top">1</span><span class="formula-frac-bottom">2</span></span> r<sup>2</sup> sin x.'
         ],
         doneTitle: "Formula Potion Lab",
         doneButtons: ["PLAY AGAIN", "GO BACK HOME", "NEXT GAME"],
@@ -176,9 +176,9 @@ window.GAME_CONTENT = {
         introTitle: "锁门前的校准",
         introOk: "OK",
         introStory: [
-          "我是这座城堡的守卫，平时负责检查这道门的锁是不是完好。",
-          "我总觉得这颗锁芯现在有点不稳定，所以想请你和我一起按步骤检查一下。",
-          "请帮我确认切点、半径和弦的位置关系都没有问题，这样我才能放心守好这道门。"
+          "嗨，欢迎来到这里。我是 Circle，城门的守卫者，也是这场解锁游戏的引路人。",
+          "想要打开眼前这扇门，你不能只靠运气，还需要一点观察力、一点耐心，还有一点敢于尝试的勇气。",
+          "跟着线索慢慢前进吧，看看四周，想想细节，也许就在某个不经意的瞬间，紧闭的门就会为你悄悄打开。"
         ],
         guideByStep: {
           start: [
@@ -222,9 +222,9 @@ window.GAME_CONTENT = {
         introTitle: "引擎室的修复",
         introOk: "OK",
         introStory: [
-          "塔楼下方的圆形引擎开始打滑了，每一个齿轮都会牵动下一组结构。",
-          "我需要你按顺序检查藏在机关里的圆定理，把这台机器一点点修好。",
-          "依次唤醒每个齿轮，这样整台引擎才能重新稳定运转。"
+          "嗨，我是 Circle，这一层里，我是引擎室的维修员。",
+          "城门之后的这台圆形引擎已经安静太久了，有些齿轮开始迟疑，有些结构也失去了原本的配合。",
+          "想让它重新运转，你需要读懂每一个机关之间的联系，找到正确的规律，再把它们一一唤醒。别急着追求速度，真正重要的，是让每一次转动都回到正确的位置。"
         ],
         controlLabels: {
           selectNodes: "选择 2 个圆周节点：",
@@ -255,17 +255,17 @@ window.GAME_CONTENT = {
         introTitle: "药剂订单",
         introOk: "OK",
         introStory: [
-          "实验室已经开工了，但药剂订单越来越多，每一个公式材料都不能放错。",
-          "我们要把对应的圆公式准确投入坩埚，否则整锅药水都会变得不稳定。",
-          "仔细按照配方顺序完成三份订单，今天的炼制任务才能顺利结束。"
+          "嗨，我是 Circle，这一次我是药剂实验室的配方管理员。",
+          "桌上的坩埚、药瓶和记录卷轴都已经准备好了，但真正决定结果的，是你放进去的每一道公式。",
+          "这里不靠蛮力，也不靠运气，而是要在混乱里分辨出最合适的答案。慢慢选，认真放，说不定下一次药水泛起的光，就正好证明你找对了配方。"
         ],
         rules: [
-          "圆面积：A = πr²。",
-          "圆周长：C = πD = 2πr。",
-          "扇形面积：(x/360) × πr²。",
-          "弧长：(x/360) × 2πr。",
-          "弓形面积：扇形面积 - 三角形面积。",
-          "弓形相关三角形面积：1/2 r² sin x。"
+          '圆面积：<br>A = &pi;r<sup>2</sup>。',
+          '圆周长：<br>C = &pi;D = 2&pi;r。',
+          '扇形面积：<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">&pi;r<sup>2</sup></span>。',
+          '弧长：<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">2&pi;r</span>。',
+          '弓形面积：<br><span class="formula-frac"><span class="formula-frac-top">x</span><span class="formula-frac-bottom">360</span></span><span class="formula-term">&pi;r<sup>2</sup></span> - <span class="formula-frac"><span class="formula-frac-top">1</span><span class="formula-frac-bottom">2</span></span><span class="formula-term">r<sup>2</sup> sin x</span>。',
+          '弓形相关三角形面积：<br><span class="formula-frac"><span class="formula-frac-top">1</span><span class="formula-frac-bottom">2</span></span> r<sup>2</sup> sin x。'
         ],
         doneTitle: "配方炼金实验室",
         doneButtons: ["再玩一次", "返回大厅", "下一关"],

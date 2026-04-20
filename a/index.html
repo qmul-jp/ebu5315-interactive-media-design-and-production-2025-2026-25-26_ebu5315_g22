@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="head-unify.css">
 <link rel="stylesheet" href="chat-widget.css">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" as="style" crossorigin>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
       tailwind.config = {
@@ -110,24 +111,24 @@
       }
     </script><style>
         @keyframes orbit {
-            from { transform: rotate(0deg) translateX(96px) rotate(0deg); }
-            to { transform: rotate(360deg) translateX(96px) rotate(-360deg); }
+            from { transform: rotate(0deg) translateX(144px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(144px) rotate(-360deg); }
         }
         @keyframes orbit2 {
-            from { transform: rotate(120deg) translateX(112px) rotate(-120deg); }
-            to { transform: rotate(480deg) translateX(112px) rotate(-480deg); }
+            from { transform: rotate(120deg) translateX(168px) rotate(-120deg); }
+            to { transform: rotate(480deg) translateX(168px) rotate(-480deg); }
         }
         @keyframes orbit3 {
-            from { transform: rotate(240deg) translateX(128px) rotate(-240deg); }
-            to { transform: rotate(600deg) translateX(128px) rotate(-600deg); }
+            from { transform: rotate(240deg) translateX(192px) rotate(-240deg); }
+            to { transform: rotate(600deg) translateX(192px) rotate(-600deg); }
         }
         @keyframes orbit4 {
-            from { transform: rotate(60deg) translateX(144px) rotate(-60deg); }
-            to { transform: rotate(420deg) translateX(144px) rotate(-420deg); }
+            from { transform: rotate(60deg) translateX(216px) rotate(-60deg); }
+            to { transform: rotate(420deg) translateX(216px) rotate(-420deg); }
         }
         @keyframes orbit5 {
-            from { transform: rotate(300deg) translateX(160px) rotate(-300deg); }
-            to { transform: rotate(660deg) translateX(160px) rotate(-660deg); }
+            from { transform: rotate(300deg) translateX(240px) rotate(-300deg); }
+            to { transform: rotate(660deg) translateX(240px) rotate(-660deg); }
         }
         .animate-orbit {
             animation: orbit 6s linear infinite;
@@ -148,6 +149,23 @@
             font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
             display: inline-block;
             vertical-align: middle;
+        }
+        .quiz-progress-circle .material-symbols-outlined {
+            font-size: 0.9rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Ensure icons are visible in buttons */
+        button .material-symbols-outlined {
+            font-size: 1.5em;
+            color: inherit;
+            opacity: 1;
+            visibility: visible;
         }
         /* Game overlay styles */
         .game-overlay {
@@ -245,6 +263,12 @@
                 height: 8rem;
             }
         }
+        /* Make sure button icons are visible */
+        button .material-symbols-outlined {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
     </style></head>
 
 <body data-hide-chat-on-loading="true">
@@ -272,7 +296,7 @@
 
   <div class="settings-container">
     <button class="settings-icon" onclick="toggleSettingsMenu()" aria-label="Settings">⚙️</button>
-    <button class="avatar-icon" aria-label="User profile"></button>
+    <button class="avatar-icon" aria-label="User profile"><span class="material-symbols-outlined">person</span></button>
     <div class="settings-dropdown" id="settingsDropdown">
       <div class="settings-item" onclick="toggleLanguage()">
         <span class="settings-icon">🌐</span>
@@ -340,8 +364,8 @@
             <div class="relative">
               <!-- Speech Bubble -->
               <div class="absolute -top-12 left-1/2 lg:left-0 -translate-x-1/2 lg:translate-x-0 glass-effect px-6 py-4 rounded-full shadow-lg border border-white/20 transform -rotate-3 group-hover:rotate-0 transition-transform duration-500 z-20 whitespace-nowrap">
-                <p class="font-headline font-bold text-[#3A5795] text-sm md:text-base leading-tight">
-                  Ready to test your skills in the arena?
+                <p id="game-bubble-text" class="font-headline font-bold text-[#3A5795] text-sm md:text-base leading-tight">
+                  Ready to explore together?
                 </p>
                 <!-- Triangle for speech bubble -->
                 <div class="absolute -bottom-2 left-1/2 lg:left-12 -translate-x-1/2 lg:translate-x-0 w-4 h-4 glass-effect border-b border-r border-white/20 transform rotate-45"></div>
@@ -355,20 +379,20 @@
           <!-- Right Content: CTA & Headline (Right column on desktop) -->
           <div class="space-y-10 text-center lg:text-left order-1 lg:order-2 opacity-0 js-game-content">
             <div class="space-y-6">
-              <span class="font-headline text-[#3A5795]/80 font-bold tracking-widest text-sm uppercase">Level Up Your Knowledge</span>
-              <h2 class="font-headline text-5xl md:text-7xl font-black text-[#3A5795] leading-[1.05] tracking-tight">
+              <span id="game-subtitle" class="font-headline text-[#3A5795]/80 font-bold tracking-widest text-sm uppercase">Level Up Your Knowledge</span>
+              <h2 id="game-title" class="font-headline text-5xl md:text-7xl font-black text-[#3A5795] leading-[1.05] tracking-tight">
                 The <span class="text-primary">Theorem</span> <br/> Battle Arena
               </h2>
-              <p class="text-3xl md:text-3xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-                Transform equations into triumphs. Master the circles through high-stakes challenges and climb the global ranks.
+              <p id="game-description" class="text-3xl md:text-3xl text-on-surface-variant max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                Practice makes progress. Dive into the Circle Arena to sharpen your knowledge in a fun, pressure-free environment and track your unique learning journey.
               </p>
             </div>
             <!-- CTA Container -->
             <div class="flex flex-col sm:flex-row items-center gap-10 justify-center lg:justify-start">
               <button class="group relative px-12 py-6 bg-[#3A5795] text-white rounded-full font-headline font-bold text-3xl shadow-xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 overflow-hidden">
-                <span class="relative z-10 flex items-center gap-3">
+                <span id="game-button-text" class="relative z-10 flex items-center gap-3">
                   Enter Game Hub
-                  <span class="material-symbols-outlined transition-transform duration-300 group-hover:rotate-12" data-icon="sports_esports">sports_esports</span>
+                  <span class="material-symbols-outlined transition-transform duration-300 group-hover:rotate-12" data-icon="sports_esports" style="font-size: 1.5em; color: white; opacity: 1; visibility: visible; display: inline-block; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">sports_esports</span>
                 </span>
                 <!-- Animated Pulse Layer -->
                 <div class="absolute inset-0 bg-white/10 scale-0 group-hover:scale-150 rounded-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
@@ -379,7 +403,7 @@
                   <div class="w-12 h-12 rounded-full border-2 border-white bg-secondary-container flex items-center justify-center text-on-secondary-container text-xs font-bold shadow-sm z-10">12k+</div>
                   <div class="w-12 h-12 rounded-full border-2 border-white bg-tertiary-container flex items-center justify-center text-on-tertiary-container text-xs font-bold shadow-sm animate-pulse z-0">Live</div>
                 </div>
-                <span class="text-base font-medium text-on-surface-variant whitespace-nowrap">students learning together today</span>
+                <span id="game-students-text" class="text-base font-medium text-on-surface-variant whitespace-nowrap">students learning together today</span>
               </div>
             </div>
           </div>
@@ -398,57 +422,57 @@
 <!-- Left: Text Content -->
 <div class="flex-1 text-left animate-slide-in-left opacity-0 quiz-left-section">
 <div class="quiz-main-title mb-6">
-  <div class="font-headline text-4xl md:text-5xl font-bold text-on-surface leading-tight tracking-tight">
+  <div id="quiz-title-part1" class="font-headline text-4xl md:text-5xl font-bold text-on-surface leading-tight tracking-tight">
     Now Test Your
   </div>
   <div class="mt-4">
-    <span class="inline-block bg-sky-blue px-6 py-2 rounded-xl text-primary shadow-sm transform -rotate-1 border border-primary/10 font-headline text-3xl md:text-4xl font-bold">
+    <span id="quiz-title-part2" class="inline-block bg-sky-blue px-6 py-2 rounded-xl text-primary shadow-sm transform -rotate-1 border border-primary/10 font-headline text-3xl md:text-4xl font-bold">
       Knowledge!
     </span>
   </div>
 </div>
-<button class="flex items-center gap-2 text-primary/80 hover:text-primary font-medium text-sm transition-colors group review-theorems-btn" onclick="scrollToTheoremsGrid()">
-<span class="material-symbols-outlined text-2xl group-hover:-translate-x-0.5 transition-transform">menu_book</span>
+<button id="quiz-review-button" class="flex items-center gap-2 text-primary/80 hover:text-primary font-medium text-sm transition-colors group review-theorems-btn" onclick="scrollToTheoremsGrid()">
+<span class="material-symbols-outlined text-2xl group-hover:-translate-x-0.5 transition-transform" style="font-size: 1.5em; color: #3A5795; opacity: 1; visibility: visible; display: inline-block; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">menu_book</span>
                 Review Theorems
             </button>
 </div>
 <!-- Center: Orbital Progress Indicator -->
-<div class="flex-shrink-0 relative w-64 h-64 quiz-progress-circle flex items-center justify-center animate-fade-in opacity-0 quiz-center-section">
+<div class="flex-shrink-0 relative w-96 h-96 quiz-progress-circle flex items-center justify-center animate-fade-in opacity-0 quiz-center-section">
 <!-- Central Progress Hub -->
-<div class="w-32 h-32 rounded-full bg-white shadow-md z-10 flex flex-col items-center justify-center border border-primary/5">
+<div class="w-40 h-40 rounded-full bg-white shadow-md z-10 flex flex-col items-center justify-center border border-primary/5">
 <span class="text-primary font-headline font-bold text-2xl">65%</span>
 <span class="text-xs uppercase tracking-wider text-on-surface-variant/70 font-bold">Mastered</span>
 </div>
 <!-- Orbit Path -->
 <!-- Orbit Paths -->
-	<div class="absolute w-48 h-48 rounded-full border border-dashed border-primary/20"></div>
-	<div class="absolute w-56 h-56 rounded-full border border-dashed border-secondary/20"></div>
-	<div class="absolute w-64 h-64 rounded-full border border-dashed border-tertiary/20"></div>
-	<div class="absolute w-72 h-72 rounded-full border border-dashed border-error/20"></div>
-	<div class="absolute w-80 h-80 rounded-full border border-dashed border-primary-fixed/20"></div>
+	<div class="absolute w-72 h-72 rounded-full border border-dashed border-primary/20"></div>
+	<div class="absolute w-80 h-80 rounded-full border border-dashed border-secondary/20"></div>
+	<div class="absolute w-96 h-96 rounded-full border border-dashed border-tertiary/20"></div>
+	<div class="absolute w-104 h-104 rounded-full border border-dashed border-error/20"></div>
+	<div class="absolute w-120 h-120 rounded-full border border-dashed border-primary-fixed/20"></div>
 <!-- Orbiting Planets -->
-<div class="absolute w-12 h-12 rounded-full bg-primary shadow-sm animate-orbit z-20 flex items-center justify-center border border-primary/30">
-<div class="w-3.5 h-3.5 rounded-full bg-white/80"></div>
+<div class="absolute w-18 h-18 rounded-full bg-primary shadow-sm animate-orbit z-20 flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined text-white text-xs">check_circle</span>
 </div>
-	<div class="absolute w-10 h-10 rounded-full bg-secondary shadow-sm animate-orbit-2 z-20 flex items-center justify-center border border-secondary/30">
-	<div class="w-3 h-3 rounded-full bg-white/80"></div>
+	<div class="absolute w-16 h-16 rounded-full bg-secondary shadow-sm animate-orbit-2 z-20 flex items-center justify-center border border-secondary/30">
+	<span class="material-symbols-outlined text-white text-xs">autorenew</span>
 	</div>
-	<div class="absolute w-9 h-9 rounded-full bg-tertiary shadow-sm animate-orbit-3 z-20 flex items-center justify-center border border-tertiary/30">
-	<div class="w-2.5 h-2.5 rounded-full bg-white/80"></div>
+	<div class="absolute w-14 h-14 rounded-full bg-tertiary shadow-sm animate-orbit-3 z-20 flex items-center justify-center border border-tertiary/30">
+	<span class="material-symbols-outlined text-white text-xs">schedule</span>
 	</div>
-	<div class="absolute w-8 h-8 rounded-full bg-error shadow-sm animate-orbit-4 z-20 flex items-center justify-center border border-error/30">
-	<div class="w-2 h-2 rounded-full bg-white/80"></div>
+	<div class="absolute w-12 h-12 rounded-full bg-error shadow-sm animate-orbit-4 z-20 flex items-center justify-center border border-error/30">
+	<span class="material-symbols-outlined text-white text-xs">hourglass</span>
 	</div>
-	<div class="absolute w-11 h-11 rounded-full bg-primary-fixed shadow-sm animate-orbit-5 z-20 flex items-center justify-center border border-primary-fixed/30">
-	<div class="w-3 h-3 rounded-full bg-white/80"></div>
+	<div class="absolute w-18 h-18 rounded-full bg-primary-fixed shadow-sm animate-orbit-5 z-20 flex items-center justify-center border border-primary-fixed/30">
+	<span class="material-symbols-outlined text-white text-xs">star</span>
 	</div><!-- Background Decorative pulse -->
-<div class="absolute w-48 h-48 rounded-full bg-sky-blue/30 animate-pulse"></div>
+<div class="absolute w-72 h-72 rounded-full bg-sky-blue/30 animate-pulse"></div>
 </div>
 <!-- Right: Action Button -->
 <div class="flex-1 flex justify-end animate-pop-in-right opacity-0 quiz-right-section">
-<button class="group flex items-center gap-3 bg-sky-blue hover:bg-white text-primary px-10 py-6 rounded-xl text-3xl font-headline font-bold shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 border border-primary/10">
+<button id="quiz-take-button" class="group flex items-center gap-3 bg-sky-blue hover:bg-white text-primary px-10 py-6 rounded-xl text-3xl font-headline font-bold shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 border border-primary/10">
                 Take Quiz
-                <span class="material-symbols-outlined text-3xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                <span class="material-symbols-outlined text-3xl group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" style="font-size: 1.5em; color: #3A5795; opacity: 1; visibility: visible; display: inline-block; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;">rocket_launch</span>
 </button>
 </div>
 </div>
@@ -554,6 +578,9 @@ window.addEventListener('load', function() {
   updateFileUploadTexts();
   // Add ripple effect to buttons
   document.querySelectorAll('button').forEach(btn => btn.classList.add('ripple'));
+
+  // Initialize game and quiz texts based on current language
+  initializePageTexts();
 });
 
 /* ===== Carousel（水平滑动轮播）===== */
@@ -936,6 +963,22 @@ let currentLang = unifiedLang === "zh" ? "CN" : "EN";
 let deviceMode = unifiedMode === "1" ? "night" : (unifiedMode === "2" ? "eye-care" : "day"); // "day", "night", "eye-care"
 let voiceMode = true; // true for on, false for off
 let fontSize = localStorage.getItem('fontSize') || (unifiedFontPercent >= 130 ? "xlarge" : (unifiedFontPercent >= 110 ? "large" : (unifiedFontPercent <= 95 && unifiedFontPercent > 0 ? "small" : "medium"))); // "small", "medium", "large", "xlarge"
+
+// Game and quiz text translations
+const gameQuizTexts = {
+  // Game section
+  'game-bubble-text': { en: 'Ready to explore together?', cn: '准备好一起探索了吗？' },
+  'game-subtitle': { en: 'Level Up Your Knowledge', cn: '升级你的知识' },
+  'game-title': { en: 'The <span class="text-primary">Theorem</span> <br/> Battle Arena', cn: '定理<br/>战斗竞技场' },
+  'game-description': { en: 'Practice makes progress. Dive into the Circle Arena to sharpen your knowledge in a fun, pressure-free environment and track your unique learning journey.', cn: '练习成就进步。进入圆环竞技场，在轻松有趣的氛围中巩固知识，记录你独一无二的学习旅程。' },
+  'game-button-text': { en: 'Enter Game Hub', cn: '进入游戏中心' },
+  'game-students-text': { en: 'students learning together today', cn: '学生今日共同学习' },
+  // Quiz section
+  'quiz-title-part1': { en: 'Now Test Your', cn: '现在测试你的' },
+  'quiz-title-part2': { en: 'Knowledge!', cn: '知识！' },
+  'quiz-review-button': { en: 'Review Theorems', cn: '复习定理' },
+  'quiz-take-button': { en: 'Take Quiz', cn: '开始测验' }
+};
 const grid=document.getElementById("grid");
 const cardElements = [];
 
@@ -1333,6 +1376,19 @@ function toggleLanguage() {
   localStorage.setItem("gc_lang", currentLang === "EN" ? "en" : "zh");
   createCards();
 
+  // Update game and quiz section texts
+  Object.keys(gameQuizTexts).forEach(id => {
+    const element = document.getElementById(id);
+    if (element) {
+      const text = gameQuizTexts[id][currentLang.toLowerCase()];
+      if (id === 'game-title' || id === 'quiz-title-part1' || id === 'quiz-title-part2') {
+        element.innerHTML = text;
+      } else {
+        element.textContent = text;
+      }
+    }
+  });
+
   // Update voice button texts
   const voiceButtons = document.querySelectorAll('.voice-input-btn');
   voiceButtons.forEach(button => {
@@ -1345,6 +1401,21 @@ function toggleLanguage() {
 
   // Update file upload texts
   updateFileUploadTexts();
+}
+
+function initializePageTexts() {
+  // Update game and quiz section texts based on current language
+  Object.keys(gameQuizTexts).forEach(id => {
+    const element = document.getElementById(id);
+    if (element) {
+      const text = gameQuizTexts[id][currentLang.toLowerCase()];
+      if (id === 'game-title' || id === 'quiz-title-part1' || id === 'quiz-title-part2') {
+        element.innerHTML = text;
+      } else {
+        element.textContent = text;
+      }
+    }
+  });
 }
 
 function toggleSettingsMenu() {
@@ -1482,6 +1553,12 @@ function openContactSidebar() {
   const sidebar = document.getElementById('contact-sidebar');
   sidebar.hidden = false;
 
+  // 隐藏成功消息（如果存在）
+  const successMsg = document.getElementById('contact-success-msg');
+  if (successMsg) {
+    successMsg.style.display = 'none';
+  }
+
   // 添加ESC键关闭监听
   const handleEscKey = (event) => {
     if (event.key === 'Escape') {
@@ -1546,18 +1623,29 @@ function handleContactFormSubmit(event) {
     return;
   }
 
-  // 这里可以添加实际的表单提交逻辑（例如发送到服务器）
-  // 暂时显示成功消息
-  alert(currentLang === 'EN' ? 'Thank you for your message! We will get back to you soon.' : '感谢您的留言！我们会尽快回复您。');
+  // 显示成功消息
+  const successMsg = document.getElementById('contact-success-msg');
+  if (successMsg) {
+    successMsg.textContent = currentLang === 'EN' ? 'Thank you for your message! We will get back to you soon.' : '感谢您的留言！我们会尽快回复您。';
+    successMsg.style.display = 'block';
+  }
 
-  // 重置表单并关闭侧边栏
+  // 重置表单
   form.reset();
   // 重置文件显示名称
   const fileNameSpan = document.querySelector('.file-name');
   if (fileNameSpan) {
     fileNameSpan.textContent = currentLang === 'EN' ? 'No file chosen' : '未选择文件';
   }
-  closeContactSidebar();
+
+  // 延迟关闭侧边栏（3秒后）
+  setTimeout(() => {
+    closeContactSidebar();
+    // 隐藏成功消息，以便下次打开时是隐藏状态
+    if (successMsg) {
+      successMsg.style.display = 'none';
+    }
+  }, 3000);
 }
 
 // 更新文件上传文本
@@ -2026,6 +2114,7 @@ window.addEventListener('load', function() {
         </div>
 
         <button type="submit" class="submit-btn">Send Message</button>
+        <div id="contact-success-msg" class="success-message" style="display: none; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 0.375rem; padding: 0.75rem; margin-top: 1rem; text-align: center;">Thank you for your message! We will get back to you soon.</div>
       </form>
     </div>
   </div>

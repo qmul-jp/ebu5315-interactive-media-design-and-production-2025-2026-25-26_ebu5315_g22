@@ -74,7 +74,7 @@ An interactive, visually-rich homepage for a Grade 9 circle theorem learning pla
 
 ### 🎮 定理竞技场（游戏化区域）
 - **视觉冲击**：背景有动态的环境光晕（柔和绿色/紫色渐变），中央圆形吉祥物 "Theorem Battle Mascot" 轻微摇摆动画。
-- **对话气泡**：吉祥物上方悬浮气泡 "Ready to test your skills in the arena?"，鼠标悬停时气泡回正。
+- **对话气泡**：吉祥物上方悬浮气泡 "Ready to explore together?"，鼠标悬停时气泡回正。
 - **右侧行动号召**：
   - **主按钮**："Enter Game Hub" 带游戏手柄图标，悬停时有脉冲光效和轻微上浮。
   - **在线人数**：显示 "Join 12k students learning together today" 和 "Live" 徽章（脉动效果）。

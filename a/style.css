@@ -120,24 +120,10 @@ body > *{
   overflow: hidden;
 }
 
-.avatar-icon::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: currentColor;
-}
 
-.avatar-icon::after {
-  content: "";
-  position: absolute;
-  bottom: 10px;
-  width: 24px;
-  height: 14px;
-  border-radius: 999px 999px 8px 8px;
-  background: currentColor;
+.avatar-icon .material-symbols-outlined {
+  font-size: 24px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
 .avatar-icon:hover {
@@ -315,7 +301,7 @@ body > *{
   width:100%;
   background:#e2e8f0;
   text-align:center;
-  padding:8px;
+  padding:16px;
   font-size: calc(14px * var(--font-scale));
 }
 
@@ -1909,3 +1895,41 @@ body {
 .carousel {
   scroll-behavior: smooth;
 }
+
+/* Font scaling for game and quiz sections */
+#game-overlay .font-headline,
+#game-overlay .text-3xl,
+#game-overlay .text-base,
+#game-overlay .text-sm,
+#game-overlay .text-5xl,
+#game-overlay .text-7xl,
+#quiz-section .font-headline,
+#quiz-section .text-4xl,
+#quiz-section .text-5xl,
+#quiz-section .text-3xl,
+#quiz-section .text-4xl,
+#quiz-section .text-base,
+#quiz-section .text-sm {
+  font-size: calc(var(--computed-font-size, 1rem) * var(--font-scale, 1)) !important;
+}
+
+/* Override Tailwind font sizes with scalable versions */
+#game-overlay .text-5xl { --computed-font-size: 3rem; }
+#game-overlay .text-7xl { --computed-font-size: 4.5rem; }
+#game-overlay .text-3xl { --computed-font-size: 1.875rem; }
+#game-overlay .text-base { --computed-font-size: 1rem; }
+#game-overlay .text-sm { --computed-font-size: 0.875rem; }
+#quiz-section .text-4xl { --computed-font-size: 2.25rem; }
+#quiz-section .text-5xl { --computed-font-size: 3rem; }
+#quiz-section .text-3xl { --computed-font-size: 1.875rem; }
+#quiz-section .text-base { --computed-font-size: 1rem; }
+#quiz-section .text-sm { --computed-font-size: 0.875rem; }
+
+/* Ensure buttons text also scales */
+#game-overlay button,
+#quiz-section button {
+  font-size: calc(var(--computed-font-size, 1rem) * var(--font-scale, 1)) !important;
+}
+
+#game-overlay button.text-3xl { --computed-font-size: 1.875rem; }
+#quiz-section button.text-3xl { --computed-font-size: 1.875rem; }
