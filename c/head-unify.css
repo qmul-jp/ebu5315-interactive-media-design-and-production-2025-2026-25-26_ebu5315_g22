@@ -355,7 +355,8 @@ body.unified-head-c .settings-title {
 }
 
 body.unified-head-a.dark-mode,
-body.unified-head-b.dark-mode {
+body.unified-head-b.dark-mode,
+body.unified-head-c.dark-mode {
   --unified-bg: #0f172a;
   --unified-bar-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.62));
   --unified-bar-border: rgba(71, 85, 105, 0.52);
@@ -372,7 +373,8 @@ body.unified-head-b.dark-mode {
 }
 
 body.unified-head-a.eye-mode,
-body.unified-head-b.eye-mode {
+body.unified-head-b.eye-mode,
+body.unified-head-c.eye-mode {
   --unified-bg: #edf4e8;
   --unified-bar-bg: linear-gradient(180deg, rgba(249, 252, 244, 0.78), rgba(240, 248, 233, 0.64));
   --unified-bar-border: rgba(223, 236, 214, 0.72);
@@ -386,15 +388,20 @@ body.unified-head-b.eye-mode {
 
 body.unified-head-a.accessibility-mode .header,
 body.unified-head-b.accessibility-mode .topbar,
+body.unified-head-c.accessibility-mode .topbar,
+body.unified-head-c.accessibility-mode .error-topbar,
 body.unified-head-a.accessibility-mode .unified-settings-panel,
-body.unified-head-b.accessibility-mode .unified-settings-panel {
+body.unified-head-b.accessibility-mode .unified-settings-panel,
+body.unified-head-c.accessibility-mode .unified-settings-panel {
   border-width: 2px !important;
 }
 
 body.unified-head-a.accessibility-mode .logo,
 body.unified-head-a.accessibility-mode .top-text,
 body.unified-head-b.accessibility-mode .brand,
-body.unified-head-b.accessibility-mode .breadcrumb {
+body.unified-head-b.accessibility-mode .breadcrumb,
+body.unified-head-c.accessibility-mode .brand,
+body.unified-head-c.accessibility-mode .page-top-breadcrumb {
   font-weight: 800;
 }
 

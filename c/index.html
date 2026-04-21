@@ -89,34 +89,88 @@
 
       <main class="home-main">
         <div class="home-hero-card">
-          <h1 class="home-title" id="homeTitle">Master Circle Geometry</h1>
-          <p class="home-subtitle" id="homeSubtitle">
-            Practice by topic and difficulty, review errors, and build confidence for GCSE circle theorems.
-          </p>
+          <div class="home-layout">
+            <div class="home-copy">
+              <h1 class="home-title" id="homeTitle">Master Circle Geometry</h1>
+              <p class="home-subtitle" id="homeSubtitle">
+                Practice by topic and difficulty, review errors, and build confidence for GCSE circle theorems.
+              </p>
 
-          <div class="home-actions home-actions-stack">
-            <div class="start-quiz-launcher">
-              <button class="home-primary-btn" id="homeQuizBtn">Start Quiz</button>
-              <div class="level-flyout hidden" id="levelFlyout">
-                <button class="level-flyout-card" data-level-entry="Basic">
-                  <span class="level-flyout-tag" id="flyoutBasicTag">Basic</span>
-                  <span class="level-flyout-desc" id="flyoutBasicDesc">Build confidence with core circle facts.</span>
-                </button>
-                <button class="level-flyout-card" data-level-entry="Advanced">
-                  <span class="level-flyout-tag" id="flyoutAdvancedTag">Advanced</span>
-                  <span class="level-flyout-desc" id="flyoutAdvancedDesc">Connect theorems and solve multi-step questions.</span>
-                </button>
-                <button class="level-flyout-card" data-level-entry="Challenge">
-                  <span class="level-flyout-tag" id="flyoutChallengeTag">Challenge</span>
-                  <span class="level-flyout-desc" id="flyoutChallengeDesc">Tackle harder reasoning and exam-style prompts.</span>
-                </button>
+              <div class="home-action-stack">
+                <div class="home-actions">
+                  <div class="start-quiz-launcher">
+                    <button class="home-primary-btn" id="homeQuizBtn">Start Quiz</button>
+                  </div>
+                  <button class="home-secondary-btn" id="homeReviewBtn">Review Errors</button>
+                </div>
+
               </div>
             </div>
-            <button class="home-secondary-btn" id="homeReviewBtn">Review Errors</button>
+
+            <div class="home-visual" aria-hidden="true">
+              <div class="home-orbit-panel">
+                <div class="home-orbit-shell home-quiz-progress-circle">
+                  <div class="home-progress-core">
+                    <div class="home-progress-value" id="homeProgressValue">0%</div>
+                    <div class="home-progress-label" id="homeProgressLabel">MASTERED</div>
+                  </div>
+                  <div class="home-orbit-path orbit-path-1"></div>
+                  <div class="home-orbit-path orbit-path-2"></div>
+                  <div class="home-orbit-path orbit-path-3"></div>
+                  <div class="home-orbit-path orbit-path-4"></div>
+                  <div class="home-orbit-path orbit-path-5"></div>
+                  <div class="home-orbit-planet orbit-planet-1">
+                    <div class="home-orbit-planet-core"></div>
+                  </div>
+                  <div class="home-orbit-planet orbit-planet-2">
+                    <div class="home-orbit-planet-core"></div>
+                  </div>
+                  <div class="home-orbit-planet orbit-planet-3">
+                    <div class="home-orbit-planet-core"></div>
+                  </div>
+                  <div class="home-orbit-planet orbit-planet-4">
+                    <div class="home-orbit-planet-core"></div>
+                  </div>
+                  <div class="home-orbit-planet orbit-planet-5">
+                    <div class="home-orbit-planet-core"></div>
+                  </div>
+                  <div class="home-orbit-pulse"></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </main>
     </section>
+
+    <div class="level-flyout-overlay hidden" id="levelFlyoutOverlay">
+      <div class="level-flyout hidden" id="levelFlyout">
+        <button class="level-flyout-card flyout-basic" data-level-entry="Basic">
+          <span class="level-flyout-icon" aria-hidden="true">
+            <span class="flyout-orbit-icon"></span>
+          </span>
+          <span class="level-flyout-tag" id="flyoutBasicTag">Basic</span>
+          <span class="level-flyout-desc" id="flyoutBasicDesc">Fundamental concepts of radii, diameters, and circumferences. Perfect for building a solid base.</span>
+          <span class="level-flyout-meta" id="flyoutBasicMeta">FOUNDATIONAL</span>
+        </button>
+        <button class="level-flyout-card flyout-advanced" data-level-entry="Advanced">
+          <span class="level-flyout-icon" aria-hidden="true">
+            <span class="flyout-triangle-icon"></span>
+          </span>
+          <span class="level-flyout-tag" id="flyoutAdvancedTag">Advanced</span>
+          <span class="level-flyout-desc" id="flyoutAdvancedDesc">In-depth exploration of chord theorems and tangent properties. For those ready to go deeper.</span>
+          <span class="level-flyout-meta" id="flyoutAdvancedMeta">INTERMEDIARY</span>
+        </button>
+        <button class="level-flyout-card flyout-challenge" data-level-entry="Challenge">
+          <span class="level-flyout-icon" aria-hidden="true">
+            <span class="flyout-diamond-icon">◈</span>
+          </span>
+          <span class="level-flyout-tag" id="flyoutChallengeTag">Challenge</span>
+          <span class="level-flyout-desc" id="flyoutChallengeDesc">Complex multi-layer geometric proofs and obscure circle theorems. Test your ultimate limits.</span>
+          <span class="level-flyout-meta" id="flyoutChallengeMeta">EXPERT LEVEL</span>
+        </button>
+      </div>
+    </div>
 
     <!-- QUIZ MENU PAGE -->
     <section id="topicPage" class="page">
@@ -293,7 +347,19 @@
 
       <main class="complete-main">
         <div class="complete-card">
-          <div class="complete-hero-icon">🏆</div>
+          <div class="complete-hero-badge" aria-hidden="true">
+            <div class="complete-hero-ring">
+              <div class="complete-hero-core">
+                <svg class="complete-hero-medal" viewBox="0 0 160 200" role="presentation" focusable="false" aria-hidden="true">
+                  <path
+                    class="complete-hero-medal-shape"
+                    d="M52 22h56v68l-18 18 12 20h28l-26 19 10 31-34-20-34 20 10-31-26-19h28l12-20-18-18V22Z"
+                  />
+                  <rect class="complete-hero-medal-cutout" x="70" y="40" width="20" height="62" rx="2" />
+                </svg>
+              </div>
+            </div>
+          </div>
           <h1 class="complete-title" id="completeTitle">Quiz Complete!</h1>
           <p class="complete-subtitle" id="completeSubtitle">You finished all levels in this topic.</p>
 
@@ -354,6 +420,10 @@
             <div class="error-stack-empty-title" id="emptyErrorTitle">The error collection is currently empty.</div>
             <div class="error-stack-empty-subtitle" id="emptyErrorSubtitle">
               Great job. There are no questions waiting for retry.
+            </div>
+            <div class="error-stack-empty-actions">
+              <button class="glass-ghost-btn" id="emptyErrorHomeBtn">Home</button>
+              <button class="glass-ghost-btn" id="emptyErrorQuizMenuBtn">Basic Quiz Menu</button>
             </div>
           </div>
         </div>
@@ -476,8 +546,3 @@
   <script src="head-unify.js"></script>
 </body>
 </html>
-
-
-
-
-
