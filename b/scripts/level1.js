@@ -66,7 +66,7 @@
   function setGuideText(text, speakNow = false) {
     AppShell.setInfo(text);
     if (q("speechText")) q("speechText").textContent = text;
-    if (speakNow) AppShell.speak(text);
+    if (speakNow) AppShell.autoSpeak(text);
   }
 
   function setNeutralPrompt(speakNow = false) {
@@ -271,6 +271,7 @@
   }
 
   function resetLevel() {
+    AppShell.resetRunStats();
     clearCelebration();
     state.step = 0;
     state.solved = [false, false, false];
@@ -371,7 +372,7 @@
     q("introOverlay")?.classList.remove("show");
     stopTyping();
     setControlsEnabled(true);
-    setProgressGuide(true);
+    setProgressGuide(false);
     renderScene();
   }
 
@@ -401,6 +402,9 @@
       renderScene();
     });
     q("verifyBtn").addEventListener("click", () => {
+      if (!state.introVisible && !state.transitioning && !state.solved.every(Boolean)) {
+        AppShell.noteHintUse();
+      }
       showCurrentHint();
     });
     q("finishBtn").addEventListener("click", () => {

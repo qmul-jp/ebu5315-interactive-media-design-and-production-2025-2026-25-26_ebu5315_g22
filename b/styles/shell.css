@@ -15,7 +15,7 @@
   --lock-overlay: rgba(236, 240, 246, 0.78);
   --geo-main: #637080;
   --geo-tangent: #2c69d8;
-  --geo-radius: #20844b;
+  --geo-radius: #7c7e81;;
   --geo-line: #4f5f75;
   --geo-chord: #7a46b5;
   --blue: #2c69d8;
@@ -82,7 +82,7 @@ body[data-mode="1"] {
   --game-surface: rgba(24, 34, 46, 0.72);
   --lock-overlay: rgba(40, 56, 73, 0.8);
   --geo-main: #adbac8;
-  --geo-tangent: #84b6ff;
+  --geo-tangent: #81aff8;;
   --geo-radius: #69d18e;
   --geo-line: #c0cada;
   --geo-chord: #c6a5f2;
@@ -136,7 +136,7 @@ body[data-mode="2"] {
   --lock-overlay: rgba(223, 236, 214, 0.78);
   --geo-main: #6e7f67;
   --geo-tangent: #3f69cb;
-  --geo-radius: #2f8d4d;
+  --geo-radius: #5b636f;
   --geo-line: #607664;
   --geo-chord: #8a62be;
   --dark-btn: linear-gradient(180deg, #56704d, #3f5538);
