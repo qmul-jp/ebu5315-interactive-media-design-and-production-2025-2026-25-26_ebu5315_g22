@@ -143,6 +143,9 @@ const uiText = {
     yourAnswer: "Your Answer",
     correctAnswer: "Correct Answer",
     emptyErrors: "The error collection is currently empty.",
+    emptyErrorsSubtitle: "Great job. There are no questions waiting for retry.",
+    emptyRetryHome: "Home",
+    emptyRetryQuizMenu: "Basic Quiz Menu",
     retryQuestion: "Retry Question",
     retryPractice: "Practice from Error Collection",
     retryMode: "Retry Mode",
@@ -210,6 +213,9 @@ const uiText = {
     yourAnswer: "你的答案",
     correctAnswer: "正确答案",
     emptyErrors: "错题集当前为空",
+    emptyErrorsSubtitle: "太棒了，目前没有需要重做的题目。",
+    emptyRetryHome: "首页",
+    emptyRetryQuizMenu: "基础测验菜单",
     retryQuestion: "错题重做",
     retryPractice: "来自错题集的练习",
     retryMode: "重做模式",
@@ -1018,6 +1024,8 @@ let retryQuestionId = null;
 let retrySelectedAnswer = null;
 let stackCardStates = {};
 let activeErrorQuestionId = null;
+const progressStorageKey = "gc_quiz_progress_map";
+let quizProgressMap = {};
 
 // settings
 const globalSettingsPanel = document.getElementById("globalSettingsPanel");
@@ -1046,6 +1054,11 @@ const retryPage = document.getElementById("retryPage");
 const homeQuizBtn = document.getElementById("homeQuizBtn");
 const homeReviewBtn = document.getElementById("homeReviewBtn");
 const levelFlyout = document.getElementById("levelFlyout");
+const levelFlyoutOverlay = document.getElementById("levelFlyoutOverlay");
+const homeProgressValue = document.getElementById("homeProgressValue");
+const homeProgressLabel = document.getElementById("homeProgressLabel");
+const homeProgressCardTitle = document.getElementById("homeProgressCardTitle");
+const homeProgressCardText = document.getElementById("homeProgressCardText");
 const topicAccordion = document.getElementById("topicAccordion");
 const accordionKnowledge = document.getElementById("accordionKnowledge");
 const topicLevelBadge = document.getElementById("topicLevelBadge");
@@ -1093,6 +1106,10 @@ const reviewErrorsBtn = document.getElementById("reviewErrorsBtn");
 // error
 const errorStackScene = document.getElementById("errorStackScene");
 const emptyErrorState = document.getElementById("emptyErrorState");
+const emptyErrorTitle = document.getElementById("emptyErrorTitle");
+const emptyErrorSubtitle = document.getElementById("emptyErrorSubtitle");
+const emptyErrorHomeBtn = document.getElementById("emptyErrorHomeBtn");
+const emptyErrorQuizMenuBtn = document.getElementById("emptyErrorQuizMenuBtn");
 const clearAllBtn = document.getElementById("clearAllBtn");
 
 // retry
@@ -1133,6 +1150,8 @@ const retryFigureFallback = document.getElementById("retryFigureFallback");
 //change
 const pageZoomTransition = document.getElementById("pageZoomTransition");
 
+let feedbackAudioContext = null;
+
 init();
 
 function t(key) {
@@ -1143,6 +1162,68 @@ function pickText(value) {
   if (value == null) return "";
   if (typeof value === "string") return value;
   return value[currentLang] ?? "";
+}
+
+function getFeedbackAudioContext() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return null;
+
+  if (!feedbackAudioContext) {
+    feedbackAudioContext = new AudioContextClass();
+  }
+
+  if (feedbackAudioContext.state === "suspended") {
+    feedbackAudioContext.resume().catch(() => {});
+  }
+
+  return feedbackAudioContext;
+}
+
+function playToneSequence(tones) {
+  const audioCtx = getFeedbackAudioContext();
+  if (!audioCtx) return;
+
+  const startAt = audioCtx.currentTime + 0.01;
+
+  tones.forEach((tone, index) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const toneStart = startAt + (tone.offset || 0);
+    const duration = tone.duration || 0.12;
+    const attack = Math.min(0.02, duration / 3);
+    const releaseStart = toneStart + Math.max(duration - 0.05, attack);
+
+    osc.type = tone.type || "sine";
+    osc.frequency.setValueAtTime(tone.frequency, toneStart);
+    if (tone.endFrequency && tone.endFrequency !== tone.frequency) {
+      osc.frequency.exponentialRampToValueAtTime(tone.endFrequency, toneStart + duration);
+    }
+
+    gain.gain.setValueAtTime(0.0001, toneStart);
+    gain.gain.exponentialRampToValueAtTime(tone.volume || 0.12, toneStart + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, releaseStart + 0.05);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(toneStart);
+    osc.stop(toneStart + duration + 0.06);
+  });
+}
+
+function playAnswerFeedbackSound(isCorrect) {
+  if (isCorrect) {
+    playToneSequence([
+      { frequency: 740, endFrequency: 880, duration: 0.12, volume: 0.1, type: "triangle", offset: 0 },
+      { frequency: 988, endFrequency: 1174, duration: 0.16, volume: 0.12, type: "triangle", offset: 0.11 }
+    ]);
+    return;
+  }
+
+  playToneSequence([
+    { frequency: 320, endFrequency: 260, duration: 0.15, volume: 0.11, type: "sawtooth", offset: 0 },
+    { frequency: 240, endFrequency: 180, duration: 0.2, volume: 0.12, type: "sawtooth", offset: 0.1 }
+  ]);
 }
 
 function currentTopicMeta() {
@@ -1196,6 +1277,7 @@ function setFigureImage(topicKey, imgEl, fallbackEl) {
 }
 
 function init() {
+  loadQuizProgress();
   bindEvents();
   setFontScale(100);
   fontSizeSlider.value = 100;
@@ -1203,6 +1285,7 @@ function init() {
   renderStaticTexts();
   renderTopicCards();
   renderBreadcrumb();
+  renderHomeProgress();
   applyGlobalFontScale();
   blankAnswerLabel.textContent = t("blankAnswer");
   blankAnswerInput.placeholder = t("blankPlaceholder");
@@ -1225,7 +1308,7 @@ function bindEvents() {
 
   document.addEventListener("click", () => {
     globalSettingsPanel.classList.add("hidden");
-    levelFlyout.classList.add("hidden");
+    hideLevelFlyout();
   });
 
   settingsLangBtn.addEventListener("click", toggleLanguage);
@@ -1257,12 +1340,23 @@ function bindEvents() {
 
   homeQuizBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    levelFlyout.classList.toggle("hidden");
+    if (!levelFlyoutOverlay || !levelFlyout) return;
+    const willOpen = levelFlyoutOverlay.classList.contains("hidden");
+    if (willOpen) showLevelFlyout();
+    else hideLevelFlyout();
   });
 
-  levelFlyout.addEventListener("click", (e) => {
-    e.stopPropagation();
-  });
+  if (levelFlyoutOverlay) {
+    levelFlyoutOverlay.addEventListener("click", () => {
+      hideLevelFlyout();
+    });
+  }
+
+  if (levelFlyout) {
+    levelFlyout.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  }
 
   document.querySelectorAll("[data-level-entry]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1335,6 +1429,18 @@ function bindEvents() {
     renderErrorCollection();
   });
 
+  if (emptyErrorHomeBtn) {
+    emptyErrorHomeBtn.addEventListener("click", () => {
+      window.location.href = "../a/index.html";
+    });
+  }
+
+  if (emptyErrorQuizMenuBtn) {
+    emptyErrorQuizMenuBtn.addEventListener("click", () => {
+      openLevelMenu("Basic");
+    });
+  }
+
   retryHintBtn.addEventListener("click", () => retryHintPopup.classList.toggle("hidden"));
   retryHintCloseBtn.addEventListener("click", () => retryHintPopup.classList.add("hidden"));
   retrySubmitBtn.addEventListener("click", handleRetrySubmit);
@@ -1395,7 +1501,7 @@ function closeModal(el) {
 
 function showPage(name) {
   [quizEntryPage, topicPage, quizPage, completePage, errorPage, retryPage].forEach(p => p.classList.remove("active"));
-  if (name !== "quizEntry") levelFlyout.classList.add("hidden");
+  if (name !== "quizEntry") hideLevelFlyout();
 
   if (name === "quizEntry") quizEntryPage.classList.add("active");
   if (name === "topic") topicPage.classList.add("active");
@@ -1434,11 +1540,7 @@ function triggerPageTextFade(pageName) {
   if (pageName === "error") {
     requestAnimationFrame(() => {
       const topCard = document.querySelector(".error-stack-card.is-top");
-      if (topCard) {
-        topCard.classList.remove("card-text-fade");
-        void topCard.offsetWidth;
-        topCard.classList.add("card-text-fade");
-      }
+      triggerCardTextFade(topCard);
     });
   }
 }
@@ -1468,9 +1570,12 @@ function renderStaticTexts() {
   document.getElementById("flyoutBasicTag").textContent = t("basic");
   document.getElementById("flyoutAdvancedTag").textContent = t("advanced");
   document.getElementById("flyoutChallengeTag").textContent = t("challenge");
-  document.getElementById("flyoutBasicDesc").textContent = currentLang === "en" ? "Build confidence with core circle facts." : "先巩固圆几何的核心结论与基础题。";
-  document.getElementById("flyoutAdvancedDesc").textContent = currentLang === "en" ? "Connect theorems and solve multi-step questions." : "综合多个定理，完成更完整的推理。";
-  document.getElementById("flyoutChallengeDesc").textContent = currentLang === "en" ? "Tackle harder reasoning and exam-style prompts." : "挑战更强推理与考试风格题目。";
+  document.getElementById("flyoutBasicDesc").textContent = currentLang === "en" ? "Fundamental concepts of radii, diameters, and circumferences. Perfect for building a solid base." : "聚焦半径、直径与圆周等基础概念，适合先打稳基础。";
+  document.getElementById("flyoutAdvancedDesc").textContent = currentLang === "en" ? "In-depth exploration of chord theorems and tangent properties. For those ready to go deeper." : "深入探索弦相关定理与切线性质，适合准备进一步提升的你。";
+  document.getElementById("flyoutChallengeDesc").textContent = currentLang === "en" ? "Complex multi-layer geometric proofs and obscure circle theorems. Test your ultimate limits." : "挑战更复杂的多层几何证明与更难的圆定理，测试你的极限。";
+  document.getElementById("flyoutBasicMeta").textContent = currentLang === "en" ? "FOUNDATIONAL" : "基础入门";
+  document.getElementById("flyoutAdvancedMeta").textContent = currentLang === "en" ? "INTERMEDIARY" : "进阶提升";
+  document.getElementById("flyoutChallengeMeta").textContent = currentLang === "en" ? "EXPERT LEVEL" : "高阶挑战";
 
   navTabs.forEach(tab => {
     if (tab.dataset.level === "Basic") tab.textContent = t("basic");
@@ -1507,7 +1612,10 @@ function renderStaticTexts() {
   const errorPageTitle = document.getElementById("errorPageTitle");
   if (errorPageTitle) errorPageTitle.textContent = t("errorCollection");
   clearAllBtn.textContent = t("clearAll");
-  emptyErrorState.textContent = t("emptyErrors");
+  if (emptyErrorTitle) emptyErrorTitle.textContent = t("emptyErrors");
+  if (emptyErrorSubtitle) emptyErrorSubtitle.textContent = t("emptyErrorsSubtitle");
+  if (emptyErrorHomeBtn) emptyErrorHomeBtn.textContent = t("emptyRetryHome");
+  if (emptyErrorQuizMenuBtn) emptyErrorQuizMenuBtn.textContent = t("emptyRetryQuizMenu");
 
   const retryPageTitle = document.getElementById("retryPageTitle");
   if (retryPageTitle) retryPageTitle.textContent = t("retryQuestion");
@@ -1548,8 +1656,64 @@ function renderStaticTexts() {
   accessibilityLabel.textContent = t("visualAssist");
   settingsLangBtn.textContent = t("langBtn");
   applyGlobalFontScale();
-  
+  renderHomeProgress();
   updateCompleteSummaryText();
+}
+
+function getAllQuestionIds() {
+  return Object.values(questionBank).flatMap(topicSet =>
+    Object.values(topicSet).flatMap(levelQuestions => levelQuestions.map(question => question.id))
+  );
+}
+
+function loadQuizProgress() {
+  try {
+    const raw = localStorage.getItem(progressStorageKey);
+    const parsed = raw ? JSON.parse(raw) : {};
+    quizProgressMap = parsed && typeof parsed === "object" ? parsed : {};
+  } catch (error) {
+    quizProgressMap = {};
+  }
+}
+
+function saveQuizProgress() {
+  localStorage.setItem(progressStorageKey, JSON.stringify(quizProgressMap));
+}
+
+function updateQuestionProgress(questionId, mastered) {
+  if (!questionId) return;
+  const previous = quizProgressMap[questionId] || { attempted: false, mastered: false };
+  quizProgressMap[questionId] = {
+    attempted: true,
+    mastered: Boolean(mastered || previous.mastered)
+  };
+  saveQuizProgress();
+  renderHomeProgress();
+}
+
+function getHomeProgressStats() {
+  const allIds = getAllQuestionIds();
+  const total = allIds.length;
+  const masteredCount = allIds.filter(id => quizProgressMap[id] && quizProgressMap[id].mastered).length;
+  const attemptedCount = allIds.filter(id => quizProgressMap[id] && quizProgressMap[id].attempted).length;
+  const percent = total ? Math.round((masteredCount / total) * 100) : 0;
+  return { total, attemptedCount, masteredCount, percent };
+}
+
+function renderHomeProgress() {
+  if (!homeProgressValue || !homeProgressLabel) return;
+
+  const stats = getHomeProgressStats();
+  homeProgressValue.textContent = `${stats.percent}%`;
+  homeProgressLabel.textContent = currentLang === "en" ? "MASTERED" : "已掌握";
+  if (homeProgressCardTitle) {
+    homeProgressCardTitle.textContent = currentLang === "en" ? "CURRENT PROGRESS" : "当前进度";
+  }
+  if (homeProgressCardText) {
+    homeProgressCardText.textContent = currentLang === "en"
+      ? `${stats.masteredCount} of ${stats.total} questions mastered`
+      : `已掌握 ${stats.total} 题中的 ${stats.masteredCount} 题`;
+  }
 }
 
 function renderTopicMenuHeader() {
@@ -1562,10 +1726,21 @@ function renderTopicMenuHeader() {
 
 function openLevelMenu(level) {
   currentMenuLevel = level;
-  levelFlyout.classList.add("hidden");
+  hideLevelFlyout();
   renderStaticTexts();
   renderTopicCards();
   showPage("topic");
+}
+
+function showLevelFlyout() {
+  if (!levelFlyoutOverlay || !levelFlyout) return;
+  levelFlyoutOverlay.classList.remove("hidden");
+  levelFlyout.classList.remove("hidden");
+}
+
+function hideLevelFlyout() {
+  if (levelFlyoutOverlay) levelFlyoutOverlay.classList.add("hidden");
+  if (levelFlyout) levelFlyout.classList.add("hidden");
 }
 
 function getAccordionPlaceholderStyle(index) {
@@ -1769,11 +1944,15 @@ function handleSubmit() {
     correctCount++;
     score += 100;
     markErrorAsMasteredIfExists(q.id);
+    updateQuestionProgress(q.id, true);
+    playAnswerFeedbackSound(true);
 
     correctModalText.textContent = t("correctPrefix") + pickText(q.explanation);
     showModal(correctModal);
   } else {
     addToErrorCollection(q, userAnswer);
+    updateQuestionProgress(q.id, false);
+    playAnswerFeedbackSound(false);
 
     wrongTitle.textContent = t("incorrectPrefix") + getCorrectAnswer(q);
     wrongDesc.textContent = pickText(q.explanation);
@@ -1915,12 +2094,16 @@ function handleRetrySubmit() {
   if (retrySelectedAnswer === pickText(item.correctAnswer)) {
     item.mastered = true;
     item.userAnswer = retrySelectedAnswer;
+    updateQuestionProgress(item.questionId, true);
+    playAnswerFeedbackSound(true);
     retryResultTitle.textContent = t("greatRetry");
     retryResultDesc.textContent = t("retryMarked");
     showModal(retryResultModal);
   } else {
     item.mastered = false;
     item.userAnswer = retrySelectedAnswer;
+    updateQuestionProgress(item.questionId, false);
+    playAnswerFeedbackSound(false);
     retryResultTitle.textContent = t("stillIncorrect");
     retryResultDesc.textContent = t("retryCorrectAnswer") + pickText(item.correctAnswer) + t("retryReview");
     showModal(retryResultModal);
@@ -2213,11 +2396,6 @@ function createErrorStackCard(item, index, total) {
           ${optionsHtml}
         </div>
 
-        <div class="error-stack-explain-pop ${state.explainShown ? "show" : ""}" data-stack-explain-pop>
-          <div class="error-stack-explain-title">${t("explanation")}</div>
-          <div class="error-stack-explain-text">${state.explainShown ? hintText : ""}</div>
-        </div>
-
         <div class="error-stack-hint ${state.hintShown ? "show" : ""}" data-stack-hint>
           ${state.hintShown ? hintText : ""}
         </div>
@@ -2240,7 +2418,19 @@ function createErrorStackCard(item, index, total) {
   return card;
 }
 
-function promoteRemainingCards() {
+function triggerCardTextFade(cardEl) {
+  if (!cardEl) return;
+
+  cardEl.classList.remove("card-text-fade");
+  void cardEl.offsetWidth;
+  cardEl.classList.add("card-text-fade");
+
+  setTimeout(() => {
+    cardEl.classList.remove("card-text-fade");
+  }, 420);
+}
+
+function promoteRemainingCards({ animateIncomingTop = false } = {}) {
   const cards = Array.from(document.querySelectorAll(".error-stack-card"));
   const remaining = cards.filter(
     card =>
@@ -2251,6 +2441,10 @@ function promoteRemainingCards() {
   remaining.forEach((card, idx) => {
     card.classList.add("promote");
     applyStackPose(card, idx, idx === 0);
+
+    if (animateIncomingTop && idx === 0) {
+      requestAnimationFrame(() => triggerCardTextFade(card));
+    }
   });
 }
 function applyStackPose(card, depth, isTop) {
@@ -2302,28 +2496,23 @@ function bindErrorStackEvents() {
       const item = getErrorItemById(questionId);
       if (!item) return;
 
-      state.explainShown = !state.explainShown;
+      const hintBox = topCard.querySelector("[data-stack-hint]");
+      state.hintShown = !state.hintShown;
 
-      const explainPop = topCard.querySelector("[data-stack-explain-pop]");
-      const explainText = topCard.querySelector(".error-stack-explain-text");
-
-      if (explainText) {
-        explainText.textContent = pickText(item.explanation);
-      }
-
-      if (explainPop) {
-        explainPop.classList.toggle("show", state.explainShown);
+      if (hintBox) {
+        hintBox.textContent = pickText(item.explanation);
+        hintBox.classList.toggle("show", state.hintShown);
       }
     });
   }
 
-  const submitBtn = topCard.querySelector("[data-stack-submit]");
-  if (submitBtn) {
-    submitBtn.addEventListener("click", () => {
-      handleStackCardSubmit(questionId, topCard);
-    });
+    const submitBtn = topCard.querySelector("[data-stack-submit]");
+    if (submitBtn) {
+      submitBtn.addEventListener("click", () => {
+        handleStackCardSubmit(questionId, topCard);
+      });
+    }
   }
-}
 
 function handleStackCardSubmit(questionId, cardEl) {
   const item = getErrorItemById(questionId);
@@ -2347,11 +2536,15 @@ function handleStackCardSubmit(questionId, cardEl) {
 
   if (isCorrect) {
     item.mastered = true;
+    updateQuestionProgress(questionId, true);
+    playAnswerFeedbackSound(true);
     deleteStackCardSuccess(questionId, cardEl);
     return;
   }
 
   state.failCount += 1;
+  updateQuestionProgress(questionId, false);
+  playAnswerFeedbackSound(false);
 
   if (state.failCount === 1) {
     state.hintShown = true;
@@ -2378,23 +2571,13 @@ function deleteStackCardSuccess(questionId, cardEl) {
   if (!cardEl) return;
 
   cardEl.classList.add("slide-left");
-  promoteRemainingCards();
+  promoteRemainingCards({ animateIncomingTop: true });
 
   setTimeout(() => {
     errorCollection = errorCollection.filter(item => item.questionId !== questionId);
     delete stackCardStates[questionId];
 
     renderErrorCollection();
-
-    requestAnimationFrame(() => {
-      const newTopCard = document.querySelector(".error-stack-card.is-top");
-      if (newTopCard) {
-        newTopCard.classList.remove("card-text-fade");
-        void newTopCard.offsetWidth;
-        newTopCard.classList.add("card-text-fade");
-        setTimeout(() => newTopCard.classList.remove("card-text-fade"), 420);
-      }
-    });
   }, 520);
 }
 
@@ -2402,7 +2585,7 @@ function requeueStackCard(questionId, cardEl) {
   if (!cardEl) return;
 
   cardEl.classList.add("slide-right-requeue");
-  promoteRemainingCards();
+  promoteRemainingCards({ animateIncomingTop: true });
 
   setTimeout(() => {
     const idx = errorCollection.findIndex(item => item.questionId === questionId);
@@ -2412,16 +2595,6 @@ function requeueStackCard(questionId, cardEl) {
     errorCollection.push(item);
 
     renderErrorCollection();
-
-    requestAnimationFrame(() => {
-      const newTopCard = document.querySelector(".error-stack-card.is-top");
-      if (newTopCard) {
-        newTopCard.classList.remove("card-text-fade");
-        void newTopCard.offsetWidth;
-        newTopCard.classList.add("card-text-fade");
-        setTimeout(() => newTopCard.classList.remove("card-text-fade"), 420);
-      }
-    });
   }, 520);
 }
 
@@ -2468,5 +2641,3 @@ function isQuestionCorrect(q) {
   }
   return selectedAnswer === getCorrectAnswer(q);
 }
-
-

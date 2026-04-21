@@ -7,6 +7,20 @@
   --unified-subbar-shadow: 0 12px 28px rgba(30, 41, 59, 0.08);
 }
 
+body.unified-head-c.dark-mode {
+  --unified-glass-bg: linear-gradient(180deg, rgba(9, 17, 30, 0.82), rgba(9, 17, 30, 0.66));
+  --unified-glass-border: rgba(71, 85, 105, 0.46);
+  --unified-glass-shadow: 0 22px 48px rgba(2, 6, 23, 0.42);
+  --unified-subbar-shadow: 0 16px 34px rgba(2, 6, 23, 0.34);
+}
+
+body.unified-head-c.eye-mode {
+  --unified-glass-bg: linear-gradient(180deg, rgba(249, 252, 244, 0.82), rgba(240, 248, 233, 0.68));
+  --unified-glass-border: rgba(223, 236, 214, 0.76);
+  --unified-glass-shadow: 0 18px 36px rgba(74, 93, 63, 0.12);
+  --unified-subbar-shadow: 0 12px 28px rgba(74, 93, 63, 0.10);
+}
+
 body.unified-head-c {
   overflow-x: hidden;
 }
@@ -155,5 +169,45 @@ html {
   body.unified-head-c #quizPage.active > .subbar,
   body.unified-head-c #retryPage.active > .subbar {
     min-height: var(--unified-subbar-height);
+  }
+}
+
+@media (max-width: 1180px) {
+  body.unified-head-c .page.active > .topbar,
+  body.unified-head-c .page.active > .error-topbar,
+  body.unified-head-c #quizPage.active > .subbar,
+  body.unified-head-c #retryPage.active > .subbar {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto;
+    right: auto;
+    width: 100%;
+  }
+
+  body.unified-head-c #quizPage.active > .subbar,
+  body.unified-head-c #retryPage.active > .subbar {
+    min-height: auto;
+  }
+
+  body.unified-head-c #quizEntryPage.active,
+  body.unified-head-c #topicPage.active,
+  body.unified-head-c #completePage.active,
+  body.unified-head-c #errorPage.active,
+  body.unified-head-c #quizPage.active,
+  body.unified-head-c #retryPage.active {
+    padding-top: 0 !important;
+  }
+
+  body.unified-head-c #quizPage.active > main.quiz-main,
+  body.unified-head-c #retryPage.active > main.quiz-main {
+    padding-top: 12px !important;
+  }
+
+  body.unified-head-c #retryPage.active > .topbar {
+    min-height: 118px;
+  }
+
+  body.unified-head-c #retryPage.active > .subbar {
+    min-height: 104px;
   }
 }
