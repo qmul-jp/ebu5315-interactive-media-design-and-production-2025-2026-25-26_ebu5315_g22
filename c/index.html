@@ -115,6 +115,9 @@
                   <button class="home-secondary-btn" id="homeReviewBtn" style="min-width:230px;height:76px;min-height:0;padding:0 34px;">Review Errors</button>
                 </div>
 
+                <div class="quiz-privacy-note quiz-entry-privacy-note" id="quizEntryPrivacyNote">
+                  Your quiz responses are collected solely to generate your personalized "Mistake Book" and to improve our learning content. No personally identifiable information is shared with third parties.
+                </div>
               </div>
             </div>
 
@@ -152,6 +155,7 @@
           </div>
         </div>
       </main>
+
     </section>
 
     <div class="level-flyout-overlay hidden" id="levelFlyoutOverlay">
@@ -270,6 +274,10 @@
         <div class="question-side">
           <div class="topic-chip" id="currentTopicChip"></div>
           <h2 class="level-title" id="quizLevelTitle"></h2>
+
+          <div class="quiz-privacy-note" id="quizPrivacyNote">
+            Your quiz responses are collected solely to generate your personalized "Mistake Book" and to improve our learning content. No personally identifiable information is shared with third parties.
+          </div>
 
           <div class="question-text" id="questionText"></div>
           <div class="options-list" id="optionsList"></div>
@@ -543,6 +551,21 @@
         <div class="hint-popup-content" id="errorExplainContent"></div>
         <div class="modal-actions center">
           <button class="primary-blue-btn small-blue-btn" id="closeErrorExplainBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DANGER CONFIRM MODAL -->
+    <div id="dangerConfirmModal" class="modal-overlay hidden">
+      <div class="modal danger-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="dangerConfirmTitle" aria-describedby="dangerConfirmDesc">
+        <div class="modal-icon danger-icon">!</div>
+        <div class="modal-title" id="dangerConfirmTitle">Clear Mistake Book?</div>
+        <div class="wrong-desc danger-confirm-desc" id="dangerConfirmDesc">
+          This action cannot be undone.
+        </div>
+        <div class="modal-actions two-btn">
+          <button class="glass-secondary-btn" id="dangerConfirmCancelBtn">Cancel</button>
+          <button class="danger-confirm-btn" id="dangerConfirmActionBtn">Clear All</button>
         </div>
       </div>
     </div>

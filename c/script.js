@@ -173,7 +173,14 @@ const uiText = {
     darkMode: "Dark Mode",
     blankAnswer: "Your Answer",
     blankPlaceholder: "Type your answer here",
-    pleaseTypeAnswer: "Please type your answer first."
+    pleaseTypeAnswer: "Please type your answer first.",
+    cancel: "Cancel",
+    confirmClearAllTitle: "Clear your Mistake Book?",
+    confirmClearAllDesc: "Are you sure you want to clear your Mistake Book? This action cannot be undone.",
+    confirmClearAllAction: "Clear All",
+    confirmChatClearTitle: "Clear the AI chat?",
+    confirmChatClearDesc: "This will remove the current chat messages and your input. This action cannot be undone.",
+    confirmChatClearAction: "Clear Chat"
   },
   zh: {
     langBtn: "EN",
@@ -244,7 +251,14 @@ const uiText = {
     darkMode: "黑夜",
     blankAnswer: "你的答案",
     blankPlaceholder: "请在这里输入答案",
-    pleaseTypeAnswer: "请先输入答案。"
+    pleaseTypeAnswer: "请先输入答案。",
+    cancel: "取消",
+    confirmClearAllTitle: "要清空错题本吗？",
+    confirmClearAllDesc: "你确定要清空错题本吗？此操作无法撤销。",
+    confirmClearAllAction: "全部清空",
+    confirmChatClearTitle: "要清空 AI 聊天吗？",
+    confirmChatClearDesc: "这会删除当前聊天消息和输入内容，此操作无法撤销。",
+    confirmChatClearAction: "清空聊天"
   }
 };
 
@@ -1107,6 +1121,13 @@ const correctModalText = document.getElementById("correctModalText");
 const noticeModal = document.getElementById("noticeModal");
 const noticeText = document.getElementById("noticeText");
 const noticeCloseBtn = document.getElementById("noticeCloseBtn");
+const dangerConfirmModal = document.getElementById("dangerConfirmModal");
+const dangerConfirmTitle = document.getElementById("dangerConfirmTitle");
+const dangerConfirmDesc = document.getElementById("dangerConfirmDesc");
+const dangerConfirmCancelBtn = document.getElementById("dangerConfirmCancelBtn");
+const dangerConfirmActionBtn = document.getElementById("dangerConfirmActionBtn");
+
+let activeDangerConfirm = null;
 
 // complete
 const finalCorrectCount = document.getElementById("finalCorrectCount");
@@ -1460,9 +1481,16 @@ function bindEvents() {
   });
 
   clearAllBtn.addEventListener("click", () => {
-    errorCollection = [];
-    stackCardStates = {};
-    renderErrorCollection();
+    showDangerConfirm({
+      title: t("confirmClearAllTitle"),
+      description: t("confirmClearAllDesc"),
+      actionLabel: t("confirmClearAllAction"),
+      onConfirm: () => {
+        errorCollection = [];
+        stackCardStates = {};
+        renderErrorCollection();
+      }
+    });
   });
 
   if (emptyErrorHomeBtn) {
@@ -1507,6 +1535,33 @@ function bindEvents() {
   });   
 
   closeErrorExplainBtn.addEventListener("click", () => closeModal(errorExplainOverlay));
+
+  if (dangerConfirmCancelBtn) {
+    dangerConfirmCancelBtn.addEventListener("click", () => closeDangerConfirm(false));
+  }
+
+  if (dangerConfirmActionBtn) {
+    dangerConfirmActionBtn.addEventListener("click", () => closeDangerConfirm(true));
+  }
+
+  if (dangerConfirmModal) {
+    dangerConfirmModal.addEventListener("click", (event) => {
+      if (event.target === dangerConfirmModal) {
+        closeDangerConfirm(false);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeDangerConfirm) {
+      closeDangerConfirm(false);
+    }
+  });
+
+  window.addEventListener("gc:request-danger-confirm", (event) => {
+    const detail = event.detail || {};
+    showDangerConfirm(detail);
+  });
 }
 
 function positionSettingsPanel(anchorBtn) {
@@ -1533,6 +1588,61 @@ function closeModal(el) {
   setTimeout(() => {
     el.classList.add("hidden");
   }, 280);
+}
+
+function showDangerConfirm(options = {}) {
+  if (!dangerConfirmModal) {
+    if (typeof options.onConfirm === "function") options.onConfirm();
+    return;
+  }
+
+  activeDangerConfirm = {
+    onConfirm: typeof options.onConfirm === "function" ? options.onConfirm : null,
+    onCancel: typeof options.onCancel === "function" ? options.onCancel : null,
+    titleKey: options.titleKey || "",
+    descriptionKey: options.descriptionKey || "",
+    actionLabelKey: options.actionLabelKey || "",
+    title: options.title || "",
+    description: options.description || "",
+    actionLabel: options.actionLabel || ""
+  };
+
+  renderDangerConfirmContent();
+  showModal(dangerConfirmModal);
+  setTimeout(() => {
+    dangerConfirmActionBtn?.focus();
+  }, 20);
+}
+
+window.showDangerConfirm = showDangerConfirm;
+
+function closeDangerConfirm(confirmed) {
+  if (!activeDangerConfirm) return;
+
+  const pendingConfirm = activeDangerConfirm;
+  activeDangerConfirm = null;
+  closeModal(dangerConfirmModal);
+
+  if (confirmed) {
+    pendingConfirm.onConfirm?.();
+  } else {
+    pendingConfirm.onCancel?.();
+  }
+}
+
+function renderDangerConfirmContent() {
+  if (!activeDangerConfirm || !dangerConfirmTitle || !dangerConfirmDesc || !dangerConfirmCancelBtn || !dangerConfirmActionBtn) {
+    return;
+  }
+
+  const title = activeDangerConfirm.titleKey ? t(activeDangerConfirm.titleKey) : activeDangerConfirm.title;
+  const description = activeDangerConfirm.descriptionKey ? t(activeDangerConfirm.descriptionKey) : activeDangerConfirm.description;
+  const actionLabel = activeDangerConfirm.actionLabelKey ? t(activeDangerConfirm.actionLabelKey) : activeDangerConfirm.actionLabel;
+
+  dangerConfirmTitle.textContent = title;
+  dangerConfirmDesc.textContent = description;
+  dangerConfirmCancelBtn.textContent = t("cancel");
+  dangerConfirmActionBtn.textContent = actionLabel;
 }
 
 function showPage(name) {
@@ -1697,6 +1807,7 @@ function renderStaticTexts() {
   document.getElementById("errorExplainTitle").textContent = t("explanation");
   closeErrorExplainBtn.textContent = t("close");
   noticeCloseBtn.textContent = t("close");
+  renderDangerConfirmContent();
 
   settingsTitleText.textContent = t("settings");
   settingsLangLabel.textContent = t("language");
@@ -2170,6 +2281,9 @@ function refreshOpenModals() {
   if (!wrongModal.classList.contains("hidden") && questions[currentQuestionIndex]) {
     wrongTitle.textContent = t("incorrectPrefix") + getCorrectAnswer(questions[currentQuestionIndex]);
     wrongDesc.textContent = pickText(questions[currentQuestionIndex].explanation);
+  }
+  if (dangerConfirmModal && !dangerConfirmModal.classList.contains("hidden")) {
+    renderDangerConfirmContent();
   }
 }
 

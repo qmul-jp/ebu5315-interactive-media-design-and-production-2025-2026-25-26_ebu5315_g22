@@ -3,11 +3,69 @@
   --font-display-en: "Space Grotesk", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-body-en: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
   --font-zh: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --home-stage-bg: linear-gradient(180deg, rgba(239, 244, 255, 0.84), rgba(228, 236, 250, 0.78));
+  --home-stage-border: rgba(255, 255, 255, 0.56);
+  --home-stage-shadow:
+    0 22px 58px rgba(58, 87, 149, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  --home-stage-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.12));
+  --home-stage-inner-border: rgba(255, 255, 255, 0.28);
+  --home-stage-ambient:
+    radial-gradient(circle at var(--ambient-a-x, 14%) var(--ambient-a-y, 16%), rgba(156, 184, 253, 0.42) 0%, rgba(156, 184, 253, 0.2) 16%, rgba(156, 184, 253, 0) 42%),
+    radial-gradient(circle at var(--ambient-b-x, 82%) var(--ambient-b-y, 18%), rgba(244, 226, 220, 0.34) 0%, rgba(244, 226, 220, 0.16) 14%, rgba(244, 226, 220, 0) 38%),
+    radial-gradient(circle at var(--ambient-c-x, 22%) var(--ambient-c-y, 78%), rgba(214, 232, 220, 0.32) 0%, rgba(214, 232, 220, 0.14) 16%, rgba(214, 232, 220, 0) 40%),
+    radial-gradient(circle at var(--ambient-d-x, 76%) var(--ambient-d-y, 74%), rgba(222, 214, 236, 0.3) 0%, rgba(222, 214, 236, 0.14) 18%, rgba(222, 214, 236, 0) 42%);
+  --home-panel-text: #24314d;
+  --home-panel-muted: rgba(36, 49, 77, 0.78);
+  --home-panel-soft: rgba(58, 87, 149, 0.72);
+  --home-panel-chip-bg: rgba(255, 255, 255, 0.72);
+  --home-panel-chip-border: rgba(255, 255, 255, 0.24);
+  --home-panel-card-bg: rgba(255, 255, 255, 0.72);
+  --home-panel-card-border: rgba(255, 255, 255, 0.56);
+  --home-panel-card-shadow: 0 18px 40px rgba(58, 87, 149, 0.14);
+  --home-cta-bg: linear-gradient(135deg, #3a5795 0%, #5678c5 100%);
+  --home-cta-text: #ffffff;
+  --home-cta-shadow: 0 18px 34px rgba(58, 87, 149, 0.24);
+  --home-cta-hover-bg: linear-gradient(135deg, #4568b0 0%, #6f8fdb 100%);
+  --home-secondary-cta-bg: rgba(232, 244, 248, 0.9);
+  --home-secondary-cta-hover-bg: rgba(255, 255, 255, 0.96);
+  --home-secondary-cta-text: #304a80;
+  --home-secondary-cta-border: rgba(58, 87, 149, 0.12);
+  --home-quiz-chip-bg: rgba(232, 244, 248, 0.95);
+  --home-quiz-dot: rgba(58, 87, 149, 0.38);
+  --home-quiz-orbit: rgba(28, 42, 64, 0.48);
+  --home-hub-bg: rgba(255, 255, 255, 0.94);
+  --home-hub-border: rgba(58, 87, 149, 0.08);
+  --home-hub-shadow: 0 18px 42px rgba(58, 87, 149, 0.16);
+  --home-badge-bg: rgba(255, 255, 255, 0.92);
+  --home-badge-text: #223760;
+  --home-badge-border: rgba(255, 255, 255, 0.7);
+  --home-premium-card-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(239, 244, 255, 0.74)),
+    radial-gradient(circle at 8% 20%, rgba(156, 184, 253, 0.18), transparent 30%);
+  --home-premium-card-border: rgba(255, 255, 255, 0.68);
+  --home-premium-card-shadow:
+    0 18px 46px rgba(58, 87, 149, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --home-premium-badge-bg: rgba(58, 87, 149, 0.12);
+  --home-premium-badge-text: #3a5795;
+  --home-modal-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(236, 242, 252, 0.78)),
+    radial-gradient(circle at top left, rgba(156, 184, 253, 0.16), transparent 30%);
+  --home-modal-border: rgba(255, 255, 255, 0.74);
+  --home-modal-text: #24314d;
+  --home-modal-muted: rgba(36, 49, 77, 0.8);
+  --home-modal-soft-card: rgba(255, 255, 255, 0.58);
+  --home-modal-soft-border: rgba(255, 255, 255, 0.64);
+  --home-modal-note: linear-gradient(135deg, rgba(156, 184, 253, 0.2), rgba(255, 255, 255, 0.44));
+  --home-modal-note-border: rgba(255, 255, 255, 0.72);
 }
 
 *{margin:0;padding:0;box-sizing:border-box;}
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 76px;
 }
 body{
   font-family: var(--font-body-en);
@@ -20,6 +78,31 @@ body{
   overflow-y:scroll;
   position:relative;
   isolation:isolate;
+}
+
+#game-overlay,
+#quiz-section,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+
+#game-overlay,
+#quiz-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 76px;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  #game-overlay,
+  #quiz-section {
+    scroll-margin-top: 64px;
+  }
 }
 #game-overlay::before{
   content:"";
@@ -289,31 +372,68 @@ body:not(.unified-head-a) .settings-value {
 }
 
 .hero{
-  height:100vh;
+  min-height: calc(100vh - 84px);
+  height: calc(100vh - 84px);
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content: center;
-  padding: 20px 0;
+  justify-content: flex-start;
+  padding: 8px 0 0;
   position: relative;
-  gap: 20px;
+  gap: 4px;
 }
 
 
 .hero .ad-bar {
-  margin-top: auto;
-  margin-bottom: 20px;
+  margin-top: 4px;
+  margin-bottom: 0;
+  padding-top: 0;
+  background: transparent;
+  transform: none;
 }
 
 /* ===== Carousel ===== */
 .carousel{
   width:100%;
-  height:80%;
+  height: min(56vh, 520px);
   position:relative;
   overflow:hidden;
-  background:#f1f5f9;
-  border-radius:12px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.52), rgba(232,240,255,0.28)),
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,0.48), transparent 30%),
+    radial-gradient(circle at 82% 78%, rgba(160,180,255,0.18), transparent 34%);
+  border-radius:28px;
   padding: 0;
+  border: 1px solid rgba(255,255,255,0.48);
+  box-shadow:
+    0 30px 70px rgba(74, 94, 146, 0.14),
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    inset 0 -1px 0 rgba(255,255,255,0.18);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  isolation: isolate;
+}
+
+.carousel::before,
+.carousel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.carousel::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.08) 38%, rgba(255,255,255,0) 60%),
+    linear-gradient(115deg, transparent 18%, rgba(255,255,255,0.32) 34%, transparent 52%);
+}
+
+.carousel::after {
+  inset: 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
 }
 
 .slides-wrapper {
@@ -328,10 +448,10 @@ body:not(.unified-head-a) .settings-value {
 
 .slide {
   flex: 0 0 auto;
-  width: 60vw;
-  margin:0 20px;
-  height: 80%;
-  border-radius:12px;
+  width: min(52vw, 780px);
+  margin:0 16px;
+  height: 76%;
+  border-radius:26px;
   overflow:hidden;
   display:flex;
   align-items:center;
@@ -340,9 +460,43 @@ body:not(.unified-head-a) .settings-value {
   opacity:0.85;
   filter: blur(0.5px);
   transition: transform 0.4s ease, opacity 0.4s, filter 0.4s;
-  background: white;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.52), rgba(238,244,255,0.22)),
+    linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
   position: relative;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255,255,255,0.34);
+  box-shadow:
+    0 18px 40px rgba(44, 57, 94, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.62),
+    inset 0 -1px 0 rgba(255,255,255,0.12);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+}
+
+.slide::before,
+.slide::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.slide::before {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.06) 40%, rgba(255,255,255,0) 70%),
+    radial-gradient(circle at top left, rgba(255,255,255,0.42), transparent 28%);
+  z-index: 1;
+}
+
+.slide::after {
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  height: 22%;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.14));
+  opacity: 0.65;
+  z-index: 1;
 }
 
 .slide img{
@@ -358,7 +512,11 @@ body:not(.unified-head-a) .settings-value {
   transform: scale(1.05);
   opacity:1;
   filter: blur(0);
-  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  border-color: rgba(255,255,255,0.5);
+  box-shadow:
+    0 28px 60px rgba(49, 67, 110, 0.2),
+    inset 0 1px 0 rgba(255,255,255,0.75),
+    inset 0 -1px 0 rgba(255,255,255,0.16);
 }
 
 .controls {
@@ -375,22 +533,27 @@ body:not(.unified-head-a) .settings-value {
 
 .control-btn {
   pointer-events:auto;
-  background:rgba(255,255,255,0.25);
-  backdrop-filter: blur(6px);
-  border:none;
-  width:44px;
-  height:44px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.42), rgba(222,231,251,0.22));
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  border:1px solid rgba(255,255,255,0.42);
+  width:52px;
+  height:52px;
   border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
   font-size:22px;
+  color: #31476f;
   cursor:pointer;
+  box-shadow:
+    0 12px 28px rgba(53, 72, 114, 0.14),
+    inset 0 1px 0 rgba(255,255,255,0.7);
   transition: all 0.25s ease;
 }
 
 .control-btn:hover {
-  background:rgba(255,255,255,0.45);
+  background:linear-gradient(135deg, rgba(255,255,255,0.56), rgba(233,240,255,0.3));
   transform:scale(1.1);
 }
 
@@ -403,7 +566,7 @@ body:not(.unified-head-a) .settings-value {
   width:100%;
   background:#e2e8f0;
   text-align:center;
-  padding:16px;
+  padding:6px 16px 8px;
   font-size: calc(14px * var(--font-scale));
 }
 
@@ -568,7 +731,10 @@ body:not(.unified-head-a) .settings-value {
 
 #grid .card{
   display:inline-block;width:100%;margin-bottom:20px;
-  background:#e2e8f0;padding:0;border-radius:10px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.26), rgba(235,242,255,0.08)),
+    linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  padding:0;border-radius:18px;
   cursor:pointer;
   transition: all 0.4s ease;
   min-height: 160px;
@@ -578,6 +744,39 @@ body:not(.unified-head-a) .settings-value {
   transform-style: preserve-3d;
   position: relative;
   z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow:
+    0 20px 44px rgba(50, 66, 104, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(1.14);
+  -webkit-backdrop-filter: blur(16px) saturate(1.14);
+}
+
+#grid .card::before,
+#grid .card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+#grid .card::before {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.04) 42%, rgba(255,255,255,0) 72%),
+    linear-gradient(120deg, transparent 18%, rgba(255,255,255,0.18) 34%, transparent 54%);
+  z-index: 0;
+}
+
+#grid .card::after {
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  height: 26%;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.12));
+  opacity: 0.72;
+  z-index: 0;
 }
 #grid .card-inner {
   position: relative;
@@ -587,7 +786,7 @@ body:not(.unified-head-a) .settings-value {
   transition: transform 0.4s;
   transform-style: preserve-3d;
   transform-origin: center;
-  border-radius: 10px;
+  border-radius: 18px;
 }
 #grid .card.flipped .card-inner {
   transform: rotateY(180deg);
@@ -598,7 +797,7 @@ body:not(.unified-head-a) .settings-value {
   height: 100%;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  border-radius: 10px;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -619,6 +818,22 @@ body:not(.unified-head-a) .settings-value {
     inset 0 1px 0 rgba(255, 255, 255, 0.72),
     inset 0 -14px 30px rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#grid .card-front::before,
+#grid .card-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+#grid .card-front::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.08) 36%, rgba(255,255,255,0) 70%),
+    radial-gradient(circle at top left, rgba(255,255,255,0.36), transparent 28%);
+  opacity: 0.92;
 }
 
 #grid .card-front-text {
@@ -669,7 +884,7 @@ body:not(.unified-head-a) .settings-value {
 }
 
 .card {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 18px 36px rgba(47, 63, 102, 0.12);
 }
 #grid .card-back {
   background: rgba(255, 255, 255, 0.16);
@@ -696,6 +911,13 @@ body:not(.unified-head-a) .settings-value {
   position: relative;
 }
 
+#grid .card-back::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.05) 34%, rgba(255,255,255,0) 68%),
+    radial-gradient(circle at top left, rgba(255,255,255,0.26), transparent 30%);
+  opacity: 0.88;
+}
+
 #grid .card-answer,
 #grid .card-explanation {
   position: absolute;
@@ -709,13 +931,13 @@ body:not(.unified-head-a) .settings-value {
   padding: 20px;
   box-sizing: border-box;
   transition: opacity 0.3s ease-in-out;
+  z-index: 2;
 }
 
 #grid .card-answer {
   font-size: calc(48px * var(--font-scale));
   font-weight: bold;
   opacity: 0;
-  z-index: 1;
 }
 
 #grid .card-answer.visible {
@@ -727,7 +949,6 @@ body:not(.unified-head-a) .settings-value {
   opacity: 0;
   text-align: left;
   overflow-y: auto;
-  z-index: 0;
 }
 
 #grid .card-explanation.visible {
@@ -752,7 +973,10 @@ body:not(.unified-head-a) .settings-value {
   background: rgba(30, 41, 59, 0.5);
 }
 #grid .card:hover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 28px 52px rgba(47, 63, 102, 0.18),
+    inset 0 1px 0 rgba(255,255,255,0.72),
+    inset 0 -1px 0 rgba(255,255,255,0.2);
   /* transform: translateY(-4px); removed to fix flip misalignment */
 }
 
@@ -860,7 +1084,7 @@ body:not(.unified-head-a) .settings-value {
 
 /* ===== Unified homepage light-blue gradient background ===== */
 body {
-  background: linear-gradient(180deg, #eef4ff 0%, #eaf1fb 18%, #e6edf8 42%, #e3ebf7 68%, #dfe8f5 100%) !important;
+  background: linear-gradient(180deg, #eef4ff 0%, #eaf1fb 18%, #e6edf8 42%, #e3ebf7 68%, #dfe8f5 100%);
 }
 
 /* 首页主要区块统一背景 */
@@ -869,9 +1093,9 @@ body {
 #game-overlay,
 #quiz-section,
 .footer {
-  background: transparent !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+  background: transparent;
+  margin-top: 0;
+  margin-bottom: 0;
   position: relative;
 }
 
@@ -889,27 +1113,27 @@ body {
 
 /* game 区内部不再制造额外大块留白 */
 .game-content {
-  min-height: auto !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  min-height: auto;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 /* quiz 区保持玻璃感，但底色交给整页渐变 */
 #quiz-section {
-  background: transparent !important;
-  margin-top: -1px !important;
+  background: transparent;
+  margin-top: -1px;
 }
 
 /* quiz 里面那层淡玻璃背景改浅一点，避免和整页背景打架 */
 #quiz-section::before {
-  top: 0 !important;
-  bottom: 8% !important;
+  top: 0;
+  bottom: 8%;
   background: linear-gradient(
     180deg,
     rgba(232, 239, 250, 0.72),
     rgba(223, 232, 245, 0.60)
-  ) !important;
-  box-shadow: 0 18px 40px rgba(58, 87, 149, 0.08) !important;
+  );
+  box-shadow: 0 18px 40px rgba(58, 87, 149, 0.08);
 }
 
 #quiz-section::after {
@@ -918,12 +1142,12 @@ body {
     rgba(156, 184, 253, 0.22) 0%,
     rgba(186, 205, 241, 0.14) 42%,
     rgba(226, 232, 244, 0) 74%
-  ) !important;
+  );
 }
 
 /* footer 也不要单独跳色 */
 .footer {
-  background: transparent !important;
+  background: transparent;
 }
 
 /* 如果有 section 之间细线，直接抹平 */
@@ -940,11 +1164,9 @@ body {
   border-radius: 36px;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(180deg, rgba(239, 244, 255, 0.84), rgba(228, 236, 250, 0.78));
-  border: 1px solid rgba(255, 255, 255, 0.56);
-  box-shadow:
-    0 22px 58px rgba(58, 87, 149, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  background: var(--home-stage-bg);
+  border: 1px solid var(--home-stage-border);
+  box-shadow: var(--home-stage-shadow);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -953,7 +1175,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.12));
+  background: var(--home-stage-inner);
   pointer-events: none;
   z-index: 0;
 }
@@ -964,7 +1186,7 @@ body {
   inset: 16px;
   border-radius: 28px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06));
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0 0 1px var(--home-stage-inner-border);
   pointer-events: none;
   z-index: 0;
 }
@@ -974,20 +1196,164 @@ body {
   inset: -10% -4%;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(circle at var(--ambient-a-x, 14%) var(--ambient-a-y, 16%), rgba(156, 184, 253, 0.42) 0%, rgba(156, 184, 253, 0.2) 16%, rgba(156, 184, 253, 0) 42%),
-    radial-gradient(circle at var(--ambient-b-x, 82%) var(--ambient-b-y, 18%), rgba(244, 226, 220, 0.34) 0%, rgba(244, 226, 220, 0.16) 14%, rgba(244, 226, 220, 0) 38%),
-    radial-gradient(circle at var(--ambient-c-x, 22%) var(--ambient-c-y, 78%), rgba(214, 232, 220, 0.32) 0%, rgba(214, 232, 220, 0.14) 16%, rgba(214, 232, 220, 0) 40%),
-    radial-gradient(circle at var(--ambient-d-x, 76%) var(--ambient-d-y, 74%), rgba(222, 214, 236, 0.3) 0%, rgba(222, 214, 236, 0.14) 18%, rgba(222, 214, 236, 0) 42%);
+  background: var(--home-stage-ambient);
   opacity: 0.95;
   filter: blur(28px) saturate(112%);
   transform: scale(1.04);
 }
 
+#game-bubble-text,
+#game-subtitle,
+#game-title,
+#quiz-title-part1,
+#quiz-title-part2,
+#quiz-review-button,
+#quiz-take-button,
+#game-students-text,
+#quiz-section .quiz-left-section,
+#quiz-section .quiz-center-section,
+#quiz-section .quiz-right-section,
+.premium-ad-title,
+.premium-modal-panel,
+.premium-modal-panel h3,
+.premium-modal-panel h4,
+.premium-modal-panel p,
+.premium-modal-actions button {
+  color: var(--home-panel-text);
+}
+
+#game-description,
+#game-students-text,
+#quiz-section .text-on-surface-variant,
+.premium-choice-card p,
+.premium-modal-feature p,
+.premium-modal-subtitle,
+.premium-note-body {
+  color: var(--home-panel-muted);
+}
+
+#game-subtitle,
+#quiz-review-button {
+  color: var(--home-panel-soft) !important;
+}
+
+#game-overlay .glass-effect {
+  background: var(--home-panel-chip-bg) !important;
+  border-color: var(--home-panel-chip-border) !important;
+  box-shadow: var(--home-panel-card-shadow);
+}
+
+#game-overlay .js-game-image,
+#quiz-section .quiz-progress-circle > div:first-child,
+.premium-choice-card,
+.premium-modal-feature,
+.premium-modal-note,
+.premium-modal-secondary {
+  background: var(--home-panel-card-bg);
+  border-color: var(--home-panel-card-border);
+  box-shadow: var(--home-panel-card-shadow);
+}
+
+#game-overlay .js-game-image {
+  border-color: var(--home-panel-card-border) !important;
+}
+
+#game-overlay button.group.relative,
+.premium-ad-button,
+.premium-modal-primary {
+  background: var(--home-cta-bg) !important;
+  color: var(--home-cta-text) !important;
+  box-shadow: var(--home-cta-shadow);
+}
+
+#game-overlay button.group.relative:hover,
+.premium-ad-button:hover,
+.premium-modal-primary:hover {
+  background: var(--home-cta-hover-bg) !important;
+}
+
+#quiz-take-button {
+  background: var(--home-secondary-cta-bg) !important;
+  color: var(--home-secondary-cta-text) !important;
+  border-color: var(--home-secondary-cta-border) !important;
+}
+
+#quiz-take-button:hover {
+  background: var(--home-secondary-cta-hover-bg) !important;
+}
+
+#quiz-title-part2 {
+  background: var(--home-quiz-chip-bg) !important;
+  color: var(--home-secondary-cta-text) !important;
+  border-color: var(--home-secondary-cta-border) !important;
+}
+
+#quiz-section .quiz-dot-overlay {
+  opacity: 0.18 !important;
+  background-image: radial-gradient(var(--home-quiz-dot) 0.7px, transparent 0.7px) !important;
+}
+
+#quiz-section .quiz-orbit-path {
+  border-color: var(--home-quiz-orbit) !important;
+}
+
+#quiz-section .quiz-progress-circle > div:first-child {
+  background: var(--home-hub-bg) !important;
+  border-color: var(--home-hub-border) !important;
+  box-shadow: var(--home-hub-shadow);
+}
+
+#quiz-section .quiz-progress-circle > div:first-child span:first-child {
+  color: var(--home-secondary-cta-text) !important;
+}
+
+#game-overlay .w-12.h-12.rounded-full.border-2,
+#game-overlay .w-12.h-12.rounded-full.border-2.animate-pulse {
+  background: var(--home-badge-bg) !important;
+  color: var(--home-badge-text) !important;
+  border-color: var(--home-badge-border) !important;
+}
+
+.premium-ad-card {
+  background: var(--home-premium-card-bg) !important;
+  border-color: var(--home-premium-card-border) !important;
+  box-shadow: var(--home-premium-card-shadow) !important;
+}
+
+.premium-ad-badge {
+  background: var(--home-premium-badge-bg) !important;
+  color: var(--home-premium-badge-text) !important;
+}
+
+.premium-modal-panel {
+  background: var(--home-modal-bg) !important;
+  border-color: var(--home-modal-border) !important;
+  color: var(--home-modal-text) !important;
+}
+
+.premium-modal-subtitle,
+.premium-choice-card p,
+.premium-modal-feature p,
+.premium-modal-note p {
+  color: var(--home-modal-muted);
+}
+
+.premium-modal-feature,
+.premium-choice-card,
+.premium-modal-secondary {
+  background: var(--home-modal-soft-card) !important;
+  border-color: var(--home-modal-soft-border) !important;
+}
+
+.premium-modal-note {
+  background: var(--home-modal-note) !important;
+  border-color: var(--home-modal-note-border) !important;
+}
+
 .home-stage-shell .theorem-panel,
 .home-stage-shell #game-overlay,
 .home-stage-shell #quiz-section {
-  background: transparent !important;
+  background: transparent;
   position: relative;
   z-index: 1;
 }
@@ -1003,12 +1369,12 @@ body {
 }
 
 .home-stage-shell #game-overlay {
-  background: transparent !important;
+  background: transparent;
 }
 
 .home-stage-shell #quiz-section {
-  background: transparent !important;
-  margin-top: -1px !important;
+  background: transparent;
+  margin-top: -1px;
 }
 
 .home-stage-shell #game-overlay::before,
@@ -1037,9 +1403,9 @@ body {
 }
 
 .home-stage-shell .geometric-bg {
-  background: transparent !important;
-  background-image: none !important;
-  opacity: 1 !important;
+  background: transparent;
+  background-image: none;
+  opacity: 1;
 }
 
 .home-stage-shell .game-ambient-blob {
@@ -1147,8 +1513,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 20px;
-  margin-bottom: 10px;
+  margin-top: 2px;
+  margin-bottom: 0;
 }
 
 .progress-dots {
@@ -1645,87 +2011,322 @@ body {
   /* Default light theme, no changes */
 }
 
-.device-mode-night {
+/* ===== Night Mode ===== */
+body.device-mode-night {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(59, 130, 246, 0.18) 0%, transparent 28%),
+    radial-gradient(circle at 84% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 22%),
+    radial-gradient(circle at 28% 82%, rgba(45, 212, 191, 0.1) 0%, transparent 24%),
+    linear-gradient(180deg, #07111f 0%, #0d1726 38%, #101b2c 100%) !important;
+  color: #f1f5f9;
+  --home-stage-bg: linear-gradient(180deg, rgba(12, 24, 39, 0.92), rgba(13, 27, 43, 0.88));
+  --home-stage-border: rgba(86, 111, 144, 0.34);
+  --home-stage-shadow:
+    0 28px 76px rgba(2, 6, 23, 0.46),
+    inset 0 1px 0 rgba(148, 163, 184, 0.12);
+  --home-stage-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+  --home-stage-inner-border: rgba(148, 163, 184, 0.1);
+  --home-stage-ambient:
+    radial-gradient(circle at var(--ambient-a-x, 14%) var(--ambient-a-y, 16%), rgba(37, 99, 235, 0.24) 0%, rgba(37, 99, 235, 0.12) 16%, rgba(37, 99, 235, 0) 42%),
+    radial-gradient(circle at var(--ambient-b-x, 82%) var(--ambient-b-y, 18%), rgba(14, 165, 233, 0.2) 0%, rgba(14, 165, 233, 0.08) 14%, rgba(14, 165, 233, 0) 38%),
+    radial-gradient(circle at var(--ambient-c-x, 22%) var(--ambient-c-y, 78%), rgba(45, 212, 191, 0.14) 0%, rgba(45, 212, 191, 0.06) 16%, rgba(45, 212, 191, 0) 40%),
+    radial-gradient(circle at var(--ambient-d-x, 76%) var(--ambient-d-y, 74%), rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0.08) 18%, rgba(99, 102, 241, 0) 42%);
+  --home-panel-text: #e8f1ff;
+  --home-panel-muted: rgba(212, 225, 245, 0.8);
+  --home-panel-soft: rgba(147, 197, 253, 0.92);
+  --home-panel-chip-bg: rgba(12, 27, 45, 0.78);
+  --home-panel-chip-border: rgba(96, 165, 250, 0.18);
+  --home-panel-card-bg: linear-gradient(180deg, rgba(14, 29, 47, 0.86), rgba(11, 23, 38, 0.82));
+  --home-panel-card-border: rgba(112, 145, 186, 0.28);
+  --home-panel-card-shadow: 0 22px 48px rgba(2, 6, 23, 0.42);
+  --home-cta-bg: linear-gradient(135deg, #4d7bd6 0%, #2f5fb8 100%);
+  --home-cta-text: #f8fbff;
+  --home-cta-shadow: 0 20px 36px rgba(17, 24, 39, 0.36);
+  --home-cta-hover-bg: linear-gradient(135deg, #6490e4 0%, #3d6cc8 100%);
+  --home-secondary-cta-bg: linear-gradient(135deg, rgba(18, 43, 71, 0.92), rgba(23, 55, 88, 0.9));
+  --home-secondary-cta-hover-bg: linear-gradient(135deg, rgba(27, 56, 90, 0.96), rgba(32, 67, 105, 0.94));
+  --home-secondary-cta-text: #dbeafe;
+  --home-secondary-cta-border: rgba(96, 165, 250, 0.22);
+  --home-quiz-chip-bg: linear-gradient(135deg, rgba(17, 44, 73, 0.92), rgba(21, 53, 85, 0.88));
+  --home-quiz-dot: rgba(125, 211, 252, 0.34);
+  --home-quiz-orbit: rgba(148, 163, 184, 0.44);
+  --home-hub-bg: linear-gradient(180deg, rgba(11, 28, 48, 0.95), rgba(14, 35, 57, 0.92));
+  --home-hub-border: rgba(96, 165, 250, 0.18);
+  --home-hub-shadow: 0 22px 44px rgba(2, 6, 23, 0.44);
+  --home-badge-bg: linear-gradient(180deg, rgba(14, 29, 47, 0.92), rgba(19, 39, 60, 0.9));
+  --home-badge-text: #dbeafe;
+  --home-badge-border: rgba(148, 163, 184, 0.24);
+  --home-premium-card-bg:
+    linear-gradient(180deg, rgba(12, 24, 39, 0.84), rgba(14, 28, 45, 0.8)),
+    radial-gradient(circle at 8% 20%, rgba(59, 130, 246, 0.14), transparent 30%);
+  --home-premium-card-border: rgba(86, 111, 144, 0.32);
+  --home-premium-card-shadow:
+    0 20px 48px rgba(2, 6, 23, 0.38),
+    inset 0 1px 0 rgba(148, 163, 184, 0.1);
+  --home-premium-badge-bg: rgba(59, 130, 246, 0.18);
+  --home-premium-badge-text: #bfdbfe;
+  --home-modal-bg:
+    linear-gradient(180deg, rgba(10, 23, 38, 0.95), rgba(13, 27, 43, 0.94)),
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 30%);
+  --home-modal-border: rgba(86, 111, 144, 0.34);
+  --home-modal-text: #e8f1ff;
+  --home-modal-muted: rgba(212, 225, 245, 0.8);
+  --home-modal-soft-card: rgba(13, 29, 47, 0.76);
+  --home-modal-soft-border: rgba(103, 132, 168, 0.24);
+  --home-modal-note: linear-gradient(135deg, rgba(29, 78, 216, 0.22), rgba(14, 29, 47, 0.72));
+  --home-modal-note-border: rgba(96, 165, 250, 0.2);
+}
+
+.device-mode-night .header {
   background-color: #1e293b;
   color: #f1f5f9;
 }
 
-body:not(.unified-head-a).device-mode-night .header {
-  background-color: #334155;
+.device-mode-night .top-text {
   color: #f1f5f9;
+}
+
+.device-mode-night .settings-dropdown {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.device-mode-night .settings-item {
+  color: #f1f5f9;
+}
+
+.device-mode-night .settings-item:hover {
+  background-color: #334155;
+}
+
+.device-mode-night .hero {
+  background-color: #1e293b;
+}
+
+.device-mode-night .carousel {
+  background:
+    linear-gradient(135deg, rgba(30,41,59,0.88), rgba(51,65,85,0.72)),
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,0.08), transparent 28%),
+    radial-gradient(circle at 82% 78%, rgba(96,165,250,0.12), transparent 34%);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.device-mode-night .slide {
+  background:
+    linear-gradient(145deg, rgba(30,41,59,0.86), rgba(51,65,85,0.62)),
+    linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.device-mode-night .control-btn {
+  background: linear-gradient(135deg, rgba(51,65,85,0.86), rgba(71,85,105,0.58));
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.device-mode-night .progress-dot {
+  background-color: #475569;
+}
+
+.device-mode-night .progress-dot.active {
+  background-color: #93c5fd;
+}
+
+.device-mode-night .card-hint {
+  color: #94a3b8;
+}
+
+.device-mode-night #game-overlay {
+  background-color: #0f172a;
+}
+
+.device-mode-night #game-overlay::before,
+.device-mode-night #game-overlay::after {
+  opacity: 0.3;
+}
+
+.device-mode-night .geometric-bg {
+  background-color: #1e293b;
+}
+
+.device-mode-night .glass-effect {
+  background-color: rgba(15, 23, 42, 0.7);
+}
+
+.device-mode-night #quiz-section {
+  background-color: #0f172a;
+}
+
+.device-mode-night #quiz-section::before {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.device-mode-night .quiz-warm-glow {
+  opacity: 0.5;
+}
+
+/* Darken orbit paths in night mode */
+.device-mode-night #quiz-section .quiz-orbit-path {
+  border-color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.device-mode-night .game-content {
+  color: #f1f5f9;
+}
+
+.device-mode-night .home-stage-shell,
+.device-mode-night .premium-ad-card,
+.device-mode-night .premium-modal-panel,
+.device-mode-night #quiz-section .quiz-progress-circle > div:first-child,
+.device-mode-night #quiz-take-button,
+.device-mode-night #game-overlay .js-game-image,
+.device-mode-night #game-overlay .glass-effect,
+.device-mode-night .premium-choice-card,
+.device-mode-night .premium-modal-feature,
+.device-mode-night .premium-modal-note,
+.device-mode-night .premium-modal-secondary {
+  color: var(--home-panel-text);
+}
+
+.device-mode-night .premium-ad-title,
+.device-mode-night #premium-ad-title {
+  color: #eef6ff !important;
+}
+
+.device-mode-night .premium-ad-badge,
+.device-mode-night #premium-ad-badge {
+  color: #dbeafe !important;
+  background: rgba(59, 130, 246, 0.22) !important;
+}
+
+.device-mode-night #premium-know-more-btn {
+  color: #f8fbff !important;
+}
+
+.device-mode-night #quiz-review-button,
+.device-mode-night .review-theorems-btn {
+  color: #f8fbff !important;
+  background: linear-gradient(135deg, rgba(16, 35, 58, 0.96), rgba(25, 54, 88, 0.94)) !important;
+  border: 1px solid rgba(125, 211, 252, 0.26) !important;
+  border-radius: 999px !important;
+  padding: 0.8rem 1.15rem !important;
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.34) !important;
+  text-shadow: none !important;
+}
+
+.device-mode-night #quiz-review-button:hover,
+.device-mode-night .review-theorems-btn:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, rgba(24, 50, 82, 1), rgba(35, 72, 112, 0.98)) !important;
+  border-color: rgba(186, 230, 253, 0.42) !important;
+}
+
+.device-mode-night #quiz-review-button .homepage-inline-icon,
+.device-mode-night .review-theorems-btn .homepage-inline-icon,
+.device-mode-night #quiz-review-button .homepage-inline-icon--primary,
+.device-mode-night .review-theorems-btn .homepage-inline-icon--primary {
+  color: #bae6fd !important;
+}
+
+.device-mode-night #quiz-review-button-text,
+.device-mode-night .review-theorems-btn span:last-child {
+  color: #f8fbff !important;
 }
 
 .device-mode-night #grid .card {
-  background-color: #475569;
-  color: #f1f5f9;
+  background: transparent !important;
+  border: 1px solid rgba(100, 116, 139, 0.28) !important;
+  box-shadow: 0 16px 30px rgba(2, 6, 23, 0.28) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.device-mode-night #grid .card::before,
+.device-mode-night #grid .card::after {
+  content: none !important;
+  display: none !important;
+}
+
+.device-mode-night #grid .card-front,
+.device-mode-night #grid .card-back {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(100, 116, 139, 0.22) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 .device-mode-night #grid .card-front {
-  background-color: #475569;
-  color: #f1f5f9;
+  background-image: none !important;
 }
 
 .device-mode-night #grid .card-back {
-  background: linear-gradient(135deg, #64748b, #475569);
+  background-image: none !important;
+}
+
+.device-mode-night #grid .card-back::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.46);
+}
+
+.device-mode-night #grid .card-back::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.device-mode-night #grid .card-back::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+.device-mode-night .sidebar-content {
+  background-color: #1e293b;
   color: #f1f5f9;
+}
+
+.device-mode-night .sidebar-header {
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+.device-mode-night .contact-form input,
+.device-mode-night .contact-form textarea {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.device-mode-night #loading-overlay {
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.device-mode-night .line {
+  color: #94a3b8;
 }
 
 .device-mode-night .ad-bar {
-  background-color: #334155;
+  background-color: #1e293b;
   color: #cbd5e1;
 }
 
-.device-mode-night .progress-section {
-  background-color: #334155;
-  color: #f1f5f9;
-}
-
 .device-mode-night .footer {
-  background-color: #334155;
+  background-color: #1e293b;
   color: #f1f5f9;
 }
 
-.device-mode-eye-care {
-  background-color: #f0fdf4;
-  color: #14532d;
+/* Cards in night mode - let JavaScript apply inline colors */
+.device-mode-night #grid .card,
+.device-mode-night #grid .card-front,
+.device-mode-night #grid .card-back {
+  /* Remove fixed colors, let JS apply inline styles */
+  background-color: transparent;
+  color: inherit;
 }
 
-body:not(.unified-head-a).device-mode-eye-care .header {
-  background-color: #bbf7d0;
-  color: #14532d;
+.device-mode-night .progress-section {
+  background-color: #1e293b;
+  color: #f1f5f9;
 }
 
-.device-mode-eye-care #grid .card {
-  background-color: #dcfce7;
-  color: #14532d;
-}
-
-.device-mode-eye-care #grid .card-front {
-  background-color: #dcfce7;
-  color: #14532d;
-}
-
-.device-mode-eye-care #grid .card-back {
-  background: linear-gradient(135deg, #bbf7d0, #86efac);
-  color: #14532d;
-}
-
-.device-mode-eye-care .ad-bar {
-  background-color: #bbf7d0;
-  color: #14532d;
-}
-
-.device-mode-eye-care .progress-section {
-  background-color: #bbf7d0;
-  color: #14532d;
-}
-
-.device-mode-eye-care .footer {
-  background-color: #bbf7d0;
-  color: #14532d;
-}
-
-/* Circular progress bar in device modes */
+/* Circular progress bar in night mode */
 .device-mode-night .circular-progress {
   background: conic-gradient(#f1f5f9 60%, #475569 0);
 }
@@ -1736,6 +2337,287 @@ body:not(.unified-head-a).device-mode-eye-care .header {
   color: #f1f5f9;
 }
 
+/* ===== Eye Care Mode ===== */
+body.device-mode-eye-care {
+  background-color: #f0fdf4 !important;
+  color: #166534;
+  --home-stage-bg: linear-gradient(180deg, rgba(244, 252, 241, 0.92), rgba(234, 247, 228, 0.9));
+  --home-stage-border: rgba(172, 205, 165, 0.46);
+  --home-stage-shadow:
+    0 24px 58px rgba(72, 109, 63, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  --home-stage-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+  --home-stage-inner-border: rgba(255, 255, 255, 0.26);
+  --home-stage-ambient:
+    radial-gradient(circle at var(--ambient-a-x, 14%) var(--ambient-a-y, 16%), rgba(134, 239, 172, 0.26) 0%, rgba(134, 239, 172, 0.12) 16%, rgba(134, 239, 172, 0) 42%),
+    radial-gradient(circle at var(--ambient-b-x, 82%) var(--ambient-b-y, 18%), rgba(190, 242, 100, 0.2) 0%, rgba(190, 242, 100, 0.08) 14%, rgba(190, 242, 100, 0) 38%),
+    radial-gradient(circle at var(--ambient-c-x, 22%) var(--ambient-c-y, 78%), rgba(153, 246, 228, 0.18) 0%, rgba(153, 246, 228, 0.08) 16%, rgba(153, 246, 228, 0) 40%),
+    radial-gradient(circle at var(--ambient-d-x, 76%) var(--ambient-d-y, 74%), rgba(221, 214, 254, 0.16) 0%, rgba(221, 214, 254, 0.06) 18%, rgba(221, 214, 254, 0) 42%);
+  --home-panel-text: #1d4f32;
+  --home-panel-muted: rgba(29, 79, 50, 0.78);
+  --home-panel-soft: rgba(34, 94, 55, 0.8);
+  --home-panel-chip-bg: rgba(248, 254, 244, 0.82);
+  --home-panel-chip-border: rgba(187, 247, 208, 0.56);
+  --home-panel-card-bg: linear-gradient(180deg, rgba(248, 254, 244, 0.9), rgba(235, 248, 229, 0.84));
+  --home-panel-card-border: rgba(177, 214, 170, 0.5);
+  --home-panel-card-shadow: 0 18px 38px rgba(94, 128, 82, 0.16);
+  --home-cta-bg: linear-gradient(135deg, #3f7a46 0%, #5f9a58 100%);
+  --home-cta-text: #f8fff7;
+  --home-cta-shadow: 0 18px 34px rgba(63, 122, 70, 0.2);
+  --home-cta-hover-bg: linear-gradient(135deg, #4a8951 0%, #6aa864 100%);
+  --home-secondary-cta-bg: linear-gradient(135deg, rgba(233, 248, 228, 0.96), rgba(220, 243, 212, 0.92));
+  --home-secondary-cta-hover-bg: linear-gradient(135deg, rgba(241, 252, 237, 0.98), rgba(229, 247, 223, 0.96));
+  --home-secondary-cta-text: #19532f;
+  --home-secondary-cta-border: rgba(95, 154, 88, 0.24);
+  --home-quiz-chip-bg: linear-gradient(135deg, rgba(231, 248, 225, 0.96), rgba(217, 242, 208, 0.92));
+  --home-quiz-dot: rgba(34, 94, 55, 0.26);
+  --home-quiz-orbit: rgba(21, 83, 45, 0.34);
+  --home-hub-bg: linear-gradient(180deg, rgba(249, 254, 246, 0.96), rgba(238, 249, 233, 0.92));
+  --home-hub-border: rgba(95, 154, 88, 0.16);
+  --home-hub-shadow: 0 18px 36px rgba(94, 128, 82, 0.15);
+  --home-badge-bg: linear-gradient(180deg, rgba(248, 254, 244, 0.96), rgba(232, 247, 225, 0.92));
+  --home-badge-text: #245336;
+  --home-badge-border: rgba(177, 214, 170, 0.58);
+  --home-premium-card-bg:
+    linear-gradient(180deg, rgba(248, 254, 244, 0.9), rgba(235, 248, 229, 0.84)),
+    radial-gradient(circle at 8% 20%, rgba(134, 239, 172, 0.16), transparent 30%);
+  --home-premium-card-border: rgba(177, 214, 170, 0.5);
+  --home-premium-card-shadow:
+    0 18px 40px rgba(94, 128, 82, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.74);
+  --home-premium-badge-bg: rgba(95, 154, 88, 0.14);
+  --home-premium-badge-text: #2f6a3a;
+  --home-modal-bg:
+    linear-gradient(180deg, rgba(248, 254, 244, 0.96), rgba(236, 248, 230, 0.92)),
+    radial-gradient(circle at top left, rgba(134, 239, 172, 0.14), transparent 30%);
+  --home-modal-border: rgba(177, 214, 170, 0.54);
+  --home-modal-text: #1d4f32;
+  --home-modal-muted: rgba(29, 79, 50, 0.78);
+  --home-modal-soft-card: rgba(248, 254, 244, 0.82);
+  --home-modal-soft-border: rgba(187, 247, 208, 0.52);
+  --home-modal-note: linear-gradient(135deg, rgba(190, 242, 100, 0.18), rgba(248, 254, 244, 0.54));
+  --home-modal-note-border: rgba(177, 214, 170, 0.5);
+}
+
+.device-mode-eye-care .header {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.device-mode-eye-care .top-text {
+  color: #166534;
+}
+
+.device-mode-eye-care .settings-dropdown {
+  background-color: #dcfce7;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.device-mode-eye-care .settings-item {
+  color: #166534;
+}
+
+.device-mode-eye-care .settings-item:hover {
+  background-color: #bbf7d0;
+}
+
+.device-mode-eye-care .hero {
+  background-color: #dcfce7;
+}
+
+.device-mode-eye-care .carousel {
+  background:
+    linear-gradient(135deg, rgba(220,252,231,0.72), rgba(187,247,208,0.46)),
+    radial-gradient(circle at 18% 20%, rgba(255,255,255,0.3), transparent 28%),
+    radial-gradient(circle at 82% 78%, rgba(34,197,94,0.12), transparent 34%);
+  border-color: rgba(167, 243, 208, 0.42);
+}
+
+.device-mode-eye-care .slide {
+  background:
+    linear-gradient(145deg, rgba(236,253,245,0.78), rgba(209,250,229,0.46)),
+    linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+  border-color: rgba(167, 243, 208, 0.38);
+}
+
+.device-mode-eye-care .control-btn {
+  background: linear-gradient(135deg, rgba(220,252,231,0.82), rgba(187,247,208,0.56));
+  color: #166534;
+  border-color: #86efac;
+}
+
+.device-mode-eye-care .progress-dot {
+  background-color: #86efac;
+}
+
+.device-mode-eye-care .progress-dot.active {
+  background-color: #15803d;
+}
+
+.device-mode-eye-care .card-hint {
+  color: #15803d;
+}
+
+.device-mode-eye-care #game-overlay {
+  background-color: #f0fdf4;
+}
+
+.device-mode-eye-care #game-overlay::before,
+.device-mode-eye-care #game-overlay::after {
+  opacity: 0.3;
+}
+
+.device-mode-eye-care .geometric-bg {
+  background-color: #dcfce7;
+}
+
+.device-mode-eye-care .glass-effect {
+  background-color: rgba(220, 252, 231, 0.85);
+}
+
+.device-mode-eye-care #quiz-section {
+  background-color: #f0fdf4;
+}
+
+.device-mode-eye-care #quiz-section::before {
+  background: rgba(220, 252, 231, 0.85);
+}
+
+.device-mode-eye-care .quiz-warm-glow {
+  opacity: 0.5;
+}
+
+/* Darken orbit paths in eye care mode */
+.device-mode-eye-care #quiz-section .quiz-orbit-path {
+  border-color: rgba(20, 83, 45, 0.42) !important;
+}
+
+.device-mode-eye-care .game-content {
+  color: #166534;
+}
+
+.device-mode-eye-care .sidebar-content {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.device-mode-eye-care .sidebar-header {
+  background-color: #bbf7d0;
+  color: #166534;
+}
+
+.device-mode-eye-care .contact-form input,
+.device-mode-eye-care .contact-form textarea {
+  background-color: #bbf7d0;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.device-mode-eye-care #loading-overlay {
+  background-color: rgba(240, 253, 244, 0.9);
+}
+
+.device-mode-eye-care .line {
+  color: #15803d;
+}
+
+.device-mode-eye-care .ad-bar {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+.device-mode-eye-care .footer {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.device-mode-eye-care .home-stage-shell,
+.device-mode-eye-care .premium-ad-card,
+.device-mode-eye-care .premium-modal-panel,
+.device-mode-eye-care #quiz-section .quiz-progress-circle > div:first-child,
+.device-mode-eye-care #quiz-take-button,
+.device-mode-eye-care #game-overlay .js-game-image,
+.device-mode-eye-care #game-overlay .glass-effect,
+.device-mode-eye-care .premium-choice-card,
+.device-mode-eye-care .premium-modal-feature,
+.device-mode-eye-care .premium-modal-note,
+.device-mode-eye-care .premium-modal-secondary {
+  color: var(--home-panel-text);
+}
+
+.device-mode-eye-care .premium-ad-title,
+.device-mode-eye-care #premium-ad-title {
+  color: #245336 !important;
+}
+
+.device-mode-eye-care .premium-ad-badge,
+.device-mode-eye-care #premium-ad-badge {
+  color: #2f6a3a !important;
+  background: rgba(95, 154, 88, 0.14) !important;
+}
+
+.device-mode-eye-care #premium-know-more-btn {
+  color: #f8fff7 !important;
+}
+
+.device-mode-eye-care #quiz-review-button,
+.device-mode-eye-care .review-theorems-btn {
+  color: #1f4f2f !important;
+  background: linear-gradient(135deg, rgba(235, 248, 229, 0.98), rgba(220, 243, 212, 0.94)) !important;
+  border: 1px solid rgba(95, 154, 88, 0.22) !important;
+  border-radius: 999px !important;
+  padding: 0.8rem 1.15rem !important;
+  box-shadow: 0 12px 26px rgba(94, 128, 82, 0.16) !important;
+  text-shadow: none !important;
+}
+
+.device-mode-eye-care #quiz-review-button:hover,
+.device-mode-eye-care .review-theorems-btn:hover {
+  color: #184527 !important;
+  background: linear-gradient(135deg, rgba(241, 252, 237, 1), rgba(229, 247, 223, 0.98)) !important;
+  border-color: rgba(74, 137, 81, 0.34) !important;
+}
+
+.device-mode-eye-care #quiz-review-button .homepage-inline-icon,
+.device-mode-eye-care .review-theorems-btn .homepage-inline-icon,
+.device-mode-eye-care #quiz-review-button .homepage-inline-icon--primary,
+.device-mode-eye-care .review-theorems-btn .homepage-inline-icon--primary {
+  color: #438857 !important;
+}
+
+.device-mode-eye-care #quiz-review-button-text,
+.device-mode-eye-care .review-theorems-btn span:last-child {
+  color: #1f4f2f !important;
+}
+
+.device-mode-eye-care #grid .card {
+  background: transparent !important;
+  border: 1px solid rgba(177, 214, 170, 0.5) !important;
+  box-shadow: 0 16px 30px rgba(94, 128, 82, 0.16) !important;
+}
+
+.device-mode-eye-care #grid .card-front,
+.device-mode-eye-care #grid .card-back {
+  border: 1px solid rgba(177, 214, 170, 0.42) !important;
+  box-shadow: none !important;
+}
+
+/* Cards in eye care mode - let JavaScript apply inline colors */
+.device-mode-eye-care #grid .card,
+.device-mode-eye-care #grid .card-front,
+.device-mode-eye-care #grid .card-back {
+  /* Remove fixed colors, let JS apply inline styles */
+  background-color: transparent;
+  color: inherit;
+}
+
+.device-mode-eye-care .progress-section {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* Circular progress bar in eye care mode */
 .device-mode-eye-care .circular-progress {
   background: conic-gradient(#14532d 60%, #bbf7d0 0);
 }
@@ -1746,84 +2628,6 @@ body:not(.unified-head-a).device-mode-eye-care .header {
   color: #14532d;
 }
 
-/* ===== Card Expand Overlay ===== */
-.card-expand-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10000;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.card-expand-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.card-expand-image {
-  max-width: 90%;
-  max-height: 90%;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  transform: scale(0.8);
-  opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3), opacity 0.5s ease;
-}
-
-.card-expand-overlay.active .card-expand-image {
-  transform: scale(1);
-  opacity: 1;
-}
-
-.card-expand-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  border-radius: 50%;
-  color: white;
-  font-size: calc(24px * var(--font-scale));
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease;
-  z-index: 10001;
-}
-
-.card-expand-close:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Card expand animation */
-@keyframes cardExpand {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.05);
-    opacity: 0.8;
-  }
-}
-
-.card-expanding {
-  animation: cardExpand 0.5s ease forwards;
-  z-index: 9999;
-  position: relative;
-}
 
 .card-highlight {
   box-shadow: 0 0 0 4px #3b82f6, 0 12px 32px rgba(0, 0, 0, 0.3);
@@ -1932,6 +2736,13 @@ body:not(.unified-head-a).device-mode-eye-care .header {
   min-height: 100vh;
 }
 
+/* 确保quiz内容可见 */
+#quiz-section .quiz-left-section,
+#quiz-section .quiz-center-section,
+#quiz-section .quiz-right-section {
+  opacity: 1 !important;
+}
+
 .quiz-title-section {
   margin-bottom: 2rem;
 }
@@ -1945,6 +2756,47 @@ body:not(.unified-head-a).device-mode-eye-care .header {
 
 .quiz-progress-circle {
   margin: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+#quiz-section .quiz-orbit-path {
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 2px dashed rgba(28, 42, 64, 0.48);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#quiz-section .quiz-orbit-path-1 {
+  width: 288px;
+  height: 288px;
+}
+
+#quiz-section .quiz-orbit-path-2 {
+  width: 336px;
+  height: 336px;
+}
+
+#quiz-section .quiz-orbit-path-3 {
+  width: 384px;
+  height: 384px;
+}
+
+#quiz-section .quiz-orbit-path-4 {
+  width: 432px;
+  height: 432px;
+}
+
+#quiz-section .quiz-orbit-path-5 {
+  width: 480px;
+  height: 480px;
+}
+
+#quiz-section .quiz-progress-circle > .b-planet {
+  z-index: 2;
 }
 
 .quiz-action-button {
@@ -2041,16 +2893,41 @@ body:not(.unified-head-a).device-mode-eye-care .header {
 
 /* Carousel responsive adjustments */
 @media (max-width: 768px) {
+  .hero {
+    min-height: calc(100vh - 72px);
+    height: calc(100vh - 72px);
+    padding: 6px 0 0;
+    gap: 2px;
+    justify-content: flex-start;
+  }
+
+  .carousel {
+    height: min(49vh, 380px);
+    border-radius: 22px;
+  }
+
   .slide {
-    width: 80vw;
+    width: 82vw;
+    height: 74%;
+    margin: 0 12px;
+  }
+
+  .ad-bar {
+    padding: 5px 12px 7px;
+  }
+
+  .hero .ad-bar {
+    margin-top: 4px;
+    padding-top: 0;
+    transform: none;
   }
 }
 
 /* ===== Make game -> quiz transition natural ===== */
 
 #quiz-section {
-  background: transparent !important;
-  margin-top: 0 !important;
+  background: transparent;
+  margin-top: 0;
   padding-top: 0;
   padding-bottom: 0;
   position: relative;
@@ -2089,7 +2966,7 @@ body:not(.unified-head-a).device-mode-eye-care .header {
 }
 #game-overlay {
   position: relative;
-  background: transparent !important;
+  background: transparent;
 }
 
 #game-overlay::after {
@@ -2218,9 +3095,9 @@ body:not(.unified-head-a).device-mode-eye-care .header {
 .home-stage-shell .theorem-panel,
 .home-stage-shell #game-overlay,
 .home-stage-shell #quiz-section {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
 }
 
 .home-stage-shell .theorem-panel::before,
@@ -2261,4 +3138,21 @@ body:not(.unified-head-a).device-mode-eye-care .header {
 .home-stage-shell .ad {
   position: relative;
   z-index: 1;
+}
+
+/* Fix quiz planet colors and animation */
+#quiz-section .bg-primary { background-color: #3A5795 !important; }
+#quiz-section .bg-secondary { background-color: #21683b !important; }
+#quiz-section .bg-tertiary { background-color: #824482 !important; }
+#quiz-section .bg-error { background-color: #b31b25 !important; }
+#quiz-section .bg-primary-fixed { background-color: #9cb8fd !important; }
+#quiz-section .bg-sky-blue { background-color: #E8F4F8 !important; }
+
+/* Ensure orbit animations run */
+#quiz-section .animate-orbit,
+#quiz-section .animate-orbit-2,
+#quiz-section .animate-orbit-3,
+#quiz-section .animate-orbit-4,
+#quiz-section .animate-orbit-5 {
+    animation-play-state: running !important;
 }

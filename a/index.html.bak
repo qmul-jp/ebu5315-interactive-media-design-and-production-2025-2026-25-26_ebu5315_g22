@@ -1186,14 +1186,8 @@ function openCardExpand(cardIndex) {
   const overlay = document.getElementById('card-expand-overlay');
   const image = overlay.querySelector('.card-expand-image');
 
-  // Build image path
-  let imageName;
-  if (cardIndex === 0) {
-    imageName = 'Image1.png';
-  } else {
-    imageName = `image${cardIndex + 1}.png`;
-  }
-  const imagePath = `images for cards/${imageName}`;
+  // Build image path from the current shared images directory
+  const imagePath = `images/image${cardIndex + 1}.png`;
   image.src = imagePath;
 
   // Add expand animation to the card
@@ -1987,7 +1981,6 @@ window.addEventListener('load', function() {
 <script src="chat-widget.js"></script>
 </body>
 </html>
-
 
 
 

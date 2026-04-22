@@ -1,5 +1,83 @@
 (function () {
   let chatMounted = false;
+  let intelligencePromise = null;
+
+  function getSharedAssetPath(fileName) {
+    return new URL(`../shared/${fileName}`, window.location.href).toString();
+  }
+
+  function getVendorAssetPath(fileName) {
+    return new URL(`../vendor/${fileName}`, window.location.href).toString();
+  }
+
+  function loadScriptOnce(src) {
+    const existing = document.querySelector(`script[data-chat-shared-src="${src}"]`);
+    if (existing) {
+      return existing.dataset.loaded === "true"
+        ? Promise.resolve()
+        : new Promise((resolve, reject) => {
+            existing.addEventListener("load", resolve, { once: true });
+            existing.addEventListener("error", reject, { once: true });
+          });
+    }
+
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.dataset.chatSharedSrc = src;
+      script.addEventListener("load", () => {
+        script.dataset.loaded = "true";
+        resolve();
+      }, { once: true });
+      script.addEventListener("error", reject, { once: true });
+      document.head.appendChild(script);
+    });
+  }
+
+  function getIntelligence() {
+    if (!intelligencePromise) {
+      intelligencePromise = loadScriptOnce(getSharedAssetPath("chat-intelligence.js"))
+        .then(() => {
+          if (!window.CircleChatIntelligence) {
+            throw new Error("Shared chat intelligence module is unavailable.");
+          }
+
+          const assistant = window.CircleChatIntelligence.createAssistant({
+            ml5Src: getVendorAssetPath("ml5.min.js")
+          });
+          assistant.startWarmup();
+          return assistant;
+        })
+        .catch((error) => {
+          console.warn("Falling back to basic local chat replies.", error);
+          return null;
+        });
+    }
+
+    return intelligencePromise;
+  }
+
+  function getInitialChatBodyMarkup() {
+    return `
+      <div class="chat-message ai-message">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-content">
+          <div class="chat-text">Welcome! How can I help you with circle theorems today?</div>
+          <div class="chat-options">
+            <p>You can ask me to:</p>
+            <ul>
+              <li>Explain any circle rule</li>
+              <li>Show step-by-step proofs</li>
+              <li>Answer exam-style questions</li>
+              <li>Help with homework problems</li>
+            </ul>
+            <p>Just type your questions below!</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   function getChatMarkup() {
     return `
@@ -13,22 +91,7 @@
           </div>
 
           <div class="chat-body" id="chatBody">
-            <div class="chat-message ai-message">
-              <div class="chat-avatar">🤖</div>
-              <div class="chat-content">
-                <div class="chat-text">Welcome! How can I help you with circle theorems today?</div>
-                <div class="chat-options">
-                  <p>You can ask me to:</p>
-                  <ul>
-                    <li>Explain any circle rule</li>
-                    <li>Show step-by-step proofs</li>
-                    <li>Answer exam-style questions</li>
-                    <li>Help with homework problems</li>
-                  </ul>
-                  <p>Just type your questions below!</p>
-                </div>
-              </div>
-            </div>
+            ${getInitialChatBodyMarkup()}
           </div>
 
           <div class="chat-input">
@@ -328,21 +391,57 @@ function toggleChat(forceOpen) {
       body.scrollTop = body.scrollHeight;
     }
 
-    function sendMsg() {
+    async function sendMsg() {
       const value = input.value.trim();
       if (!value) return;
 
       appendUserMessage(value);
       input.value = "";
 
-      const reply =
-        "I received your question. You can now connect this box to your theorem explanations, hints, or AI response logic.";
-      setTimeout(() => appendAiMessage(reply), 250);
+      const assistant = await getIntelligence();
+      if (assistant && typeof assistant.respond === "function") {
+        const result = await assistant.respond(value);
+        setTimeout(() => appendAiMessage(result.reply), 180);
+        return;
+      }
+
+      setTimeout(() => {
+        appendAiMessage("I can explain circle rules, suggest practice questions, and guide homework step by step. Try asking about a specific theorem.");
+      }, 180);
     }
 
     function clearChatInput() {
-      input.value = "";
-      input.focus();
+      const resetChat = () => {
+        body.innerHTML = getInitialChatBodyMarkup();
+        input.value = "";
+        body.scrollTop = 0;
+        input.focus();
+      };
+
+      if (typeof window.showDangerConfirm === "function") {
+        window.showDangerConfirm({
+          titleKey: "confirmChatClearTitle",
+          descriptionKey: "confirmChatClearDesc",
+          actionLabelKey: "confirmChatClearAction",
+          onConfirm: resetChat
+        });
+        return;
+      }
+
+      if (typeof window.dispatchEvent === "function") {
+        window.dispatchEvent(new CustomEvent("gc:request-danger-confirm", {
+          detail: {
+            titleKey: "confirmChatClearTitle",
+            descriptionKey: "confirmChatClearDesc",
+            actionLabelKey: "confirmChatClearAction",
+            onConfirm: resetChat
+          }
+        }));
+        return;
+      }
+
+      const confirmed = window.confirm("Clear the current chat? This action cannot be undone.");
+      if (confirmed) resetChat();
     }
 
     toggleBtn.addEventListener("click", () => toggleChat());
@@ -367,6 +466,7 @@ function toggleChat(forceOpen) {
 
     setupDragging(widget);
     setupLoadingVisibility(widget);
+    getIntelligence();
 
     window.toggleChat = toggleChat;
     window.sendMsg = sendMsg;
