@@ -18,8 +18,10 @@ Wang Jiayue，2024213601，241118544，2024213601@bupt.cn
 
 ## Division
 
-Wang Jiayue: Responsible for the homepage design and development
+Wang Jiayue: Responsible for the homepage design and development，branch a
 
-Gui Yutong: In charge of the quiz module
+Zhou Ruoxuan: Responsible for the game section，branch b
 
-Zhou Ruoxuan: Responsible for the game section
+Gui Yutong: In charge of the quiz module，branch c
+
+
