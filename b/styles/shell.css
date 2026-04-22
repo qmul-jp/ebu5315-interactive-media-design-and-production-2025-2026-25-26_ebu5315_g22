@@ -20,7 +20,7 @@
   --geo-tangent: #2c69d8;
   --geo-radius: #7c7e81;;
   --geo-line: #4f5f75;
-  --geo-chord: #7a46b5;
+  --geo-chord: #3a5795;
   --blue: #2c69d8;
   --blue-deep: #1f4ba0;
   --dark-btn: linear-gradient(180deg, #24324d, #18233a);
@@ -136,7 +136,7 @@ body[data-mode="1"] {
   --geo-tangent: #81aff8;;
   --geo-radius: #69d18e;
   --geo-line: #c0cada;
-  --geo-chord: #c6a5f2;
+  --geo-chord: #6f88bf;
   --dark-btn: linear-gradient(180deg, #41546b, #2a394d);
   --lobby-screen-top: #1d2732;
   --lobby-screen-bottom: #24303d;
@@ -189,7 +189,7 @@ body[data-mode="2"] {
   --geo-tangent: #3f69cb;
   --geo-radius: #5b636f;
   --geo-line: #607664;
-  --geo-chord: #8a62be;
+  --geo-chord: #3a5795;
   --dark-btn: linear-gradient(180deg, #56704d, #3f5538);
   --lobby-screen-top: #edf4e8;
   --lobby-screen-bottom: #e7f0df;
@@ -519,6 +519,27 @@ body[data-mode="2"] {
   gap: 12px;
 }
 
+#doneModal .btn-row {
+  gap: 18px;
+}
+
+#doneModal .primary,
+#doneModal .dark {
+  border-radius: 16px;
+  min-height: 64px;
+  padding: 14px 30px;
+}
+
+#doneModal .primary {
+  background: #4d79d8;
+  box-shadow: 0 12px 24px rgba(77, 121, 216, 0.20);
+}
+
+#doneModal .primary:hover,
+#doneModal .primary:focus-visible {
+  background: #5a86e3;
+}
+
 .hidden { display: none !important; }
 
 .modal {
@@ -534,16 +555,59 @@ body[data-mode="2"] {
 .modal.show { display: flex; }
 
 .modal-card {
-  width: min(880px, 90vw);
-  background: var(--modal-card-bg);
-  border: 2px solid var(--modal-card-border);
-  box-shadow: var(--shadow);
-  padding: 28px;
+  width: min(900px, 90vw);
+  min-height: 420px;
+  background: #ffffff;
+  border: 3px solid #3a5795;
+  border-radius: 34px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  padding: 34px 36px;
   text-align: center;
 }
 
 .modal h2 { margin: 10px 0 6px; font-size: calc(48px * var(--font-scale)); }
 .modal .stars { color: var(--star); font-size: calc(50px * var(--font-scale)); letter-spacing: 6px; margin: 8px 0 20px; }
+
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 140;
+}
+
+.celebration-piece {
+  position: absolute;
+  top: -12vh;
+  opacity: 0;
+  animation: celebration-fall linear forwards;
+}
+
+.celebration-piece.confetti {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.celebration-piece.ribbon {
+  width: 10px;
+  height: 54px;
+  border-radius: 999px;
+}
+
+@keyframes celebration-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--drift-x, 0px), 118vh, 0) rotate(var(--spin, 540deg));
+  }
+}
 
 @media (max-width: 1024px) {
   body { overflow: auto; }

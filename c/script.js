@@ -109,7 +109,8 @@ const uiText = {
     startQuiz: "Start Quiz",
     reviewErrors: "Review Errors",
     homeTitle: "Master Circle Geometry",
-    homeSubtitle: "Practice by topic and difficulty, review errors, and build confidence for GCSE circle theorems.",
+    homeSubtitle: "Practice makes progress. Dive into the Circle Arena to sharpen your knowledge in a fun, pressure-free environment and track your unique learning journey.",
+    playTitleAudio: "Play title audio",
     chooseTopic: "Quiz Menu",
     topicSubtitle: "Select a topic, then choose a difficulty.",
     backHome: "Back to Quiz",
@@ -179,7 +180,8 @@ const uiText = {
     startQuiz: "开始答题",
     reviewErrors: "回顾错题",
     homeTitle: "掌握圆几何",
-    homeSubtitle: "按知识点和难度练习题目，回顾错题，提升 GCSE 圆定理解题能力。",
+    homeSubtitle: "练习带来进步。在轻松无压力的 Circle Arena 中巩固知识，并持续记录属于你的学习轨迹。",
+    playTitleAudio: "播放标题语音",
     chooseTopic: "测验菜单",
     topicSubtitle: "先选择知识点，再选择难度。",
     backHome: "返回测验入口",
@@ -1060,6 +1062,8 @@ const retryPage = document.getElementById("retryPage");
 // quiz entry / topic
 const homeQuizBtn = document.getElementById("homeQuizBtn");
 const homeReviewBtn = document.getElementById("homeReviewBtn");
+const homeTitleText = document.getElementById("homeTitleText");
+const homeTitleAudioBtn = document.getElementById("homeTitleAudioBtn");
 const levelFlyout = document.getElementById("levelFlyout");
 const levelFlyoutOverlay = document.getElementById("levelFlyoutOverlay");
 const homeProgressValue = document.getElementById("homeProgressValue");
@@ -1169,6 +1173,29 @@ function pickText(value) {
   if (value == null) return "";
   if (typeof value === "string") return value;
   return value[currentLang] ?? "";
+}
+
+function launchCelebrationBurst(options = {}) {
+  const colors = options.colors || ["#3a5795", "#6f88bf", "#b7d3ff", "#ffd166", "#ff7b72"];
+  const count = options.count || 30;
+  const overlay = document.createElement("div");
+  overlay.className = "celebration-overlay";
+
+  for (let i = 0; i < count; i += 1) {
+    const piece = document.createElement("span");
+    const ribbon = i % 3 === 0;
+    piece.className = `celebration-piece ${ribbon ? "ribbon" : "confetti"}`;
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = `${2.2 + Math.random() * 1.2}s`;
+    piece.style.animationDelay = `${Math.random() * 0.18}s`;
+    piece.style.setProperty("--drift-x", `${-140 + Math.random() * 280}px`);
+    piece.style.setProperty("--spin", `${320 + Math.random() * 520}deg`);
+    overlay.appendChild(piece);
+  }
+
+  document.body.appendChild(overlay);
+  window.setTimeout(() => overlay.remove(), 3600);
 }
 
 function getFeedbackAudioContext() {
@@ -1392,6 +1419,7 @@ function bindEvents() {
   submitBtn.addEventListener("click", handleSubmit);
   hintBtn.addEventListener("click", toggleHintPopup);
   hintCloseBtn.addEventListener("click", () => hintPopup.classList.add("hidden"));
+  if (homeTitleAudioBtn) homeTitleAudioBtn.addEventListener("click", speakHomeTitle);
 
   correctNextBtn.addEventListener("click", () => {
     closeModal(correctModal);
@@ -1564,10 +1592,23 @@ function toggleLanguage() {
   renderBreadcrumb();
 }
 
+function speakHomeTitle() {
+  if (!("speechSynthesis" in window) || !homeTitleText) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(homeTitleText.textContent.trim());
+  utterance.lang = currentLang === "zh" ? "zh-CN" : "en-GB";
+  utterance.rate = currentLang === "zh" ? 0.95 : 0.92;
+  utterance.pitch = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
 
 function renderStaticTexts() {
-  document.getElementById("homeTitle").textContent = t("homeTitle");
+  if (homeTitleText) homeTitleText.textContent = t("homeTitle");
   document.getElementById("homeSubtitle").textContent = t("homeSubtitle");
+  if (homeTitleAudioBtn) homeTitleAudioBtn.setAttribute("aria-label", t("playTitleAudio"));
   homeQuizBtn.textContent = t("startQuiz");
   homeReviewBtn.textContent = t("reviewErrors");
 
@@ -1957,6 +1998,7 @@ function handleSubmit() {
     playAnswerFeedbackSound(true);
 
     correctModalText.textContent = t("correctPrefix") + pickText(q.explanation);
+    launchCelebrationBurst({ count: 24 });
     showModal(correctModal);
   } else {
     addToErrorCollection(q, userAnswer);
@@ -1984,6 +2026,7 @@ function finishQuiz() {
   stopTimer();
   updateCompleteSummaryText();
   showPage("complete");
+  launchCelebrationBurst({ count: 40 });
 }
 
 function updateCompleteSummaryText() {
@@ -2107,6 +2150,7 @@ function handleRetrySubmit() {
     playAnswerFeedbackSound(true);
     retryResultTitle.textContent = t("greatRetry");
     retryResultDesc.textContent = t("retryMarked");
+    launchCelebrationBurst({ count: 24 });
     showModal(retryResultModal);
   } else {
     item.mastered = false;

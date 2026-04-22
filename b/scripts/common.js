@@ -58,6 +58,53 @@
     return temp.textContent || temp.innerText || "";
   }
 
+  function emphasizeUppercaseTerms(html) {
+    return String(html)
+      .split(/(<[^>]+>)/g)
+      .map((part) => {
+        if (!part || part.startsWith("<")) return part;
+        return part.replace(/\b([A-Z]{2,})\b/g, '<span class="rule-accent">$1</span>');
+      })
+      .join("");
+  }
+
+  function decorateRuleBody(html) {
+    const emphasized = emphasizeUppercaseTerms(html);
+    if (state.page !== "potion") return emphasized;
+
+    const lineBreak = emphasized.indexOf("<br>");
+    if (lineBreak === -1) return emphasized;
+
+    const label = emphasized.slice(0, lineBreak + 4);
+    const formula = emphasized.slice(lineBreak + 4).trim();
+    if (!formula) return emphasized;
+
+    return `${label}<span class="rule-formula">${formula}</span>`;
+  }
+
+  function launchCelebration(options = {}) {
+    const colors = options.colors || ["#3a5795", "#6f88bf", "#b7d3ff", "#ffd166", "#ff7b72"];
+    const count = options.count || 30;
+    const overlay = document.createElement("div");
+    overlay.className = "celebration-overlay";
+
+    for (let i = 0; i < count; i += 1) {
+      const piece = document.createElement("span");
+      const ribbon = i % 3 === 0;
+      piece.className = `celebration-piece ${ribbon ? "ribbon" : "confetti"}`;
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = `${2.2 + Math.random() * 1.2}s`;
+      piece.style.animationDelay = `${Math.random() * 0.18}s`;
+      piece.style.setProperty("--drift-x", `${-140 + Math.random() * 280}px`);
+      piece.style.setProperty("--spin", `${320 + Math.random() * 520}deg`);
+      overlay.appendChild(piece);
+    }
+
+    document.body.appendChild(overlay);
+    window.setTimeout(() => overlay.remove(), 3600);
+  }
+
   function attachRuleCards(list) {
     if (!list || list.dataset.ruleCardsBound === "1") return;
     list.dataset.ruleCardsBound = "1";
@@ -402,7 +449,7 @@
         q("rulesList").innerHTML = p.rules.map((r) => `
           <li class="rule-card">
             <button class="rule-card-toggle" type="button" aria-expanded="false" aria-label="${plainText(r)}">
-              <span class="rule-card-body">${r}</span>
+              <span class="rule-card-body">${decorateRuleBody(r)}</span>
               <span class="rule-card-arrow" aria-hidden="true"></span>
             </button>
           </li>
@@ -638,8 +685,10 @@
       }
       const doneStars = q("doneModal")?.querySelector(".stars");
       if (doneStars && state.page !== "lobby") doneStars.textContent = renderStars(currentStars());
+      launchCelebration({ count: 40 });
       q("doneModal")?.classList.add("show");
     },
+    launchCelebration,
     setInfo(msg) { q("stageInfo") && (q("stageInfo").textContent = msg); }
   };
 })();

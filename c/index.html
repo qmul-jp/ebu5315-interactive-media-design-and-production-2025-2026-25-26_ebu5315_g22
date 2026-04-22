@@ -91,7 +91,18 @@
         <div class="home-hero-card">
           <div class="home-layout">
             <div class="home-copy">
-              <h1 class="home-title" id="homeTitle">Master Circle Geometry</h1>
+              <div class="home-title-row">
+                <h1 class="home-title" id="homeTitle">
+                  <span id="homeTitleText">Master Circle Geometry</span>
+                </h1>
+                <button class="home-title-audio-btn" id="homeTitleAudioBtn" type="button" aria-label="Play title audio">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 14V10H7L11 6V18L7 14H4Z" />
+                    <path d="M15 9C16.2 10.1 17 11.4 17 12.9C17 14.4 16.2 15.8 15 16.9" />
+                    <path d="M17.7 6.8C19.7 8.4 21 10.5 21 12.9C21 15.3 19.7 17.4 17.7 19" />
+                  </svg>
+                </button>
+              </div>
               <p class="home-subtitle" id="homeSubtitle">
                 Practice by topic and difficulty, review errors, and build confidence for GCSE circle theorems.
               </p>
@@ -99,9 +110,9 @@
               <div class="home-action-stack">
                 <div class="home-actions">
                   <div class="start-quiz-launcher">
-                    <button class="home-primary-btn" id="homeQuizBtn">Start Quiz</button>
+                    <button class="home-primary-btn" id="homeQuizBtn" style="min-width:230px;height:76px;min-height:0;padding:0 34px;background:#24324d;border-color:#24324d;color:#ffffff;">Start Quiz</button>
                   </div>
-                  <button class="home-secondary-btn" id="homeReviewBtn">Review Errors</button>
+                  <button class="home-secondary-btn" id="homeReviewBtn" style="min-width:230px;height:76px;min-height:0;padding:0 34px;">Review Errors</button>
                 </div>
 
               </div>
@@ -161,13 +172,13 @@
           <span class="level-flyout-desc" id="flyoutAdvancedDesc">In-depth exploration of chord theorems and tangent properties. For those ready to go deeper.</span>
           <span class="level-flyout-meta" id="flyoutAdvancedMeta">INTERMEDIARY</span>
         </button>
-        <button class="level-flyout-card flyout-challenge" data-level-entry="Challenge">
-          <span class="level-flyout-icon" aria-hidden="true">
+        <button class="level-flyout-card flyout-challenge" data-level-entry="Challenge" style="background:#24324d;border-color:#24324d;box-shadow:0 24px 46px rgba(36,50,77,0.28);">
+          <span class="level-flyout-icon" aria-hidden="true" style="background:#44516a;">
             <span class="flyout-diamond-icon">◈</span>
           </span>
-          <span class="level-flyout-tag" id="flyoutChallengeTag">Challenge</span>
-          <span class="level-flyout-desc" id="flyoutChallengeDesc">Complex multi-layer geometric proofs and obscure circle theorems. Test your ultimate limits.</span>
-          <span class="level-flyout-meta" id="flyoutChallengeMeta">EXPERT LEVEL</span>
+          <span class="level-flyout-tag" id="flyoutChallengeTag" style="color:#ffffff;">Challenge</span>
+          <span class="level-flyout-desc" id="flyoutChallengeDesc" style="color:rgba(226,232,240,0.78);">Complex multi-layer geometric proofs and obscure circle theorems. Test your ultimate limits.</span>
+          <span class="level-flyout-meta" id="flyoutChallengeMeta" style="color:#ff6b6b;">EXPERT LEVEL</span>
         </button>
       </div>
     </div>

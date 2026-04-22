@@ -595,6 +595,22 @@ body[data-page="potion"] .engine-rules-list .rule-card-body {
   text-align: center;
 }
 
+.rule-accent {
+  color: #3a5795;
+  font-weight: 800;
+}
+
+.rule-formula,
+.rule-formula .rule-accent,
+.rule-formula .formula-frac,
+.rule-formula .formula-frac-top,
+.rule-formula .formula-frac-bottom,
+.rule-formula .formula-term,
+.rule-formula sup {
+  color: #3a5795;
+  font-weight: 800;
+}
+
 body[data-page="tangent"] .engine-rules-list .rule-card-body::after,
 body[data-page="engine"] .engine-rules-list .rule-card-body::after,
 body[data-page="potion"] .engine-rules-list .rule-card-body::after {
@@ -3047,4 +3063,187 @@ body[data-page="potion"] .screen::after {
   body[data-page="lobby"] .lobby-arrow-overlay {
     display: none;
   }
+}
+
+/* Final game button typography overrides */
+body[data-page="tangent"] #verifyBtn,
+body[data-page="tangent"] #finishBtn,
+body[data-page="engine"] #verifyBtn,
+body[data-page="engine"] #finishBtn,
+body[data-page="potion"] #verifyBtn,
+body[data-page="potion"] #finishBtn {
+  font-family: var(--font-display-en) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+}
+
+body.lang-cn[data-page="tangent"] #verifyBtn,
+body.lang-cn[data-page="tangent"] #finishBtn,
+body.lang-cn[data-page="engine"] #verifyBtn,
+body.lang-cn[data-page="engine"] #finishBtn,
+body.lang-cn[data-page="potion"] #verifyBtn,
+body.lang-cn[data-page="potion"] #finishBtn {
+  font-family: var(--font-zh) !important;
+}
+
+body[data-page="tangent"] .progress-head,
+body[data-page="engine"] .progress-head,
+body[data-page="potion"] .progress-head,
+body[data-page="tangent"] #progressLabel,
+body[data-page="tangent"] #progressText,
+body[data-page="engine"] #progressLabel,
+body[data-page="engine"] #progressText,
+body[data-page="potion"] #progressLabel,
+body[data-page="potion"] #progressText {
+  font-family: var(--font-display-en) !important;
+  font-weight: 700 !important;
+}
+
+body.lang-cn[data-page="tangent"] .progress-head,
+body.lang-cn[data-page="engine"] .progress-head,
+body.lang-cn[data-page="potion"] .progress-head,
+body.lang-cn[data-page="tangent"] #progressLabel,
+body.lang-cn[data-page="tangent"] #progressText,
+body.lang-cn[data-page="engine"] #progressLabel,
+body.lang-cn[data-page="engine"] #progressText,
+body.lang-cn[data-page="potion"] #progressLabel,
+body.lang-cn[data-page="potion"] #progressText {
+  font-family: var(--font-zh) !important;
+}
+
+body[data-page="tangent"] #finishBtn,
+body[data-page="engine"] #finishBtn,
+body[data-page="potion"] #finishBtn {
+  background: #3a5795 !important;
+  color: #ffffff !important;
+  border-color: #3a5795 !important;
+}
+
+body[data-page="tangent"] .progress-card,
+body[data-page="engine"] .progress-card,
+body[data-page="potion"] .progress-card {
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96)) !important;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.12) !important;
+}
+
+body[data-page="tangent"] .progress-track,
+body[data-page="engine"] .progress-track,
+body[data-page="potion"] .progress-track {
+  height: 12px !important;
+  border-radius: 999px !important;
+  background: #cbd5e1 !important;
+}
+
+body[data-page="tangent"] .progress-fill,
+body[data-page="engine"] .progress-fill,
+body[data-page="potion"] .progress-fill {
+  background: linear-gradient(90deg, #7dd3fc 0%, #60a5fa 45%, #7dd3fc 100%) !important;
+  background-size: 220% 100% !important;
+  animation: bProgressShimmer 2.4s ease-in-out infinite !important;
+}
+
+body[data-page="engine"] .formula-shelf {
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96)) !important;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.12) !important;
+}
+
+@keyframes bProgressShimmer {
+  0% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.08);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: brightness(1);
+  }
+}
+
+body[data-page="tangent"] .formula-shelf {
+  border: 2px solid #cbd5e1 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96)) !important;
+  box-shadow: 0 12px 24px rgba(20, 35, 55, 0.12) !important;
+}
+
+body[data-page="tangent"] .formula-shelf label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px;
+  font-size: calc(18px * var(--font-scale));
+  color: #334155;
+}
+
+body[data-page="tangent"] .formula-shelf input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  outline: none;
+}
+
+body[data-page="tangent"] .formula-shelf input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+body[data-page="tangent"] .formula-shelf input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: #3a5795;
+  margin-top: -6px;
+  box-shadow: 0 4px 10px rgba(58, 87, 149, 0.22);
+}
+
+body[data-page="tangent"] .formula-shelf input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  border: 0;
+}
+
+body[data-page="tangent"] .formula-shelf input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: #3a5795;
+  box-shadow: 0 4px 10px rgba(58, 87, 149, 0.22);
+}
+
+body[data-page="engine"] .engine-rules-list .rule-card-toggle,
+body[data-page="potion"] .engine-rules-list .rule-card-toggle {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,252,0.96)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    0 16px 24px rgba(45, 64, 48, 0.11),
+    0 4px 10px rgba(220, 224, 216, 0.42),
+    0 -12px 18px rgba(26, 36, 29, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62) !important;
+  outline: 1px solid rgba(228, 233, 241, 0.9) !important;
+}
+
+body[data-page="engine"] .rules-card,
+body[data-page="potion"] .rules-card,
+body[data-page="engine"] .rules-card h3,
+body[data-page="potion"] .rules-card h3,
+body[data-page="engine"] .rules-card ul.engine-rules-list,
+body[data-page="potion"] .rules-card ul.engine-rules-list {
+  background: transparent !important;
 }
