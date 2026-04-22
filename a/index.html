@@ -174,7 +174,7 @@
             left: 0;
             width: 100%;
             height: auto;
-            background: #F0F0FA;
+            background: transparent;
             z-index: 1;
             overflow: hidden;
         }
@@ -190,38 +190,36 @@
             -webkit-backdrop-filter: blur(12px);
         }
         .geometric-bg {
-            background-image: radial-gradient(circle at 20% 30%, #e7e7f3 0%, transparent 50%),
-                              radial-gradient(circle at 80% 70%, #9cb8fd33 0%, transparent 50%);
+            background-image: none;
         }
         #quiz-section {
             isolation: isolate;
-            background: linear-gradient(180deg, #e6ebf6 0%, #e2e8f4 100%);
+            background: transparent;
         }
         #quiz-section::before {
-            content: "";
+            content: none;
             position: absolute;
             left: 0;
             right: 0;
             top: 8%;
             bottom: 10%;
             border-radius: 0;
-            background: linear-gradient(180deg, rgba(220, 229, 243, 0.78), rgba(212, 223, 240, 0.68));
-            box-shadow:
-              0 22px 48px rgba(58, 87, 149, 0.1);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
             z-index: 0;
         }
         #quiz-section::after {
-            content: "";
+            content: none;
             position: absolute;
             left: 8%;
             top: 26%;
             width: 24rem;
             height: 18rem;
             border-radius: 999px;
-            background: radial-gradient(circle, rgba(156, 184, 253, 0.38) 0%, rgba(186, 205, 241, 0.24) 42%, rgba(226, 232, 244, 0) 74%);
-            filter: blur(30px);
+            background: none;
+            filter: none;
             z-index: 0;
         }
         .quiz-warm-glow {
@@ -231,8 +229,8 @@
             width: 18rem;
             height: 12rem;
             border-radius: 999px;
-            background: radial-gradient(circle, rgba(246, 216, 132, 0.34) 0%, rgba(244, 223, 164, 0.22) 42%, rgba(226, 232, 244, 0) 76%);
-            filter: blur(34px);
+            background: none;
+            filter: none;
             pointer-events: none;
             z-index: 0;
         }
@@ -269,9 +267,81 @@
             visibility: visible !important;
             opacity: 1 !important;
         }
+    </style>
+    <style>
+        .home-stage-shell .theorem-panel,
+        .home-stage-shell #game-overlay,
+        .home-stage-shell #quiz-section {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        .home-stage-shell .theorem-panel::before,
+        .home-stage-shell .theorem-panel::after,
+        .home-stage-shell .theorem-panel .panel-ambient-glow,
+        .home-stage-shell .theorem-panel .panel-ambient-glow::before,
+        .home-stage-shell .theorem-panel .panel-ambient-glow::after,
+        .home-stage-shell #grid .grid-ambient-glow,
+        .home-stage-shell #grid .grid-ambient-glow::before,
+        .home-stage-shell #grid .grid-ambient-glow::after,
+        .home-stage-shell #grid .grid-glow-bottom-left,
+        .home-stage-shell #grid .grid-glow-bottom-right,
+        .home-stage-shell #game-overlay::before,
+        .home-stage-shell #game-overlay::after,
+        .home-stage-shell #quiz-section::before,
+        .home-stage-shell #quiz-section::after {
+            content: none !important;
+            display: none !important;
+            background: none !important;
+            box-shadow: none !important;
+            border: 0 !important;
+            filter: none !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .home-stage-shell #game-overlay,
+        .home-stage-shell #quiz-section,
+        .home-stage-shell .game-content {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .home-stage-shell .geometric-bg {
+            background: transparent !important;
+            background-image: none !important;
+            opacity: 1 !important;
+        }
+
+        .home-stage-shell .quiz-warm-glow,
+        .home-stage-shell .quiz-dot-overlay {
+            background: none !important;
+            background-image: none !important;
+            filter: none !important;
+            opacity: 0 !important;
+        }
+
+        .home-stage-shell .theorem-panel,
+        .home-stage-shell #grid,
+        .home-stage-shell .ad,
+        .home-stage-shell .game-content,
+        .home-stage-shell .quiz-centered-content {
+            position: relative;
+            z-index: 2 !important;
+        }
+
+        .home-stage-shell .js-game-image,
+        .home-stage-shell .js-game-content {
+            opacity: 1 !important;
+            position: relative;
+            z-index: 3 !important;
+        }
     </style></head>
 
-<body data-hide-chat-on-loading="true">
+<body class="unified-head-a" data-hide-chat-on-loading="true">
 
 	<div id="loading-overlay">
 	  <div class="loading-content">
@@ -284,19 +354,19 @@
 	  </div>
 	</div>
 
-<div class="header">
-  <div class="logo">
+<header class="header topbar">
+  <a class="logo brand brand-link" href="index.html" aria-label="GeomCircle GCSE home">
     <img src="logo透明.png" alt="" class="header-logo">
     <span>GeomCircle GCSE</span>
+  </a>
+
+  <div class="top-text breadcrumb homepage-tagline">
+    <span>Interactive theorems and quizzes designed for GCSE success.</span>
   </div>
 
-  <div class="top-text">
-    Interactive theorems and quizzes designed for GCSE success.
-  </div>
-
-  <div class="settings-container">
-    <button class="settings-icon" onclick="toggleSettingsMenu()" aria-label="Settings">⚙️</button>
-    <button class="avatar-icon" aria-label="User profile"><span class="material-symbols-outlined">person</span></button>
+  <div class="settings-container top-actions">
+    <button class="settings-icon icon-btn" id="settingsToggle" type="button" onclick="toggleSettingsMenu()" aria-label="Settings">⚙️</button>
+    <button class="avatar-icon profile-icon" type="button" aria-label="User profile"></button>
     <div class="settings-dropdown" id="settingsDropdown">
       <div class="settings-item" onclick="toggleLanguage()">
         <span class="settings-icon">🌐</span>
@@ -320,7 +390,7 @@
       </div>
     </div>
   </div>
-</div>
+</header>
 
 <div class="hero">
 
@@ -340,6 +410,9 @@
 
 </div>
 
+<div class="home-stage-shell">
+<div class="home-stage-ambient" aria-hidden="true"></div>
+
 <section class="theorem-panel">
 <div class="panel-ambient-glow"></div>
 <div class="ad">
@@ -355,8 +428,8 @@
     <!-- Game content extracted from provided code -->
     <div class="relative w-full overflow-hidden py-16 md:py-24 geometric-bg">
       <!-- Decorative Background Shapes -->
-      <div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary-container opacity-20 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-container opacity-10 rounded-full blur-[100px]"></div>
+      <div class="absolute -top-12 -right-12 w-64 h-64 bg-secondary-container opacity-20 rounded-full blur-3xl game-ambient-blob"></div>
+      <div class="absolute bottom-0 left-0 w-96 h-96 bg-primary-container opacity-10 rounded-full blur-[100px] game-ambient-blob"></div>
       <div class="max-w-7xl mx-auto px-6 relative">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <!-- Mascot (Left column on desktop) -->
@@ -479,6 +552,8 @@
 <!-- Subtle Grid Background Overlay -->
 <div class="absolute inset-0 pointer-events-none opacity-20 quiz-dot-overlay" style="background-image: radial-gradient(#3A5795 0.5px, transparent 0.5px); background-size: 20px 20px;"></div>
 </section>
+
+</div>
 
 <div class="footer">
   <p>If you have any questions, feel free to <button class="contact-btn inline-contact"><span class="contact-icon">✉️</span> Contact us</button></p>
@@ -964,6 +1039,12 @@ let deviceMode = unifiedMode === "1" ? "night" : (unifiedMode === "2" ? "eye-car
 let voiceMode = true; // true for on, false for off
 let fontSize = localStorage.getItem('fontSize') || (unifiedFontPercent >= 130 ? "xlarge" : (unifiedFontPercent >= 110 ? "large" : (unifiedFontPercent <= 95 && unifiedFontPercent > 0 ? "small" : "medium"))); // "small", "medium", "large", "xlarge"
 
+function syncLanguageTypography() {
+  if (!document.body) return;
+  document.body.classList.toggle("lang-cn", currentLang === "CN");
+  document.body.classList.toggle("lang-en", currentLang !== "CN");
+}
+
 // Game and quiz text translations
 const gameQuizTexts = {
   // Game section
@@ -1370,6 +1451,7 @@ function setupCardHoverListeners() {
 
 function toggleLanguage() {
   currentLang = currentLang === "EN" ? "CN" : "EN";
+  syncLanguageTypography();
   // Update language value display
   const languageValueEl = document.getElementById("languageValue");
   languageValueEl.textContent = currentLang === "EN" ? "English" : "中文";
@@ -1784,6 +1866,7 @@ function setupGameAnimations() {
 
 // Initialize progress animations and damped scroll effect when page loads
 window.addEventListener('load', function() {
+  syncLanguageTypography();
   setupProgressAnimations();
   setupGameAnimations();
 

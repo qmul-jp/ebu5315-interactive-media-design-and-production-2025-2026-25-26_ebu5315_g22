@@ -30,6 +30,7 @@ body.unified-head-a .header,
 body.unified-head-b .topbar,
 body.unified-head-c .topbar,
 body.unified-head-c .error-topbar {
+  font-family: var(--font-body-en, "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif);
   min-height: 82px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -55,6 +56,7 @@ body.unified-head-c .error-topbar {
 body.unified-head-a .logo,
 body.unified-head-b .brand,
 body.unified-head-c .brand {
+  font-family: var(--font-body-en, "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -90,6 +92,7 @@ body.unified-head-c .brand-logo-image {
 body.unified-head-a .top-text,
 body.unified-head-b .breadcrumb,
 body.unified-head-c .page-top-breadcrumb {
+  font-family: var(--font-body-en, "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif);
   margin: 0;
   min-width: 0;
   display: flex;
@@ -140,6 +143,7 @@ body.unified-head-b .icon-btn,
 body.unified-head-b .profile-icon,
 body.unified-head-c .settings-btn,
 body.unified-head-c .profile-icon {
+  font-family: var(--font-body-en, "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif);
   width: 46px;
   height: 46px;
   border-radius: 14px !important;
@@ -156,6 +160,15 @@ body.unified-head-c .profile-icon {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.lang-cn.unified-head-a .logo,
+body.lang-cn.unified-head-a .top-text,
+body.lang-cn.unified-head-b .brand,
+body.lang-cn.unified-head-b .breadcrumb,
+body.lang-cn.unified-head-c .brand,
+body.lang-cn.unified-head-c .page-top-breadcrumb {
+  font-family: var(--font-zh, "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif);
 }
 
 body.unified-head-a .settings-icon:hover,

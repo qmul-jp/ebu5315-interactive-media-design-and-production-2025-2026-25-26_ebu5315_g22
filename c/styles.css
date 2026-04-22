@@ -19,14 +19,65 @@
   --shadow: 0 12px 28px rgba(30, 41, 59, 0.08);
   --shadow-hover: 0 18px 36px rgba(30, 41, 59, 0.14);
   --font-scale: 1;
+  --font-display-en: Georgia, "Times New Roman", serif;
+  --font-body-en: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-zh: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
 }
 
 
 body {
   margin: 0;
   background: var(--page-bg);
-  font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+  font-family: var(--font-body-en);
   color: var(--text);
+}
+
+body.lang-cn {
+  font-family: var(--font-zh);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.home-title,
+.topic-page-title,
+.level-title,
+.retry-page-title,
+.error-title-center,
+.accordion-panel-title,
+.complete-title {
+  font-family: var(--font-display-en);
+}
+
+body.lang-cn h1,
+body.lang-cn h2,
+body.lang-cn h3,
+body.lang-cn h4,
+body.lang-cn h5,
+body.lang-cn h6,
+body.lang-cn .home-title,
+body.lang-cn .topic-page-title,
+body.lang-cn .level-title,
+body.lang-cn .retry-page-title,
+body.lang-cn .error-title-center,
+body.lang-cn .accordion-panel-title,
+body.lang-cn .complete-title {
+  font-family: var(--font-zh);
+}
+
+.brand-text,
+.breadcrumb,
+.page-top-breadcrumb {
+  font-family: var(--font-body-en);
+}
+
+body.lang-cn .brand-text,
+body.lang-cn .breadcrumb,
+body.lang-cn .page-top-breadcrumb {
+  font-family: var(--font-zh);
 }
  body.dark-mode {
   --primary: #e5edf8;
@@ -3791,6 +3842,16 @@ body.dark-mode .mastered-pill {
   letter-spacing: -0.03em;
   font-weight: 800;
   text-align: left;
+}
+
+#quizEntryPage #homeTitle,
+#homeTitle.home-title {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(52px, 5.4vw, 96px) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 800 !important;
+  color: #3a5795 !important;
 }
 
 .home-subtitle {

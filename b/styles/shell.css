@@ -1,5 +1,8 @@
 :root {
   --font-scale: 1;
+  --font-display-en: Georgia, "Times New Roman", serif;
+  --font-body-en: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-zh: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
   --bg: #f8fafc;
   --panel: #ffffff;
   --line: #cfd3d8;
@@ -61,10 +64,58 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--font-body-en);
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
+}
+
+body.lang-cn {
+  font-family: var(--font-zh);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.lobby-card h3,
+.rules-card h3,
+#rulesTitle,
+#doneTitle,
+#introTitle {
+  font-family: var(--font-display-en);
+}
+
+body.lang-cn h1,
+body.lang-cn h2,
+body.lang-cn h3,
+body.lang-cn h4,
+body.lang-cn h5,
+body.lang-cn h6,
+body.lang-cn .lobby-card h3,
+body.lang-cn .rules-card h3,
+body.lang-cn #rulesTitle,
+body.lang-cn #doneTitle,
+body.lang-cn #introTitle {
+  font-family: var(--font-zh);
+}
+
+.brand,
+.breadcrumb,
+#siteTitle,
+#crumbGame,
+#crumbPage {
+  font-family: var(--font-body-en);
+}
+
+body.lang-cn .brand,
+body.lang-cn .breadcrumb,
+body.lang-cn #siteTitle,
+body.lang-cn #crumbGame,
+body.lang-cn #crumbPage {
+  font-family: var(--font-zh);
 }
 
 body[data-mode="1"] {

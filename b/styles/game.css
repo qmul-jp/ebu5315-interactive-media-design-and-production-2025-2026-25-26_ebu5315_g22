@@ -66,6 +66,7 @@ body[data-mode="1"] .progress-head {
 }
 
 .speech {
+  font-family: var(--font-body-en);
   border: 1px solid var(--speech-border);
   margin: 9.4rem 0 0 2.8rem;
   width: min(calc(100% - 1.5rem), 21.5rem);
@@ -229,6 +230,7 @@ body[data-page="engine"] .center-stage {
 }
 
 .lobby-card h3 {
+  font-family: var(--font-display-en);
   margin: 0;
   font-size: 30px;
   line-height: 1.05;
@@ -251,6 +253,7 @@ body[data-page="engine"] .center-stage {
 }
 
 .lobby-card p {
+  font-family: var(--font-body-en);
   margin: 0;
   font-size: 16px;
   color: var(--text);
@@ -388,18 +391,28 @@ body[data-page="potion"] .speech {
 }
 
 .rules-card h3 {
+  font-family: var(--font-display-en);
   margin: 0 0 12px;
   text-align: center;
   font-size: calc(42px * var(--font-scale));
 }
 
 .rules-card ul {
+  font-family: var(--font-body-en);
   margin: 0;
   padding-left: 20px;
   display: grid;
   gap: 8px;
   font-size: calc(16px * var(--font-scale));
   line-height: 1.3;
+}
+
+body.lang-cn .speech,
+body.lang-cn .lobby-card h3,
+body.lang-cn .lobby-card p,
+body.lang-cn .rules-card h3,
+body.lang-cn .rules-card ul {
+  font-family: var(--font-zh);
 }
 
 body[data-page="tangent"] .right-panel,
@@ -1948,6 +1961,24 @@ body[data-page="lobby"] .lobby-card-shell {
   grid-template-columns: 248px minmax(0, 1fr);
   align-items: center;
   gap: 24px;
+}
+
+body[data-page="lobby"] .lobby-card-topline {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin: -20px 4px 6px auto;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(52px, 5.4vw, 96px) !important;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: #3a5795;
+  text-align: right;
+  white-space: normal;
+}
+
+body.lang-cn[data-page="lobby"] .lobby-card-topline {
+  font-family: Georgia, "Times New Roman", serif !important;
 }
 
 body[data-page="lobby"] .lobby-orbit-card {

@@ -68,6 +68,12 @@
     document.documentElement.style.setProperty("--font-scale", String(scale));
   }
 
+  function syncLanguageTypography() {
+    document.body.classList.toggle("lang-cn", state.lang === "zh");
+    document.body.classList.toggle("lang-en", state.lang !== "zh");
+    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  }
+
   function clampStars(value) {
     return Math.max(0, Math.min(5, Number(value) || 0));
   }
@@ -432,9 +438,11 @@
       const done = localStorage.getItem(doneKey(c.id)) === "1";
       const stars = getStoredStars(c.id);
       const title = /[\u4e00-\u9fff]/.test(c.title) ? c.title.replace(/\\n/g, "") : c.title.replace(/\\n/g, " ");
+      const playHeading = c.id === "potion" ? `<div class="lobby-card-topline">Let's<br>play game!</div>` : "";
       return `
       <article class="lobby-card" data-href="${hrefMap[c.id]}" data-card-index="${index}">
         <div class="lobby-card-shell">
+          ${playHeading}
           <div class="lobby-orbit-card">
             <div class="lobby-orbit-halo"></div>
             <div class="stars ${done ? "done" : "pending"}">${stars == null ? "☆☆☆☆☆" : renderStars(stars)}</div>
@@ -549,6 +557,7 @@
     q("toggleLang")?.addEventListener("click", () => {
       state.lang = state.lang === "en" ? "zh" : "en";
       localStorage.setItem(storage.lang, state.lang);
+      syncLanguageTypography();
       renderShell();
       renderCommonPage();
       renderLobby();
@@ -593,6 +602,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     applyFontSize();
+    syncLanguageTypography();
     document.body.dataset.mode = String(state.mode);
     renderShell();
     renderCommonPage();

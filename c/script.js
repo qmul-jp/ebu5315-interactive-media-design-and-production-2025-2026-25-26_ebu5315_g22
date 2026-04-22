@@ -993,6 +993,13 @@ let questions = [];
 let currentQuestionIndex = 0;
 const LEVEL_ORDER = ["Basic", "Advanced", "Challenge"];
 
+function syncLanguageTypography() {
+  if (!document.body) return;
+  document.body.classList.toggle("lang-cn", currentLang === "zh");
+  document.body.classList.toggle("lang-en", currentLang !== "zh");
+  document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+}
+
 function getRotatedLevelOrder(startLevel) {
   const startIndex = LEVEL_ORDER.indexOf(startLevel);
   if (startIndex === -1) return [...LEVEL_ORDER];
@@ -1277,6 +1284,7 @@ function setFigureImage(topicKey, imgEl, fallbackEl) {
 }
 
 function init() {
+  syncLanguageTypography();
   loadQuizProgress();
   bindEvents();
   setFontScale(100);
@@ -1546,6 +1554,7 @@ function triggerPageTextFade(pageName) {
 }
 function toggleLanguage() {
   currentLang = currentLang === "en" ? "zh" : "en";
+  syncLanguageTypography();
   renderStaticTexts();
   renderTopicCards();
   if (quizPage.classList.contains("active")) renderQuestion();

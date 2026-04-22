@@ -6,6 +6,19 @@
 
   const roots = [];
 
+  const aHomeStage = document.querySelector(".home-stage-shell");
+  if (aHomeStage) {
+    roots.push({
+      element: aHomeStage,
+      blobs: [
+        { key: "a", x: 14, y: 16, vx: 3.2, vy: 2.6 },
+        { key: "b", x: 82, y: 18, vx: -2.9, vy: 2.2 },
+        { key: "c", x: 22, y: 78, vx: 2.5, vy: -2.1 },
+        { key: "d", x: 76, y: 74, vx: -2.7, vy: -2.4 }
+      ]
+    });
+  }
+
   const aGameArea = document.querySelector("#game-overlay");
   if (aGameArea) {
     roots.push({
