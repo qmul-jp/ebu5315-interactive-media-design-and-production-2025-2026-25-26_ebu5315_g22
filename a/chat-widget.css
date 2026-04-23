@@ -359,3 +359,17 @@ body.dark-mode .chat-clear {
     max-height: 78vh;
   }
 }
+
+@media (max-width: 520px) {
+  .chat-widget {
+    right: 8px;
+    bottom: 8px;
+    width: min(94vw, 320px);
+  }
+
+  .chatbox {
+    width: min(94vw, 320px);
+    height: min(72vh, 540px);
+    max-height: min(72vh, 540px);
+  }
+}

@@ -1924,11 +1924,13 @@ function openLevelMenu(level) {
 
 function showLevelFlyout() {
   if (!levelFlyoutOverlay || !levelFlyout) return;
+  document.body.classList.add("level-flyout-open");
   levelFlyoutOverlay.classList.remove("hidden");
   levelFlyout.classList.remove("hidden");
 }
 
 function hideLevelFlyout() {
+  document.body.classList.remove("level-flyout-open");
   if (levelFlyoutOverlay) levelFlyoutOverlay.classList.add("hidden");
   if (levelFlyout) levelFlyout.classList.add("hidden");
 }

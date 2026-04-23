@@ -3493,3 +3493,190 @@ body[data-page="potion"] .rules-card ul.engine-rules-list {
     font-size: 22px;
   }
 }
+
+@media (max-width: 768px) {
+  body[data-page="tangent"] .left-panel .left-panel-controls,
+  body[data-page="engine"] .left-panel .left-panel-controls,
+  body[data-page="potion"] .left-panel .left-panel-controls {
+    margin-left: 0;
+    width: 100%;
+    gap: 12px;
+  }
+
+  body[data-page="tangent"] .speech,
+  body[data-page="engine"] .speech,
+  body[data-page="potion"] .speech {
+    margin: 0;
+  }
+
+  body[data-page="tangent"] .game-box {
+    min-height: min(96vw, 520px);
+  }
+
+  #lockHoleStage {
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+
+  body[data-page="engine"] .game-box {
+    min-height: clamp(540px, 110vw, 760px);
+  }
+
+  .engine-board {
+    width: min(100%, 92vw);
+  }
+
+  body[data-page="potion"] .game-box {
+    min-height: 980px;
+  }
+
+  body[data-page="potion"] .potion-formula-shelf {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 360px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  body[data-page="potion"] .potion-drop-wrap {
+    width: min(82vw, 360px);
+    height: min(96vw, 460px);
+    bottom: 84px;
+  }
+
+  body[data-page="potion"] .formula-chip {
+    width: min(var(--bubble-size, 118px), 26vw);
+    min-height: min(var(--bubble-size, 118px), 26vw);
+    padding: 16px 12px;
+  }
+
+  body[data-page="potion"] .formula-chip-label {
+    max-width: 72px;
+    font-size: calc(13px * var(--font-scale));
+  }
+
+  .rules-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  body[data-page="tangent"] #ctrlStep1,
+  body[data-page="tangent"] #ctrlStep2,
+  body[data-page="tangent"] #ctrlStep3,
+  body[data-page="engine"] #ctrl1,
+  body[data-page="engine"] #ctrl2,
+  body[data-page="engine"] #ctrl3,
+  body[data-page="engine"] #ctrl4,
+  body[data-page="engine"] #ctrl5,
+  body[data-page="engine"] #ctrl6 {
+    width: calc(100vw - 28px);
+    max-width: 100%;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  body[data-page="potion"] .potion-drop-wrap {
+    width: min(86vw, 320px);
+    height: min(108vw, 410px);
+    bottom: 78px;
+  }
+
+  body[data-page="potion"] .potion-formula-shelf {
+    height: 300px;
+  }
+
+  body[data-page="potion"] .formula-chip {
+    width: min(var(--bubble-size, 118px), 29vw);
+    min-height: min(var(--bubble-size, 118px), 29vw);
+    padding: 14px 10px;
+  }
+
+  body[data-page="potion"] .formula-chip-label {
+    max-width: 64px;
+    font-size: calc(12px * var(--font-scale));
+  }
+
+  body[data-page="potion"] .center-controls {
+    left: 12px;
+    right: 12px;
+  }
+}
+
+body[data-page="lobby"] .lobby-card-shell {
+  align-items: start !important;
+  grid-template-columns: 286px minmax(0, 1fr) !important;
+  gap: 28px !important;
+}
+
+body[data-page="lobby"] .lobby-card-copy {
+  max-width: none !important;
+  width: 100% !important;
+  min-width: 0;
+  padding: 18px 12px 0 4px !important;
+  align-self: start;
+  position: relative;
+  z-index: 6;
+}
+
+body[data-page="lobby"] .lobby-card h3 {
+  display: block;
+  padding-top: 10px;
+  margin-right: 8px;
+  line-height: 1.12 !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  white-space: normal !important;
+}
+
+body[data-page="lobby"] .lobby-card p {
+  position: relative;
+  z-index: 6;
+}
+
+body[data-page="lobby"] .lobby-orbit-card {
+  z-index: 1;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="lobby"] .lobby-card-copy {
+    width: 100%;
+    padding: 12px 6px 0 4px !important;
+  }
+
+  body[data-page="lobby"] .lobby-card h3 {
+    padding-top: 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="lobby"] .lobby-card-shell {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    justify-items: center !important;
+  }
+
+  body[data-page="lobby"] .lobby-orbit-card {
+    width: min(58vw, 210px) !important;
+    height: min(58vw, 210px) !important;
+  }
+
+  body[data-page="lobby"] .lobby-card-copy {
+    width: 100% !important;
+    max-width: min(100%, 420px) !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  body[data-page="lobby"] .lobby-card h3 {
+    padding-top: 0;
+    margin-right: 0;
+    text-align: center !important;
+  }
+
+  body[data-page="lobby"] .lobby-card p {
+    text-align: center !important;
+  }
+}

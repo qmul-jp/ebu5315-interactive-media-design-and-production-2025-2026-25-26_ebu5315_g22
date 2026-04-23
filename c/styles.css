@@ -4362,6 +4362,11 @@ body.dark-mode .mastered-pill {
   background: rgba(234, 240, 250, 0.28);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .level-flyout-card {
@@ -4519,6 +4524,10 @@ body.dark-mode .flyout-advanced .level-flyout-icon {
   background: rgba(30, 41, 59, 0.86);
 }
 
+body.level-flyout-open {
+  overflow: hidden;
+}
+
 @media (max-width: 1180px) {
   .home-layout {
     grid-template-columns: 1fr;
@@ -4648,6 +4657,9 @@ body.dark-mode .flyout-advanced .level-flyout-icon {
     padding: 18px 16px;
     align-items: flex-start;
     justify-content: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
   }
 
   .level-flyout-card {
@@ -5220,5 +5232,162 @@ body.dark-mode .error-explain-modal {
   .complete-main {
     padding-left: 10px;
     padding-right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-panel {
+    width: min(92vw, 340px);
+    max-width: calc(100vw - 24px);
+  }
+
+  #quizEntryPage .home-title-row {
+    flex-wrap: wrap;
+    gap: 12px !important;
+  }
+
+  .level-flyout-overlay {
+    padding: 14px 12px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .level-flyout {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .level-flyout-card {
+    min-height: 0;
+    padding: 22px 16px 20px;
+    border-radius: 24px;
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal,
+  .correct-modal,
+  .wrong-modal,
+  .retry-result-modal,
+  .notice-modal,
+  .error-explain-modal,
+  .danger-confirm-modal {
+    width: min(100%, 560px);
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .settings-panel {
+    width: calc(100vw - 16px);
+  }
+
+  #quizEntryPage .home-title-row {
+    justify-content: center !important;
+  }
+
+  .level-flyout-card {
+    padding-left: 14px;
+    padding-right: 14px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  #topicPage .accordion-stage {
+    padding: 12px 10px 16px !important;
+    gap: 10px !important;
+  }
+
+  #topicPage .accordion-rail {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  #topicPage .accordion-panel,
+  #topicPage .accordion-panel:hover,
+  #topicPage .accordion-panel.is-active {
+    min-height: 88px !important;
+    flex: 0 0 auto !important;
+    transform: none !important;
+  }
+
+  #topicPage .accordion-panel::before {
+    inset: 0 !important;
+    border-radius: 18px !important;
+  }
+
+  #topicPage .accordion-panel::after {
+    inset: 6px !important;
+    border-radius: 16px !important;
+  }
+
+  #topicPage .accordion-panel-content {
+    inset: 6px !important;
+    padding: 10px 44px 10px 12px !important;
+    border-radius: 16px !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    overflow: hidden !important;
+  }
+
+  #topicPage .accordion-panel-overlay {
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(15,23,42,0.04) 56%, rgba(15,23,42,0.18) 100%) !important;
+  }
+
+  #topicPage .accordion-panel-number {
+    top: 10px !important;
+    right: 12px !important;
+    font-size: calc(11px * var(--font-scale)) !important;
+  }
+
+  #topicPage .accordion-panel-title {
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: calc(14px * var(--font-scale)) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    opacity: 1 !important;
+    transform: none !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+
+  #topicPage .accordion-knowledge {
+    margin-top: 6px !important;
+    padding: 0 2px !important;
+    font-size: calc(16px * var(--font-scale)) !important;
+    line-height: 1.3 !important;
+    text-transform: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  #topicPage .accordion-panel,
+  #topicPage .accordion-panel:hover,
+  #topicPage .accordion-panel.is-active {
+    min-height: 82px !important;
+  }
+
+  #topicPage .accordion-panel-content {
+    padding: 8px 40px 8px 10px !important;
+  }
+
+  #topicPage .accordion-panel-title {
+    font-size: calc(13px * var(--font-scale)) !important;
   }
 }
