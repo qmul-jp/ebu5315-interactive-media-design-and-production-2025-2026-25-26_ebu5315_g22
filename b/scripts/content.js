@@ -14,10 +14,38 @@ window.GAME_CONTENT = {
         voiceOff: "Off",
         contactTitle: "Contact Team",
         contactSend: "Send",
-        ask: "?"
+        ask: "?",
+        auth: {
+          title: "Create Your Account",
+          subtitle: "Register or log in to save your progress.",
+          username: "Username",
+          usernamePlaceholder: "Enter your username",
+          phone: "Phone",
+          country: "Country",
+          code: "Verification Code",
+          codePlaceholder: "Enter the code",
+          getCode: "Get Code",
+          password: "Password",
+          passwordPlaceholder: "Enter your password",
+          usePassword: "Use password login",
+          useCode: "Use verification code",
+          register: "Register",
+          login: "Log In",
+          agreePrefix: "I have read and agree to the ",
+          privacyLink: "Privacy Policy",
+          agreeSuffix: ".",
+          privacyTitle: "Privacy Policy",
+          privacyBody: "We only use your registration details to verify your account, support sign-in, and protect your learning progress. Your information will not be shared outside the teaching service without permission.",
+          countries: [
+            { value: "+86", label: "China +86" },
+            { value: "+44", label: "UK +44" },
+            { value: "+1", label: "USA +1" }
+          ]
+        }
       },
       lobby: {
         speech: "Hi! I am Circle, your little circle monster guide. Choose a game card in the center and I will guide you.",
+        speechNext: "Quick, click a circle to start the game!",
         cards: [
           { id: "tangent", title: "Tangent\nLock", stars: "★★★★★", desc: "Unlock the gate by tangent logic.", cta: "Start" },
           { id: "engine", title: "Circle\nEngine", stars: "★★★★★", desc: "Repair gears by circle theorems.", cta: "Start" },
@@ -153,10 +181,38 @@ window.GAME_CONTENT = {
         voiceOff: "关",
         contactTitle: "联系团队",
         contactSend: "发送",
-        ask: "?"
+        ask: "?",
+        auth: {
+          title: "创建你的账号",
+          subtitle: "注册或登录后可保存你的游戏进度。",
+          username: "用户名",
+          usernamePlaceholder: "请输入用户名",
+          phone: "电话",
+          country: "国家/地区",
+          code: "验证码",
+          codePlaceholder: "请输入验证码",
+          getCode: "获取验证码",
+          password: "密码",
+          passwordPlaceholder: "请输入密码",
+          usePassword: "切换为密码登录",
+          useCode: "切换为验证码登录",
+          register: "注册",
+          login: "登录",
+          agreePrefix: "我已阅读并同意",
+          privacyLink: "《隐私条款》",
+          agreeSuffix: "",
+          privacyTitle: "隐私条款",
+          privacyBody: "我们仅会使用你的注册信息进行账号验证、登录支持与学习进度保护，未经允许不会将信息分享至教学服务范围之外。",
+          countries: [
+            { value: "+86", label: "中国 +86" },
+            { value: "+44", label: "英国 +44" },
+            { value: "+1", label: "美国 +1" }
+          ]
+        }
       },
       lobby: {
         speech: "嗨！我是小怪兽 Circle。点击中间任意游戏卡片，我会马上带你开始。",
+        speechNext: "快快点击圆圈开始游戏吧！",
         cards: [
           { id: "tangent", title: "切线\n之锁", stars: "★★★★★", desc: "用切线逻辑解开圆门锁。", cta: "进入" },
           { id: "engine", title: "圆形\n引擎", stars: "★★★★★", desc: "用圆的定理修复齿轮。", cta: "进入" },

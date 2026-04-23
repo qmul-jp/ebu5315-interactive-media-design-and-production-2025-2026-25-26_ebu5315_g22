@@ -406,7 +406,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 0.7rem;
-            width: min(92vw, 1200px);
+            width: min(96vw, 1360px);
             margin: 0 auto;
             align-items: stretch;
         }
@@ -428,10 +428,11 @@
         .usp-summary {
             margin: 0;
             color: rgba(35, 54, 95, 0.82);
-            font-family: "Lexend", sans-serif;
-            font-size: 0.72rem;
-            line-height: 1.38;
-            max-width: 50rem;
+            font-family: var(--font-body-en);
+            font-size: clamp(0.84rem, 0.78rem + 0.14vw, 0.96rem);
+            line-height: 1.46;
+            font-weight: 700;
+            max-width: 52rem;
         }
         .usp-proof-list {
             display: flex;
@@ -441,15 +442,15 @@
         .usp-proof-chip {
             display: inline-flex;
             align-items: center;
-            min-height: 1.5rem;
-            padding: 0.28rem 0.55rem;
+            min-height: 1.6rem;
+            padding: 0.3rem 0.62rem;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.74);
             border: 1px solid rgba(58, 87, 149, 0.1);
             color: #29406f;
-            font-family: "Lexend", sans-serif;
-            font-size: 0.66rem;
-            font-weight: 600;
+            font-family: var(--font-body-en);
+            font-size: clamp(0.74rem, 0.7rem + 0.08vw, 0.82rem);
+            font-weight: 800;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
             white-space: nowrap;
         }
@@ -457,11 +458,12 @@
             display: inline-flex;
             align-items: center;
             width: fit-content;
-            padding: 0.18rem 0.46rem;
+            padding: 0.2rem 0.48rem;
             border-radius: 999px;
             background: rgba(58, 87, 149, 0.12);
             color: #3A5795;
-            font-size: 0.58rem;
+            font-family: var(--font-display-en);
+            font-size: clamp(0.66rem, 0.62rem + 0.05vw, 0.74rem);
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -469,11 +471,11 @@
         .premium-ad-title {
             margin: 0;
             color: #23365f;
-            font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(0.78rem, 1.25vw, 1rem);
-            line-height: 1.14;
-            font-weight: 700;
-            max-width: 42rem;
+            font-family: var(--font-display-en);
+            font-size: clamp(0.96rem, 0.9rem + 0.22vw, 1.14rem);
+            line-height: 1.18;
+            font-weight: 800;
+            max-width: 46rem;
         }
         .premium-ad-button {
             flex: 0 0 auto;
@@ -481,18 +483,25 @@
             align-items: center;
             justify-content: center;
             gap: 0.55rem;
-            min-height: 1.9rem;
+            min-height: 2rem;
             margin-left: 0.2rem;
-            padding: 0.42rem 0.72rem;
+            padding: 0.42rem 0.78rem;
             border: none;
             border-radius: 999px;
             background: linear-gradient(135deg, #3A5795 0%, #5678c5 100%);
             color: #fff;
-            font-family: "Lexend", sans-serif;
-            font-size: 0.74rem;
-            font-weight: 700;
+            font-family: var(--font-display-en);
+            font-size: clamp(0.82rem, 0.78rem + 0.08vw, 0.9rem);
+            font-weight: 800;
             box-shadow: 0 16px 30px rgba(58, 87, 149, 0.24);
             transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        body.lang-cn .premium-ad-badge,
+        body.lang-cn .premium-ad-title,
+        body.lang-cn .premium-ad-button,
+        body.lang-cn .usp-summary,
+        body.lang-cn .usp-proof-chip {
+            font-family: var(--font-zh);
         }
         .premium-ad-button:hover {
             transform: translateY(-2px);

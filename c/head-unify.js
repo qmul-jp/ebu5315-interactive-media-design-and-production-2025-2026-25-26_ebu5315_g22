@@ -176,6 +176,249 @@
     return clone;
   }
 
+  function authLang() {
+    if (document.body.classList.contains('lang-cn')) return 'zh';
+    return localStorage.getItem(storage.lang) === 'zh' ? 'zh' : 'en';
+  }
+
+  function authCopy() {
+    var lang = authLang();
+    return lang === 'zh'
+      ? {
+          title: '创建你的账号',
+          subtitle: '注册或登录后可保存你的学习进度。',
+          username: '用户名',
+          usernamePlaceholder: '请输入用户名',
+          phone: '电话',
+          country: '国家/地区',
+          phonePlaceholder: '请输入电话号码',
+          code: '验证码',
+          codePlaceholder: '请输入验证码',
+          getCode: '获取验证码',
+          sent: '已发送',
+          password: '密码',
+          passwordPlaceholder: '请输入密码',
+          usePassword: '切换为密码登录',
+          useCode: '切换为验证码登录',
+          register: '注册',
+          login: '登录',
+          agreePrefix: '我已阅读并同意',
+          privacyLink: '《隐私条款》',
+          agreeSuffix: '',
+          privacyTitle: '隐私条款',
+          privacyBody: '我们仅会使用你的注册信息进行账号验证、登录支持与学习进度保护，未经允许不会将信息分享至教学服务范围之外。',
+          countries: [
+            { value: '+86', label: '中国 +86' },
+            { value: '+44', label: '英国 +44' },
+            { value: '+1', label: '美国 +1' }
+          ],
+          openLabel: '打开注册与登录弹窗',
+          closeLabel: '关闭'
+        }
+      : {
+          title: 'Create Your Account',
+          subtitle: 'Register or log in to save your learning progress.',
+          username: 'Username',
+          usernamePlaceholder: 'Enter your username',
+          phone: 'Phone',
+          country: 'Country',
+          phonePlaceholder: 'Enter your phone number',
+          code: 'Verification Code',
+          codePlaceholder: 'Enter the code',
+          getCode: 'Get Code',
+          sent: 'Sent',
+          password: 'Password',
+          passwordPlaceholder: 'Enter your password',
+          usePassword: 'Use password login',
+          useCode: 'Use verification code',
+          register: 'Register',
+          login: 'Log In',
+          agreePrefix: 'I have read and agree to the ',
+          privacyLink: 'Privacy Policy',
+          agreeSuffix: '.',
+          privacyTitle: 'Privacy Policy',
+          privacyBody: 'We only use your registration details to verify your account, support sign-in, and protect your learning progress. Your information will not be shared outside the learning service without permission.',
+          countries: [
+            { value: '+86', label: 'China +86' },
+            { value: '+44', label: 'UK +44' },
+            { value: '+1', label: 'USA +1' }
+          ],
+          openLabel: 'Open registration and login dialog',
+          closeLabel: 'Close'
+        };
+  }
+
+  var authState = {
+    usePassword: false
+  };
+
+  function authFieldMarkup(copy) {
+    if (authState.usePassword) {
+      return [
+        '<label class="unified-auth-field">',
+        '  <span class="unified-auth-label">' + copy.password + '</span>',
+        '  <input id="unifiedAuthSecretInput" class="unified-auth-input" type="password" placeholder="' + copy.passwordPlaceholder + '">',
+        '</label>'
+      ].join('');
+    }
+
+    return [
+      '<label class="unified-auth-field">',
+      '  <span class="unified-auth-label">' + copy.code + '</span>',
+      '  <div class="unified-auth-inline">',
+      '    <input id="unifiedAuthSecretInput" class="unified-auth-input" type="text" inputmode="numeric" placeholder="' + copy.codePlaceholder + '">',
+      '    <button type="button" class="unified-auth-secondary" id="unifiedAuthSendCodeBtn">' + copy.getCode + '</button>',
+      '  </div>',
+      '</label>'
+    ].join('');
+  }
+
+  function countryOptionsMarkup(countries, selectedValue) {
+    return countries.map(function (country) {
+      return '<option value="' + country.value + '"' + (country.value === selectedValue ? ' selected' : '') + '>' + country.label + '</option>';
+    }).join('');
+  }
+
+  function bindAuthModalControls() {
+    var copy = authCopy();
+    var closeBtn = qs('#unifiedAuthCloseBtn');
+    var modeBtn = qs('#unifiedAuthModeBtn');
+    var privacyBtn = qs('#unifiedAuthPrivacyBtn');
+    var sendBtn = qs('#unifiedAuthSendCodeBtn');
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        setAuthModalOpen(false);
+      });
+    }
+
+    if (modeBtn) {
+      modeBtn.addEventListener('click', function () {
+        authState.usePassword = !authState.usePassword;
+        renderAuthModal();
+      });
+    }
+
+    if (privacyBtn) {
+      privacyBtn.addEventListener('click', function () {
+        var panel = qs('#unifiedAuthPrivacyPanel');
+        if (!panel) return;
+        panel.hidden = !panel.hidden;
+      });
+    }
+
+    if (sendBtn) {
+      sendBtn.addEventListener('click', function () {
+        sendBtn.classList.add('sent');
+        sendBtn.textContent = copy.sent;
+      });
+    }
+  }
+
+  function renderAuthModal() {
+    var panel = qs('#unifiedAuthModalPanel');
+    if (!panel) return;
+
+    var copy = authCopy();
+    var currentCountry = qs('#unifiedAuthCountry') ? qs('#unifiedAuthCountry').value : (copy.countries[0] && copy.countries[0].value) || '+86';
+
+    panel.innerHTML = [
+      '<button type="button" class="unified-auth-close" id="unifiedAuthCloseBtn" aria-label="' + copy.closeLabel + '">×</button>',
+      '<div class="unified-auth-header">',
+      '  <h2 id="unifiedAuthTitle">' + copy.title + '</h2>',
+      '  <p>' + copy.subtitle + '</p>',
+      '</div>',
+      '<div class="unified-auth-body">',
+      '  <label class="unified-auth-field">',
+      '    <span class="unified-auth-label">' + copy.username + '</span>',
+      '    <input class="unified-auth-input" type="text" placeholder="' + copy.usernamePlaceholder + '">',
+      '  </label>',
+      '  <label class="unified-auth-field">',
+      '    <span class="unified-auth-label">' + copy.phone + '</span>',
+      '    <div class="unified-auth-inline unified-auth-phone-row">',
+      '      <select id="unifiedAuthCountry" class="unified-auth-select" aria-label="' + copy.country + '">' + countryOptionsMarkup(copy.countries, currentCountry) + '</select>',
+      '      <input class="unified-auth-input" type="tel" inputmode="tel" placeholder="' + copy.phonePlaceholder + '">',
+      '    </div>',
+      '  </label>',
+         authFieldMarkup(copy),
+      '  <button type="button" class="unified-auth-switch" id="unifiedAuthModeBtn">' + (authState.usePassword ? copy.useCode : copy.usePassword) + '</button>',
+      '  <div class="unified-auth-actions">',
+      '    <button type="button" class="unified-auth-primary unified-auth-register">' + copy.register + '</button>',
+      '    <button type="button" class="unified-auth-primary unified-auth-login">' + copy.login + '</button>',
+      '  </div>',
+      '  <label class="unified-auth-consent">',
+      '    <input type="checkbox">',
+      '    <span>' + copy.agreePrefix + '<button type="button" class="unified-auth-privacy-link" id="unifiedAuthPrivacyBtn">' + copy.privacyLink + '</button>' + copy.agreeSuffix + '</span>',
+      '  </label>',
+      '  <div class="unified-auth-privacy-panel" id="unifiedAuthPrivacyPanel" hidden>',
+      '    <h3>' + copy.privacyTitle + '</h3>',
+      '    <p>' + copy.privacyBody + '</p>',
+      '  </div>',
+      '</div>'
+    ].join('');
+
+    bindAuthModalControls();
+  }
+
+  function setAuthModalOpen(isOpen) {
+    var overlay = qs('#unifiedAuthModal');
+    if (!overlay) return;
+    overlay.classList.toggle('show', isOpen);
+    overlay.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    document.body.classList.toggle('unified-auth-open', isOpen);
+    if (isOpen) {
+      renderAuthModal();
+      window.setTimeout(function () {
+        var firstInput = qs('.unified-auth-input', overlay);
+        if (firstInput) firstInput.focus();
+      }, 0);
+    }
+  }
+
+  function ensureAuthModal() {
+    if (qs('#unifiedAuthModal')) return;
+    var overlay = createEl('div', 'unified-auth-overlay');
+    overlay.id = 'unifiedAuthModal';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML = '<div class="unified-auth-card" id="unifiedAuthModalPanel" role="dialog" aria-modal="true" aria-labelledby="unifiedAuthTitle"></div>';
+
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) setAuthModalOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setAuthModalOpen(false);
+    });
+
+    document.body.appendChild(overlay);
+  }
+
+  function bindProfileAuthTriggers(selector) {
+    var copy = authCopy();
+    qsa(selector).forEach(function (profile) {
+      if (!profile || profile.dataset.authBound === '1') return;
+      profile.dataset.authBound = '1';
+      profile.removeAttribute('aria-hidden');
+      profile.setAttribute('role', 'button');
+      profile.setAttribute('tabindex', '0');
+      profile.setAttribute('aria-haspopup', 'dialog');
+      profile.setAttribute('aria-label', copy.openLabel);
+      profile.classList.add('unified-auth-trigger');
+
+      var openModal = function () {
+        setAuthModalOpen(true);
+      };
+
+      profile.addEventListener('click', openModal);
+      profile.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openModal();
+        }
+      });
+    });
+  }
+
   function mountPanel(context, settingsButton) {
     var panel = createEl('div', 'unified-settings-panel hidden');
     panel.innerHTML = [
@@ -234,6 +477,9 @@
     qs('#unifiedLangBtn', panel).addEventListener('click', function () {
       triggerLanguage(context);
       applyThemeState(context);
+      if (qs('#unifiedAuthModal') && qs('#unifiedAuthModal').classList.contains('show')) {
+        window.setTimeout(renderAuthModal, 0);
+      }
     });
 
     qs('.unified-font-slider', panel).addEventListener('input', function (event) {
@@ -267,6 +513,7 @@
     settingsButton.removeAttribute('onclick');
     settingsButton.textContent = '⚙';
     mountPanel('a', cloneWithoutListeners(settingsButton));
+    bindProfileAuthTriggers('.avatar-icon, .profile-icon');
   }
 
   function setupB() {
@@ -284,6 +531,7 @@
     var cleanButton = cloneWithoutListeners(settingsButton);
     cleanButton.textContent = '⚙';
     mountPanel('b', cleanButton);
+    bindProfileAuthTriggers('.top-actions .profile-icon');
   }
 
   function setupC() {
@@ -299,6 +547,8 @@
       cleanButton.textContent = '⚙';
       mountPanel('c', cleanButton);
     });
+
+    bindProfileAuthTriggers('.right-actions .profile-icon, .error-right .profile-icon, .profile-icon');
   }
 
   function syncInitialState() {
@@ -316,6 +566,7 @@
     if (context === 'b') setupB();
     if (context === 'c') setupC();
 
+    ensureAuthModal();
     applyThemeState(context);
   }
 

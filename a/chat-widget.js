@@ -108,6 +108,15 @@
     widget.style.bottom = "auto";
   }
 
+  function resetWidgetToBottomRight(widget) {
+    if (!widget) return;
+    const inset = window.innerWidth <= 768 ? 12 : 24;
+    widget.style.left = "auto";
+    widget.style.top = "auto";
+    widget.style.right = `${inset}px`;
+    widget.style.bottom = `${inset}px`;
+  }
+
   function getTimeBasedGreeting() {
     const hour = new Date().getHours();
 
@@ -455,10 +464,8 @@ function toggleChat(forceOpen) {
 
     const widget = document.getElementById("globalChatWidget");
     if (widget) {
-      widget.style.left = "";
-      widget.style.top = "";
-      widget.style.right = "";
-      widget.style.bottom = "";
+      resetWidgetToBottomRight(widget);
+      window.addEventListener("load", () => resetWidgetToBottomRight(widget), { once: true });
     }
 
     bindChatEvents();

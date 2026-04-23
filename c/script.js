@@ -103,6 +103,20 @@ const topicMeta = [
   }
 ];
 
+const accordionPanelThemes = [
+  { day: "linear-gradient(160deg, #f6f5fd 0%, #f0f0fa 52%, #e3e0f7 100%)", dark: "linear-gradient(160deg, rgba(72, 57, 44, 0.98) 0%, rgba(55, 43, 33, 0.98) 52%, rgba(42, 32, 24, 0.98) 100%)", eye: "linear-gradient(160deg, #f8eee2 0%, #efdfca 52%, #e3cab0 100%)" },
+  { day: "linear-gradient(160deg, #faf7f0 0%, #f5f2e9 52%, #ebe3d4 100%)", dark: "linear-gradient(160deg, rgba(74, 59, 46, 0.98) 0%, rgba(57, 45, 35, 0.98) 52%, rgba(43, 33, 25, 0.98) 100%)", eye: "linear-gradient(160deg, #f8efe5 0%, #f0e3d2 52%, #e6d1ba 100%)" },
+  { day: "linear-gradient(160deg, #fbf4f7 0%, #f7eef2 52%, #eddde7 100%)", dark: "linear-gradient(160deg, rgba(75, 57, 49, 0.98) 0%, rgba(57, 43, 37, 0.98) 52%, rgba(43, 32, 28, 0.98) 100%)", eye: "linear-gradient(160deg, #f7ece4 0%, #eedecf 52%, #e2cab8 100%)" },
+  { day: "linear-gradient(160deg, #faf7f0 0%, #f5f2e9 52%, #ebe3d4 100%)", dark: "linear-gradient(160deg, rgba(77, 60, 46, 0.98) 0%, rgba(59, 46, 35, 0.98) 52%, rgba(45, 34, 25, 0.98) 100%)", eye: "linear-gradient(160deg, #f9f0e6 0%, #f1e4d4 52%, #e7d4bc 100%)" },
+  { day: "linear-gradient(160deg, #faf7f0 0%, #f5f2e9 52%, #ebe3d4 100%)", dark: "linear-gradient(160deg, rgba(73, 57, 43, 0.98) 0%, rgba(55, 42, 32, 0.98) 52%, rgba(41, 31, 23, 0.98) 100%)", eye: "linear-gradient(160deg, #f8ede1 0%, #eedec7 52%, #e1c8ab 100%)" },
+  { day: "linear-gradient(160deg, #fbf4f7 0%, #f7eef2 52%, #eddde7 100%)", dark: "linear-gradient(160deg, rgba(72, 59, 48, 0.98) 0%, rgba(55, 45, 36, 0.98) 52%, rgba(41, 34, 27, 0.98) 100%)", eye: "linear-gradient(160deg, #f8f0e7 0%, #efe4d5 52%, #e3d1bc 100%)" },
+  { day: "linear-gradient(160deg, #f3fafc 0%, #e8f4f8 52%, #d7eaf1 100%)", dark: "linear-gradient(160deg, rgba(75, 56, 50, 0.98) 0%, rgba(57, 42, 38, 0.98) 52%, rgba(43, 31, 29, 0.98) 100%)", eye: "linear-gradient(160deg, #f7ede5 0%, #edded1 52%, #e1ccbb 100%)" },
+  { day: "linear-gradient(160deg, #f2fbf3 0%, #e8f5e9 52%, #d7ead9 100%)", dark: "linear-gradient(160deg, rgba(74, 59, 46, 0.98) 0%, rgba(56, 45, 35, 0.98) 52%, rgba(42, 33, 25, 0.98) 100%)", eye: "linear-gradient(160deg, #f8f1e8 0%, #efe5d7 52%, #e3d2bf 100%)" },
+  { day: "linear-gradient(160deg, #f6f5fd 0%, #f0f0fa 52%, #e3e0f7 100%)", dark: "linear-gradient(160deg, rgba(74, 58, 44, 0.98) 0%, rgba(56, 44, 33, 0.98) 52%, rgba(42, 32, 24, 0.98) 100%)", eye: "linear-gradient(160deg, #f8efe4 0%, #eee1d0 52%, #e2cfb8 100%)" },
+  { day: "linear-gradient(160deg, #faf7f0 0%, #f5f2e9 52%, #ebe3d4 100%)", dark: "linear-gradient(160deg, rgba(73, 58, 45, 0.98) 0%, rgba(55, 44, 34, 0.98) 52%, rgba(41, 32, 24, 0.98) 100%)", eye: "linear-gradient(160deg, #f8f0e6 0%, #efe4d4 52%, #e3d1bb 100%)" },
+  { day: "linear-gradient(160deg, #fbf4f7 0%, #f7eef2 52%, #eddde7 100%)", dark: "linear-gradient(160deg, rgba(76, 57, 49, 0.98) 0%, rgba(58, 43, 37, 0.98) 52%, rgba(44, 32, 28, 0.98) 100%)", eye: "linear-gradient(160deg, #f7ede2 0%, #eddcc9 52%, #e1c9b2 100%)" }
+];
+
 const uiText = {
   en: {
     langBtn: "中文",
@@ -287,21 +301,21 @@ const questionBank = {
       {
         id: "trp_a_1",
         caption: {
-          en: "Figure: OP is a radius and line l touches the circle only at P.",
-          zh: "图示：OP 是半径，直线 l 仅在 P 点与圆接触。"
+          en: "Figure: PT is tangent at T, OT is a radius, and ∠TOP = 35° in triangle OTP.",
+          zh: "图示：PT 在 T 点为切线，OT 是半径，且在三角形 OTP 中 ∠TOP = 35°。"
         },
         question: {
-          en: "Which statement must be true?",
-          zh: "下列哪一项一定成立？"
+          en: "Find ∠OPT.",
+          zh: "求 ∠OPT。"
         },
         options: {
-          en: ["l ∥ OP", "l ⟂ OP", "l = OP", "l bisects OP"],
-          zh: ["l ∥ OP", "l ⟂ OP", "l = OP", "l 平分 OP"]
+          en: ["35°", "45°", "55°", "90°"],
+          zh: ["35°", "45°", "55°", "90°"]
         },
-        correctAnswer: { en: "l ⟂ OP", zh: "l ⟂ OP" },
+        correctAnswer: { en: "55°", zh: "55°" },
         explanation: {
-          en: "A tangent meets the radius at 90 degrees.",
-          zh: "切线与半径相交成 90°。"
+          en: "OT is perpendicular to PT, so angle T = 90°. Then ∠OPT = 180° - 90° - 35° = 55°.",
+          zh: "OT 与 PT 垂直，所以 T 点角为 90°。因此 ∠OPT = 180° - 90° - 35° = 55°。"
         }
       }
     ],
@@ -310,21 +324,21 @@ const questionBank = {
         id: "trp_c_1",
         type: "blank",
         caption: {
-          en: "Figure: Radius OA meets tangent AB at A.",
-          zh: "图示：半径 OA 与切线 AB 在 A 点相交。"
+          en: "Figure: From external point P, PT is tangent at T. OP = 13 cm and OT = 5 cm.",
+          zh: "图示：从圆外点 P 引切线 PT 于 T 点，且 OP = 13 cm，OT = 5 cm。"
         },
         question: {
-          en: "If ∠OAB = x, find x.",
-          zh: "若 ∠OAB = x，求 x。"
+          en: "Find PT.",
+          zh: "求 PT 的长度。"
         },
-        correctAnswer: { en: "90°", zh: "90°" },
+        correctAnswer: { en: "12 cm", zh: "12 cm" },
         acceptedAnswers: {
-          en: ["90°", "90"],
-          zh: ["90°", "90"]
+          en: ["12 cm", "12"],
+          zh: ["12 cm", "12"]
         },
         explanation: {
-          en: "A tangent is perpendicular to the radius at the point of tangency.",
-          zh: "切线在切点处与半径垂直。"
+          en: "OT is perpendicular to PT, so triangle OPT is right-angled. PT = √(13² - 5²) = √144 = 12 cm.",
+          zh: "OT 与 PT 垂直，所以 △OPT 是直角三角形。PT = √(13² - 5²) = √144 = 12 cm。"
         }
       }
     ]
@@ -357,21 +371,21 @@ const questionBank = {
       {
         id: "tri_a_1",
         caption: {
-          en: "Figure: OA and OB are radii. Triangle OAB is formed.",
-          zh: "图示：OA、OB 是半径，形成三角形 OAB。"
+          en: "Figure: OA and OB are radii, and ∠AOB = 40°.",
+          zh: "图示：OA、OB 是半径，且 ∠AOB = 40°。"
         },
         question: {
-          en: "If OA = OB, which pair of base angles are equal?",
-          zh: "若 OA = OB，则哪一对底角相等？"
+          en: "Find ∠OAB.",
+          zh: "求 ∠OAB。"
         },
         options: {
-          en: ["∠OAB and ∠OBA", "∠AOB and ∠OAB", "∠AOB and ∠OBA", "None"],
-          zh: ["∠OAB 和 ∠OBA", "∠AOB 和 ∠OAB", "∠AOB 和 ∠OBA", "都不对"]
+          en: ["40°", "60°", "70°", "80°"],
+          zh: ["40°", "60°", "70°", "80°"]
         },
-        correctAnswer: { en: "∠OAB and ∠OBA", zh: "∠OAB 和 ∠OBA" },
+        correctAnswer: { en: "70°", zh: "70°" },
         explanation: {
-          en: "Equal sides in an isosceles triangle subtend equal base angles.",
-          zh: "等腰三角形中，等边所对的底角相等。"
+          en: "OA = OB, so the base angles are equal. Each base angle is (180° - 40°) ÷ 2 = 70°.",
+          zh: "OA = OB，所以底角相等。每个底角为 (180° - 40°) ÷ 2 = 70°。"
         }
       }
     ],
@@ -380,21 +394,21 @@ const questionBank = {
         id: "tri_c_1",
         type: "blank",
         caption: {
-          en: "Figure: OA and OB are radii of the same circle.",
-          zh: "图示：OA 和 OB 是同一圆的两条半径。"
+          en: "Figure: OA and OB are radii of length 10 cm, and chord AB = 12 cm.",
+          zh: "图示：OA、OB 是长度为 10 cm 的半径，弦 AB = 12 cm。"
         },
         question: {
-          en: "If triangle OAB is formed, complete: OA ___ OB.",
-          zh: "若构成三角形 OAB，填空：OA ___ OB。"
+          en: "Find the perimeter of triangle OAB.",
+          zh: "求三角形 OAB 的周长。"
         },
-        correctAnswer: { en: "=", zh: "=" },
+        correctAnswer: { en: "32 cm", zh: "32 cm" },
         acceptedAnswers: {
-          en: ["=", "equals"],
-          zh: ["=", "等于"]
+          en: ["32 cm", "32"],
+          zh: ["32 cm", "32"]
         },
         explanation: {
-          en: "All radii of the same circle are equal.",
-          zh: "同一圆的所有半径都相等。"
+          en: "OA = OB = 10 cm because they are radii. Perimeter = 10 + 10 + 12 = 32 cm.",
+          zh: "OA = OB = 10 cm，因为它们都是半径。周长 = 10 + 10 + 12 = 32 cm。"
         }
       }
     ]
@@ -427,21 +441,21 @@ const questionBank = {
       {
         id: "pbc_a_1",
         caption: {
-          en: "Figure: O lies on the perpendicular bisector of chord AB.",
-          zh: "图示：O 位于弦 AB 的垂直平分线上。"
+          en: "Figure: AB is a chord of length 16 cm. OM is drawn from the centre O to the midpoint M of AB.",
+          zh: "图示：AB 是长 16 cm 的弦，从圆心 O 向弦中点 M 连线 OM。"
         },
         question: {
-          en: "If M is the midpoint of AB, what is OM relative to AB?",
-          zh: "若 M 为 AB 中点，则 OM 与 AB 的关系是？"
+          en: "Find AM.",
+          zh: "求 AM。"
         },
         options: {
-          en: ["Parallel", "Perpendicular", "Equal", "Tangent"],
-          zh: ["平行", "垂直", "相等", "相切"]
+          en: ["4 cm", "6 cm", "8 cm", "16 cm"],
+          zh: ["4 cm", "6 cm", "8 cm", "16 cm"]
         },
-        correctAnswer: { en: "Perpendicular", zh: "垂直" },
+        correctAnswer: { en: "8 cm", zh: "8 cm" },
         explanation: {
-          en: "The line from the centre to the midpoint of a chord is perpendicular to the chord.",
-          zh: "圆心到弦中点的连线垂直于该弦。"
+          en: "Since M is the midpoint of chord AB, AM = MB = 16 ÷ 2 = 8 cm.",
+          zh: "因为 M 是弦 AB 的中点，所以 AM = MB = 16 ÷ 2 = 8 cm。"
         }
       }
     ],
@@ -450,21 +464,21 @@ const questionBank = {
         id: "pbc_c_1",
         type: "blank",
         caption: {
-          en: "Figure: AB is a chord and its perpendicular bisector is drawn.",
-          zh: "图示：AB 是一条弦，作出了它的垂直平分线。"
+          en: "Figure: Radius OA = 13 cm. Chord BC = 10 cm. OM is perpendicular from the centre to chord BC.",
+          zh: "图示：半径 OA = 13 cm，弦 BC = 10 cm，OM 是圆心到弦 BC 的垂线。"
         },
         question: {
-          en: "The perpendicular bisector of chord AB passes through the ___.",
-          zh: "弦 AB 的垂直平分线经过圆的___。"
+          en: "Find OM.",
+          zh: "求 OM。"
         },
-        correctAnswer: { en: "centre", zh: "圆心" },
+        correctAnswer: { en: "12 cm", zh: "12 cm" },
         acceptedAnswers: {
-          en: ["centre", "center"],
-          zh: ["圆心"]
+          en: ["12 cm", "12"],
+          zh: ["12 cm", "12"]
         },
         explanation: {
-          en: "The perpendicular bisector of any chord passes through the centre of the circle.",
-          zh: "任意弦的垂直平分线都经过圆心。"
+          en: "A perpendicular from the centre bisects the chord, so BM = 5 cm. In right triangle OMB, OM = √(13² - 5²) = 12 cm.",
+          zh: "圆心到弦的垂线会平分弦，所以 BM = 5 cm。在直角三角形 OMB 中，OM = √(13² - 5²) = 12 cm。"
         }
       }
     ]
@@ -494,18 +508,18 @@ const questionBank = {
       {
         id: "cat_a_1",
         caption: {
-          en: "Figure: The central angle standing on arc AB is 120°.",
-          zh: "图示：弧 AB 所对的圆心角为 120°。"
+          en: "Figure: ∠AOB and ∠ACB stand on the same arc AB, and ∠AOB = 124°.",
+          zh: "图示：∠AOB 和 ∠ACB 对同一条弧 AB，且 ∠AOB = 124°。"
         },
         question: {
-          en: "Find the angle at the circumference on the same arc.",
-          zh: "求同弧所对的圆周角。"
+          en: "Find ∠ACB.",
+          zh: "求 ∠ACB。"
         },
-        options: { en: ["30°", "60°", "90°", "120°"], zh: ["30°", "60°", "90°", "120°"] },
-        correctAnswer: { en: "60°", zh: "60°" },
+        options: { en: ["52°", "62°", "72°", "124°"], zh: ["52°", "62°", "72°", "124°"] },
+        correctAnswer: { en: "62°", zh: "62°" },
         explanation: {
-          en: "The angle at the circumference is half the angle at the centre.",
-          zh: "同弧圆周角等于圆心角的一半。"
+          en: "The angle at the circumference is half the angle at the centre, so ∠ACB = 124° ÷ 2 = 62°.",
+          zh: "同弧圆周角等于圆心角的一半，所以 ∠ACB = 124° ÷ 2 = 62°。"
         }
       }
     ],
@@ -514,21 +528,21 @@ const questionBank = {
         id: "cat_c_1",
         type: "blank",
         caption: {
-          en: "Figure: The angle at the centre and the angle at the circumference stand on the same arc.",
-          zh: "图示：圆心角和圆周角所对的是同一条弧。"
+          en: "Figure: ∠AOB = (3x + 10)° and ∠ACB = (x + 5)° stand on the same arc.",
+          zh: "图示：∠AOB = (3x + 10)°，∠ACB = (x + 5)°，且它们对同一条弧。"
         },
         question: {
-          en: "If the angle at the circumference is 35°, the angle at the centre is ___.",
-          zh: "若圆周角为 35°，则圆心角为___。"
+          en: "Find x.",
+          zh: "求 x。"
         },
-        correctAnswer: { en: "70°", zh: "70°" },
+        correctAnswer: { en: "0", zh: "0" },
         acceptedAnswers: {
-          en: ["70°", "70"],
-          zh: ["70°", "70"]
+          en: ["0"],
+          zh: ["0"]
         },
         explanation: {
-          en: "The angle at the centre is twice the angle at the circumference.",
-          zh: "同弧所对的圆心角等于圆周角的两倍。"
+          en: "The central angle is twice the circumference angle, so 3x + 10 = 2(x + 5). Solving gives x = 0.",
+          zh: "同弧圆心角是圆周角的两倍，所以 3x + 10 = 2(x + 5)。解得 x = 0。"
         }
       }
     ]
@@ -558,21 +572,21 @@ const questionBank = {
       {
         id: "ais_a_1",
         caption: {
-          en: "Figure: Triangle ACB is inscribed in a semicircle with AB as diameter.",
-          zh: "图示：△ACB 内接于半圆，AB 为直径。"
+          en: "Figure: AB is a diameter of 10 cm, C lies on the circle, and AC = 6 cm.",
+          zh: "图示：AB 是长 10 cm 的直径，C 在圆上，且 AC = 6 cm。"
         },
         question: {
-          en: "Which type of triangle is ACB?",
-          zh: "△ACB 是什么三角形？"
+          en: "Find BC.",
+          zh: "求 BC。"
         },
         options: {
-          en: ["Acute", "Obtuse", "Right-angled", "Equilateral"],
-          zh: ["锐角三角形", "钝角三角形", "直角三角形", "等边三角形"]
+          en: ["4 cm", "6 cm", "8 cm", "10 cm"],
+          zh: ["4 cm", "6 cm", "8 cm", "10 cm"]
         },
-        correctAnswer: { en: "Right-angled", zh: "直角三角形" },
+        correctAnswer: { en: "8 cm", zh: "8 cm" },
         explanation: {
-          en: "A diameter subtends a right angle at the circumference.",
-          zh: "直径所对的圆周角是直角。"
+          en: "Angle ACB is 90° because AB is a diameter. Using Pythagoras: BC = √(10² - 6²) = 8 cm.",
+          zh: "因为 AB 是直径，所以 ∠ACB = 90°。由勾股定理，BC = √(10² - 6²) = 8 cm。"
         }
       }
     ],
@@ -581,21 +595,21 @@ const questionBank = {
         id: "ais_c_1",
         type: "blank",
         caption: {
-          en: "Figure: AB is a diameter and C lies on the circle.",
-          zh: "图示：AB 是直径，C 在圆上。"
+          en: "Figure: AB is a diameter, so ∠ACB is a right angle. Also ∠CAB = 32°.",
+          zh: "图示：AB 是直径，所以 ∠ACB 是直角，且 ∠CAB = 32°。"
         },
         question: {
-          en: "Find ∠ACB.",
-          zh: "求 ∠ACB。"
+          en: "Find ∠CBA.",
+          zh: "求 ∠CBA。"
         },
-        correctAnswer: { en: "90°", zh: "90°" },
+        correctAnswer: { en: "58°", zh: "58°" },
         acceptedAnswers: {
-          en: ["90°", "90"],
-          zh: ["90°", "90"]
+          en: ["58°", "58"],
+          zh: ["58°", "58"]
         },
         explanation: {
-          en: "The angle in a semicircle is always 90 degrees.",
-          zh: "半圆所对的圆周角恒为 90°。"
+          en: "Since ∠ACB = 90°, the other two angles sum to 90°. So ∠CBA = 90° - 32° = 58°.",
+          zh: "因为 ∠ACB = 90°，另外两个角和为 90°。所以 ∠CBA = 90° - 32° = 58°。"
         }
       }
     ]
@@ -648,21 +662,21 @@ const questionBank = {
         id: "sse_c_1",
         type: "blank",
         caption: {
-          en: "Figure: Two angles stand on the same chord AB.",
-          zh: "图示：两个圆周角都对着同一条弦 AB。"
+          en: "Figure: ∠ACB = (2x + 10)° and ∠ADB = (x + 25)° stand on the same chord AB.",
+          zh: "图示：∠ACB = (2x + 10)°，∠ADB = (x + 25)°，且它们都对同一条弦 AB。"
         },
         question: {
-          en: "Angles in the same segment are ___.",
-          zh: "同弧所对的圆周角___。"
+          en: "Find x.",
+          zh: "求 x。"
         },
-        correctAnswer: { en: "equal", zh: "相等" },
+        correctAnswer: { en: "15", zh: "15" },
         acceptedAnswers: {
-          en: ["equal"],
-          zh: ["相等"]
+          en: ["15"],
+          zh: ["15"]
         },
         explanation: {
-          en: "Angles standing on the same chord or arc in the same segment are equal.",
-          zh: "同弧或同弦所对的圆周角相等。"
+          en: "Angles in the same segment are equal, so 2x + 10 = x + 25. Therefore x = 15.",
+          zh: "同弧所对圆周角相等，所以 2x + 10 = x + 25，因此 x = 15。"
         }
       }
     ]
@@ -712,21 +726,21 @@ const questionBank = {
         id: "cyq_c_1",
         type: "blank",
         caption: {
-          en: "Figure: ABCD is a cyclic quadrilateral.",
-          zh: "图示：ABCD 是圆内接四边形。"
+          en: "Figure: In cyclic quadrilateral ABCD, ∠A = (2x + 10)° and ∠C = (x + 50)°.",
+          zh: "图示：在圆内接四边形 ABCD 中，∠A = (2x + 10)°，∠C = (x + 50)°。"
         },
         question: {
-          en: "If one angle is 112°, the opposite angle is ___.",
-          zh: "若一个内角为 112°，则它的对角为___。"
+          en: "Find x.",
+          zh: "求 x。"
         },
-        correctAnswer: { en: "68°", zh: "68°" },
+        correctAnswer: { en: "40", zh: "40" },
         acceptedAnswers: {
-          en: ["68°", "68"],
-          zh: ["68°", "68"]
+          en: ["40"],
+          zh: ["40"]
         },
         explanation: {
-          en: "Opposite angles in a cyclic quadrilateral sum to 180 degrees.",
-          zh: "圆内接四边形的对角互补。"
+          en: "Opposite angles are supplementary, so (2x + 10) + (x + 50) = 180. Thus 3x = 120 and x = 40.",
+          zh: "对角互补，所以 (2x + 10) + (x + 50) = 180。因此 3x = 120，解得 x = 40。"
         }
       }
     ]
@@ -759,18 +773,18 @@ const questionBank = {
       {
         id: "et_a_1",
         caption: {
-          en: "Figure: From external point P, tangents PA and PB are drawn. PA = 7 cm.",
-          zh: "图示：从外点 P 引出两条切线 PA、PB，且 PA = 7 cm。"
+          en: "Figure: From external point P, tangents PA and PB are drawn. PA = 7 cm and PC = PA + PB.",
+          zh: "图示：从外点 P 引出两条切线 PA、PB，且 PA = 7 cm，PC = PA + PB。"
         },
         question: {
-          en: "Find PB.",
-          zh: "求 PB。"
+          en: "Find PC.",
+          zh: "求 PC。"
         },
-        options: { en: ["5 cm", "7 cm", "9 cm", "14 cm"], zh: ["5 cm", "7 cm", "9 cm", "14 cm"] },
-        correctAnswer: { en: "7 cm", zh: "7 cm" },
+        options: { en: ["7 cm", "10 cm", "14 cm", "21 cm"], zh: ["7 cm", "10 cm", "14 cm", "21 cm"] },
+        correctAnswer: { en: "14 cm", zh: "14 cm" },
         explanation: {
-          en: "Tangents from the same point are equal.",
-          zh: "同一点引出的两条切线相等。"
+          en: "Tangents from the same point are equal, so PB = 7 cm. Then PC = PA + PB = 14 cm.",
+          zh: "同一点引出的两条切线相等，所以 PB = 7 cm。于是 PC = PA + PB = 14 cm。"
         }
       }
     ],
@@ -779,21 +793,21 @@ const questionBank = {
         id: "eqt_c_1",
         type: "blank",
         caption: {
-          en: "Figure: Two tangents are drawn from the same external point P.",
-          zh: "图示：从圆外同一点 P 引出两条切线。"
+          en: "Figure: Two tangents from point P have lengths PA = (2x + 1) cm and PB = (x + 8) cm.",
+          zh: "图示：从点 P 引出的两条切线长度分别为 PA = (2x + 1) cm，PB = (x + 8) cm。"
         },
         question: {
-          en: "If PA and PB are tangents from P, then PA ___ PB.",
-          zh: "若 PA 和 PB 是从 P 引出的两条切线，则 PA ___ PB。"
+          en: "Find x.",
+          zh: "求 x。"
         },
-        correctAnswer: { en: "=", zh: "=" },
+        correctAnswer: { en: "7", zh: "7" },
         acceptedAnswers: {
-          en: ["=", "equals"],
-          zh: ["=", "等于"]
+          en: ["7"],
+          zh: ["7"]
         },
         explanation: {
-          en: "Tangents drawn from the same external point are equal in length.",
-          zh: "从圆外同一点引出的两条切线长度相等。"
+          en: "Tangents from the same external point are equal, so 2x + 1 = x + 8. Therefore x = 7.",
+          zh: "从同一点引圆的两条切线长度相等，所以 2x + 1 = x + 8，因此 x = 7。"
         }
       }
     ]
@@ -847,21 +861,21 @@ const questionBank = {
         id: "alt_c_1",
         type: "blank",
         caption: {
-          en: "Figure: A tangent and a chord meet at the point of contact.",
-          zh: "图示：切线与弦在切点处相交。"
+          en: "Figure: The angle between a tangent and chord PQ is (2x + 8)°, and the angle in the opposite segment is (x + 26)°.",
+          zh: "图示：切线与弦 PQ 的夹角为 (2x + 8)°，对弧所对的圆周角为 (x + 26)°。"
         },
         question: {
-          en: "The angle between a tangent and a chord equals the angle in the opposite ___.",
-          zh: "切线与弦所成的角等于对侧___所对的圆周角。"
+          en: "Find x.",
+          zh: "求 x。"
         },
-        correctAnswer: { en: "segment", zh: "弧" },
+        correctAnswer: { en: "18", zh: "18" },
         acceptedAnswers: {
-          en: ["segment"],
-          zh: ["弧", "弓形"]
+          en: ["18"],
+          zh: ["18"]
         },
         explanation: {
-          en: "This is the alternate segment theorem.",
-          zh: "这就是弦切角定理。"
+          en: "By the alternate segment theorem, the two angles are equal. So 2x + 8 = x + 26, giving x = 18.",
+          zh: "根据弦切角定理，这两个角相等。所以 2x + 8 = x + 26，解得 x = 18。"
         }
       }
     ]
@@ -891,18 +905,18 @@ const questionBank = {
       {
         id: "cac_a_1",
         caption: {
-          en: "Figure: A circle has radius 4.",
-          zh: "图示：圆的半径为 4。"
+          en: "Figure: A circle has diameter 12 cm.",
+          zh: "图示：一个圆的直径为 12 cm。"
         },
         question: {
-          en: "Find the circumference.",
-          zh: "求圆周长。"
+          en: "Find the circumference in terms of π.",
+          zh: "求圆周长，用 π 表示。"
         },
-        options: { en: ["4π", "8π", "12π", "16π"], zh: ["4π", "8π", "12π", "16π"] },
-        correctAnswer: { en: "8π", zh: "8π" },
+        options: { en: ["6π", "12π", "24π", "36π"], zh: ["6π", "12π", "24π", "36π"] },
+        correctAnswer: { en: "12π", zh: "12π" },
         explanation: {
-          en: "Circumference = 2πr = 2π × 4 = 8π.",
-          zh: "圆周长 = 2πr = 2π × 4 = 8π。"
+          en: "Circumference = πd = π × 12 = 12π.",
+          zh: "圆周长 = πd = π × 12 = 12π。"
         }
       }
     ],
@@ -911,21 +925,21 @@ const questionBank = {
         id: "cac_c_1",
         type: "blank",
         caption: {
-          en: "Figure: A circle has radius 7 cm.",
-          zh: "图示：一个圆的半径为 7 cm。"
+          en: "Figure: A circle has circumference 10π cm.",
+          zh: "图示：一个圆的周长为 10π cm。"
         },
         question: {
-          en: "Find the circumference in terms of π.",
-          zh: "求这个圆的周长，用 π 表示。"
+          en: "Find the area in terms of π.",
+          zh: "求面积，用 π 表示。"
         },
-        correctAnswer: { en: "14π", zh: "14π" },
+        correctAnswer: { en: "25π", zh: "25π" },
         acceptedAnswers: {
-          en: ["14π", "14pi", "14*pi"],
-          zh: ["14π", "14pi", "14*pi"]
+          en: ["25π", "25pi", "25*pi"],
+          zh: ["25π", "25pi", "25*pi"]
         },
         explanation: {
-          en: "Circumference = 2πr = 2π × 7 = 14π.",
-          zh: "圆周长 = 2πr = 2π × 7 = 14π。"
+          en: "From 2πr = 10π, we get r = 5. Then area = πr² = 25π.",
+          zh: "由 2πr = 10π 可得 r = 5。再由面积公式得 πr² = 25π。"
         }
       }
     ]
@@ -958,18 +972,18 @@ const questionBank = {
       {
         id: "sas_a_1",
         caption: {
-          en: "Figure: Radius = 3, central angle = 120°.",
-          zh: "图示：半径 = 3，圆心角 = 120°。"
+          en: "Figure: Radius = 6 cm, central angle = 120°.",
+          zh: "图示：半径 = 6 cm，圆心角 = 120°。"
         },
         question: {
-          en: "Find the arc length.",
-          zh: "求弧长。"
+          en: "Find the arc length in terms of π.",
+          zh: "求弧长，用 π 表示。"
         },
-        options: { en: ["π", "2π", "3π", "4π"], zh: ["π", "2π", "3π", "4π"] },
-        correctAnswer: { en: "2π", zh: "2π" },
+        options: { en: ["2π", "4π", "6π", "8π"], zh: ["2π", "4π", "6π", "8π"] },
+        correctAnswer: { en: "4π", zh: "4π" },
         explanation: {
-          en: "Arc length = (120/360) × 2π × 3 = 2π.",
-          zh: "弧长 = (120/360) × 2π × 3 = 2π。"
+          en: "Arc length = (120/360) × 2π × 6 = 4π.",
+          zh: "弧长 = (120/360) × 2π × 6 = 4π。"
         }
       }
     ],
@@ -978,21 +992,21 @@ const questionBank = {
         id: "sas_c_1",
         type: "blank",
         caption: {
-          en: "Figure: Radius = 6 cm, central angle = 90°.",
+          en: "Figure: Radius = 6 cm and central angle = 90°.",
           zh: "图示：半径 = 6 cm，圆心角 = 90°。"
         },
         question: {
-          en: "Find the sector area in terms of π.",
-          zh: "求扇形面积，用 π 表示。"
+          en: "Find the perimeter of the sector in terms of π.",
+          zh: "求扇形周长，用 π 表示。"
         },
-        correctAnswer: { en: "9π", zh: "9π" },
+        correctAnswer: { en: "12 + 3π", zh: "12 + 3π" },
         acceptedAnswers: {
-          en: ["9π", "9pi", "9*pi"],
-          zh: ["9π", "9pi", "9*pi"]
+          en: ["12+3π", "12 + 3π", "3π+12"],
+          zh: ["12+3π", "12 + 3π", "3π+12"]
         },
         explanation: {
-          en: "Sector area = (90/360) × π × 6² = 9π.",
-          zh: "扇形面积 = (90/360) × π × 6² = 9π。"
+          en: "Perimeter of the sector = two radii + arc length = 6 + 6 + (90/360) × 2π × 6 = 12 + 3π.",
+          zh: "扇形周长 = 两条半径 + 弧长 = 6 + 6 + (90/360) × 2π × 6 = 12 + 3π。"
         }
       }
     ]
@@ -1384,10 +1398,12 @@ function bindEvents() {
 
   darkModeToggle.addEventListener("change", () => {
     document.body.classList.toggle("dark-mode", darkModeToggle.checked);
+    refreshAccordionPanelThemes();
   });
 
   eyeModeToggle.addEventListener("change", () => {
     document.body.classList.toggle("eye-mode", eyeModeToggle.checked);
+    refreshAccordionPanelThemes();
   });
 
   accessibilityToggle.addEventListener("change", () => {
@@ -1918,15 +1934,16 @@ function hideLevelFlyout() {
 }
 
 function getAccordionPlaceholderStyle(index) {
-  const gradients = [
-    "linear-gradient(160deg, #dbeafe 0%, #eff6ff 45%, #bfdbfe 100%)",
-    "linear-gradient(160deg, #e2e8f0 0%, #f8fafc 45%, #cbd5e1 100%)",
-    "linear-gradient(160deg, #f1f5f9 0%, #e0f2fe 50%, #bae6fd 100%)",
-    "linear-gradient(160deg, #ede9fe 0%, #f5f3ff 45%, #ddd6fe 100%)",
-    "linear-gradient(160deg, #ecfeff 0%, #f0fdfa 48%, #a5f3fc 100%)",
-    "linear-gradient(160deg, #f8fafc 0%, #e2e8f0 52%, #cbd5e1 100%)"
-  ];
-  return gradients[index % gradients.length];
+  const theme = accordionPanelThemes[index % accordionPanelThemes.length];
+  if (document.body.classList.contains("dark-mode")) return theme.dark;
+  if (document.body.classList.contains("eye-mode")) return theme.eye;
+  return theme.day;
+}
+
+function refreshAccordionPanelThemes() {
+  document.querySelectorAll(".accordion-panel").forEach((panel, index) => {
+    panel.style.setProperty("--panel-image", getAccordionPlaceholderStyle(index));
+  });
 }
 
 function setAccordionKnowledge(topicKey) {
@@ -1976,6 +1993,7 @@ function renderTopicCards() {
     topicAccordion.appendChild(panel);
   });
 
+  refreshAccordionPanelThemes();
   setAccordionKnowledge(activeAccordionTopicKey || topicMeta[0].key);
 }
 

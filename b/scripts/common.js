@@ -19,6 +19,13 @@
     hintsUsed: 0,
     page: document.body.dataset.page || "lobby"
   };
+  const lobbyGuideState = {
+    advanced: false,
+    speechTimer: null
+  };
+  const authState = {
+    usePassword: false
+  };
 
   const bgm = {
     ctx: null,
@@ -453,9 +460,172 @@
     q("askIcon") && (q("askIcon").textContent = s.ask);
   }
 
+  function authCopy() {
+    return t().shell.auth;
+  }
+
+  function countryOptionsMarkup(countries, selectedValue) {
+    return countries.map((country) => `
+      <option value="${country.value}" ${country.value === selectedValue ? "selected" : ""}>${country.label}</option>
+    `).join("");
+  }
+
+  function authFieldMarkup(copy) {
+    if (authState.usePassword) {
+      return `
+        <label class="auth-modal-field">
+          <span class="auth-modal-label">${copy.password}</span>
+          <input id="authSecretInput" class="auth-modal-input" type="password" placeholder="${copy.passwordPlaceholder}">
+        </label>
+      `;
+    }
+
+    return `
+      <label class="auth-modal-field">
+        <span class="auth-modal-label">${copy.code}</span>
+        <div class="auth-inline-row">
+          <input id="authSecretInput" class="auth-modal-input" type="text" inputmode="numeric" placeholder="${copy.codePlaceholder}">
+          <button type="button" class="auth-secondary-btn" id="authSendCodeBtn">${copy.getCode}</button>
+        </div>
+      </label>
+    `;
+  }
+
+  function bindAuthModalControls() {
+    q("authCloseBtn")?.addEventListener("click", () => setAuthModalOpen(false));
+    q("authModeSwitchBtn")?.addEventListener("click", () => {
+      authState.usePassword = !authState.usePassword;
+      renderAuthModal();
+    });
+    q("authPrivacyToggleBtn")?.addEventListener("click", () => {
+      const panel = q("authPrivacyPanel");
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      panel.classList.toggle("show", !panel.hidden);
+    });
+    q("authSendCodeBtn")?.addEventListener("click", () => {
+      const btn = q("authSendCodeBtn");
+      if (!btn) return;
+      btn.classList.add("sent");
+      btn.textContent = state.lang === "zh" ? "已发送" : "Sent";
+    });
+  }
+
+  function renderAuthModal() {
+    const overlay = q("authModal");
+    const panel = q("authModalPanel");
+    if (!overlay || !panel) return;
+
+    const copy = authCopy();
+    const selectedCountry = q("authCountrySelect")?.value || copy.countries[0]?.value || "+86";
+
+    panel.innerHTML = `
+      <button type="button" class="auth-close-btn" id="authCloseBtn" aria-label="Close">×</button>
+      <div class="auth-modal-header">
+        <h2 id="authModalTitle">${copy.title}</h2>
+        <p>${copy.subtitle}</p>
+      </div>
+      <div class="auth-modal-body">
+        <label class="auth-modal-field">
+          <span class="auth-modal-label">${copy.username}</span>
+          <input id="authUsernameInput" class="auth-modal-input" type="text" placeholder="${copy.usernamePlaceholder}">
+        </label>
+        <label class="auth-modal-field">
+          <span class="auth-modal-label">${copy.phone}</span>
+          <div class="auth-inline-row auth-phone-row">
+            <select id="authCountrySelect" class="auth-modal-select" aria-label="${copy.country}">
+              ${countryOptionsMarkup(copy.countries, selectedCountry)}
+            </select>
+            <input id="authPhoneInput" class="auth-modal-input" type="tel" inputmode="tel" placeholder="138 0000 0000">
+          </div>
+        </label>
+        ${authFieldMarkup(copy)}
+        <button type="button" class="auth-mode-switch" id="authModeSwitchBtn">${authState.usePassword ? copy.useCode : copy.usePassword}</button>
+        <div class="auth-action-row">
+          <button type="button" class="auth-primary-btn auth-register-btn">${copy.register}</button>
+          <button type="button" class="auth-primary-btn auth-login-btn">${copy.login}</button>
+        </div>
+        <label class="auth-consent-row">
+          <input id="authPrivacyCheck" type="checkbox">
+          <span>${copy.agreePrefix}<button type="button" class="auth-privacy-link" id="authPrivacyToggleBtn">${copy.privacyLink}</button>${copy.agreeSuffix}</span>
+        </label>
+        <div class="auth-privacy-panel" id="authPrivacyPanel" hidden>
+          <h3>${copy.privacyTitle}</h3>
+          <p>${copy.privacyBody}</p>
+        </div>
+      </div>
+    `;
+
+    bindAuthModalControls();
+  }
+
+  function setAuthModalOpen(isOpen) {
+    const overlay = q("authModal");
+    if (!overlay) return;
+    overlay.classList.toggle("show", isOpen);
+    overlay.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    document.body.classList.toggle("auth-modal-open", isOpen);
+    if (isOpen) {
+      renderAuthModal();
+      q("authUsernameInput")?.focus();
+    }
+  }
+
+  function ensureAuthModal() {
+    if (q("authModal")) return;
+    const overlay = document.createElement("div");
+    overlay.id = "authModal";
+    overlay.className = "auth-modal-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.innerHTML = `
+      <div class="auth-modal-card" id="authModalPanel" role="dialog" aria-modal="true" aria-labelledby="authModalTitle"></div>
+    `;
+
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) setAuthModalOpen(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setAuthModalOpen(false);
+    });
+
+    document.body.appendChild(overlay);
+    renderAuthModal();
+  }
+
+  function bindProfileModalTrigger() {
+    const profile = document.querySelector(".top-actions .profile-icon");
+    if (!profile || profile.dataset.authBound === "1") return;
+
+    profile.dataset.authBound = "1";
+    profile.removeAttribute("aria-hidden");
+    profile.setAttribute("role", "button");
+    profile.setAttribute("tabindex", "0");
+    profile.setAttribute("aria-haspopup", "dialog");
+    profile.setAttribute("aria-label", state.lang === "zh" ? "打开注册与登录弹窗" : "Open registration and login dialog");
+    profile.classList.add("profile-icon-button");
+
+    const openModal = () => setAuthModalOpen(true);
+    profile.addEventListener("click", openModal);
+    profile.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openModal();
+      }
+    });
+
+    document.addEventListener("app:lang", () => {
+      profile.setAttribute("aria-label", state.lang === "zh" ? "打开注册与登录弹窗" : "Open registration and login dialog");
+      if (q("authModal")?.classList.contains("show")) renderAuthModal();
+    });
+  }
+
   function renderCommonPage() {
     const p = pageData();
-    q("speechText") && (q("speechText").textContent = p.speech || "");
+    if (q("speechText")) {
+      const speech = state.page === "lobby" && lobbyGuideState.advanced && p.speechNext ? p.speechNext : (p.speech || "");
+      q("speechText").textContent = speech;
+    }
     q("hintBtn") && (q("hintBtn").textContent = p.hint || "Hint");
     q("verifyBtn") && (q("verifyBtn").textContent = p.verify || "Verify");
     q("finishBtn") && (q("finishBtn").textContent = p.finish || "Finish");
@@ -529,6 +699,54 @@
     });
 
     requestAnimationFrame(drawLobbyArrows);
+  }
+
+  function triggerLobbySpeechAnimation() {
+    const speech = q("speechText");
+    if (!speech) return;
+
+    speech.classList.remove("speech-pop");
+    void speech.offsetWidth;
+    speech.classList.add("speech-pop");
+
+    if (lobbyGuideState.speechTimer) {
+      window.clearTimeout(lobbyGuideState.speechTimer);
+    }
+    lobbyGuideState.speechTimer = window.setTimeout(() => {
+      speech.classList.remove("speech-pop");
+      lobbyGuideState.speechTimer = null;
+    }, 520);
+  }
+
+  function bindLobbyMonsterGuide() {
+    if (state.page !== "lobby") return;
+    const trigger = q("lobbyMonsterTrigger");
+    const speech = q("speechText");
+    if (!trigger || !speech || trigger.dataset.bound === "1") return;
+
+    trigger.dataset.bound = "1";
+    trigger.setAttribute("aria-label", state.lang === "zh" ? "点击小怪兽获取提示" : "Click the monster for a hint");
+
+    const updateMonsterLabel = () => {
+      trigger.setAttribute("aria-label", state.lang === "zh" ? "点击小怪兽获取提示" : "Click the monster for a hint");
+    };
+
+    trigger.addEventListener("click", () => {
+      lobbyGuideState.advanced = true;
+      trigger.classList.remove("monster-shake");
+      void trigger.offsetWidth;
+      trigger.classList.add("monster-shake");
+      renderCommonPage();
+      triggerLobbySpeechAnimation();
+    });
+
+    trigger.addEventListener("animationend", (event) => {
+      if (event.animationName === "lobby-monster-bounce-shake") {
+        trigger.classList.remove("monster-shake");
+      }
+    });
+
+    document.addEventListener("app:lang", updateMonsterLabel);
   }
 
   function cardCircleCenter(boxRect, selector) {
@@ -672,6 +890,9 @@
     renderShell();
     renderCommonPage();
     renderLobby();
+    ensureAuthModal();
+    bindProfileModalTrigger();
+    bindLobbyMonsterGuide();
     initSettings();
     initModalButtons();
     initAutoSpeech();
@@ -710,7 +931,3 @@
     setInfo(msg) { q("stageInfo") && (q("stageInfo").textContent = msg); }
   };
 })();
-
-
-
-
