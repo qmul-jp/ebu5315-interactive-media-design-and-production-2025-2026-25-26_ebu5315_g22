@@ -4736,6 +4736,42 @@ body.accessibility-mode #quizEntryPage .home-title-audio-btn {
   padding-bottom: 0 !important;
 }
 
+.home-primary-btn-hero,
+.home-secondary-btn-hero {
+  min-width: 230px;
+  height: 76px;
+  min-height: 0;
+  padding: 0 34px;
+}
+
+.home-primary-btn-hero {
+  background: #24324d !important;
+  border-color: #24324d !important;
+  color: #ffffff !important;
+}
+
+.flyout-challenge-custom {
+  background: #24324d !important;
+  border-color: #24324d !important;
+  box-shadow: 0 24px 46px rgba(36, 50, 77, 0.28) !important;
+}
+
+.flyout-challenge-icon {
+  background: #44516a !important;
+}
+
+.flyout-challenge-tag {
+  color: #ffffff !important;
+}
+
+.flyout-challenge-desc {
+  color: rgba(226, 232, 240, 0.78) !important;
+}
+
+.flyout-challenge-meta {
+  color: #ff6b6b !important;
+}
+
 #quizEntryPage .level-flyout-card.flyout-challenge {
   appearance: none !important;
   -webkit-appearance: none !important;

@@ -567,6 +567,8 @@ body[data-mode="2"] {
 
 .modal h2 { margin: 10px 0 6px; font-size: calc(48px * var(--font-scale)); }
 .modal .stars { color: var(--star); font-size: calc(50px * var(--font-scale)); letter-spacing: 6px; margin: 8px 0 20px; }
+.done-checkmark { font-size: 4.25rem; }
+.btn-row-center { justify-content: center; }
 
 .celebration-overlay {
   position: fixed;

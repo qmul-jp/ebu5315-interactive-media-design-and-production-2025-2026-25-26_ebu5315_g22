@@ -438,7 +438,7 @@ function createCards() {
     // Create back face (full English explanation)
     const back = document.createElement("div");
     back.className = "card-back";
-    back.innerHTML = theoremExplanations[i] + "<br><br><span style='font-size:12px; opacity:0.8;'>Hover to flip back</span>";
+    back.innerHTML = theoremExplanations[i] + "<br><br><span class='card-back-hint'>Hover to flip back</span>";
 
     inner.appendChild(front);
     inner.appendChild(back);
