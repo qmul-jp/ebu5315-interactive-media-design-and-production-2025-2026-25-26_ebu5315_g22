@@ -1047,6 +1047,7 @@ let retryQuestionId = null;
 let retrySelectedAnswer = null;
 let stackCardStates = {};
 let activeErrorQuestionId = null;
+let correctAnswerAudio = null;
 const progressStorageKey = "gc_quiz_progress_map";
 let quizProgressMap = {};
 
@@ -1266,12 +1267,24 @@ function playToneSequence(tones) {
   });
 }
 
+function playCorrectAnswerAudio() {
+  if (!correctAnswerAudio) {
+    correctAnswerAudio = new Audio("../b/正确.mp3");
+    correctAnswerAudio.preload = "auto";
+  }
+
+  correctAnswerAudio.currentTime = 0;
+  return correctAnswerAudio.play();
+}
+
 function playAnswerFeedbackSound(isCorrect) {
   if (isCorrect) {
-    playToneSequence([
-      { frequency: 740, endFrequency: 880, duration: 0.12, volume: 0.1, type: "triangle", offset: 0 },
-      { frequency: 988, endFrequency: 1174, duration: 0.16, volume: 0.12, type: "triangle", offset: 0.11 }
-    ]);
+    playCorrectAnswerAudio().catch(() => {
+      playToneSequence([
+        { frequency: 740, endFrequency: 880, duration: 0.12, volume: 0.1, type: "triangle", offset: 0 },
+        { frequency: 988, endFrequency: 1174, duration: 0.16, volume: 0.12, type: "triangle", offset: 0.11 }
+      ]);
+    });
     return;
   }
 

@@ -175,7 +175,7 @@
             color: #3A5795;
         }
         .game-hub-button-content {
-            transform: translateX(-0.45rem);
+            transform: none;
         }
         .review-theorems-btn {
             font-size: 1.875rem;
@@ -440,11 +440,11 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            gap: 1.35rem;
-            width: min(90vw, 1200px);
-            margin: 0 auto;
-            padding: 1rem 1.3rem;
-            border-radius: 1.4rem;
+            gap: 0.8rem;
+            width: 100%;
+            margin: 0;
+            padding: 0.62rem 0.78rem;
+            border-radius: 1rem;
             background:
                 linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(239, 244, 255, 0.74)),
                 radial-gradient(circle at 8% 20%, rgba(156, 184, 253, 0.18), transparent 30%);
@@ -458,29 +458,73 @@
         }
         .ad-bar {
             width: 100%;
-            padding: 1.4rem 0 0.8rem;
+            padding: 0;
             margin: 0;
             background: transparent !important;
             box-shadow: none !important;
             border: 0 !important;
             text-align: initial;
         }
+        .hero-bottom-panels {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 0.7rem;
+            width: min(92vw, 1200px);
+            margin: 0 auto;
+            align-items: stretch;
+        }
         .premium-ad-copy {
             display: flex;
             flex-direction: column;
-            gap: 0.7rem;
-            flex: 0 1 54rem;
+            gap: 0.42rem;
+            flex: 1 1 auto;
             min-width: 0;
+        }
+        .hero-side-card {
+            min-height: 100%;
+        }
+        .usp-card {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(239, 247, 244, 0.74)),
+                radial-gradient(circle at 88% 24%, rgba(170, 225, 199, 0.22), transparent 30%);
+        }
+        .usp-summary {
+            margin: 0;
+            color: rgba(35, 54, 95, 0.82);
+            font-family: "Lexend", sans-serif;
+            font-size: 0.72rem;
+            line-height: 1.38;
+            max-width: 50rem;
+        }
+        .usp-proof-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+        }
+        .usp-proof-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.5rem;
+            padding: 0.28rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.74);
+            border: 1px solid rgba(58, 87, 149, 0.1);
+            color: #29406f;
+            font-family: "Lexend", sans-serif;
+            font-size: 0.66rem;
+            font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
         }
         .premium-ad-badge {
             display: inline-flex;
             align-items: center;
             width: fit-content;
-            padding: 0.24rem 0.58rem;
+            padding: 0.18rem 0.46rem;
             border-radius: 999px;
             background: rgba(58, 87, 149, 0.12);
             color: #3A5795;
-            font-size: 0.72rem;
+            font-size: 0.58rem;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -489,8 +533,8 @@
             margin: 0;
             color: #23365f;
             font-family: "Space Grotesk", sans-serif;
-            font-size: clamp(1.05rem, 2vw, 1.45rem);
-            line-height: 1.18;
+            font-size: clamp(0.78rem, 1.25vw, 1rem);
+            line-height: 1.14;
             font-weight: 700;
             max-width: 42rem;
         }
@@ -500,15 +544,15 @@
             align-items: center;
             justify-content: center;
             gap: 0.55rem;
-            min-height: 2.8rem;
+            min-height: 1.9rem;
             margin-left: 0.2rem;
-            padding: 0.72rem 1.1rem;
+            padding: 0.42rem 0.72rem;
             border: none;
             border-radius: 999px;
             background: linear-gradient(135deg, #3A5795 0%, #5678c5 100%);
             color: #fff;
             font-family: "Lexend", sans-serif;
-            font-size: 0.95rem;
+            font-size: 0.74rem;
             font-weight: 700;
             box-shadow: 0 16px 30px rgba(58, 87, 149, 0.24);
             transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
@@ -722,18 +766,33 @@
             border: 1px solid rgba(58, 87, 149, 0.14);
         }
         @media (max-width: 768px) {
+            .hero-bottom-panels {
+                grid-template-columns: 1fr;
+                width: min(92vw, calc(100% - 16px));
+                gap: 0.55rem;
+            }
             .premium-ad-card {
                 flex-direction: column;
                 align-items: flex-start;
-                width: min(90vw, calc(100% - 20px));
-                padding: 0.85rem 0.95rem;
+                padding: 0.62rem 0.72rem;
             }
             .ad-bar {
-                padding: 1rem 0 0.6rem;
+                padding: 0;
             }
             .premium-ad-copy {
                 gap: 0.55rem;
                 flex-basis: auto;
+            }
+            .usp-summary {
+                max-width: 100%;
+            }
+            .usp-proof-list {
+                justify-content: center;
+            }
+            .usp-proof-chip {
+                white-space: normal;
+                text-align: center;
+                justify-content: center;
             }
             .premium-ad-button {
                 width: 100%;
@@ -777,7 +836,7 @@
   </a>
 
   <div class="top-text breadcrumb homepage-tagline">
-    <span>Interactive theorems and quizzes designed for GCSE success.</span>
+    <span id="homepage-tagline-text">From visual intuition to exam confidence in circle theorems.</span>
   </div>
 
   <div class="settings-container top-actions">
@@ -826,12 +885,27 @@
   </div>
 
   <div class="ad-bar">
-    <div class="premium-ad-card">
-      <div class="premium-ad-copy">
-        <span id="premium-ad-badge" class="premium-ad-badge">Ad</span>
-        <h1 id="premium-ad-title" class="premium-ad-title">Unlock full access to structured circle theorem practice PDFs and step-by-step solutions.</h1>
+    <div class="hero-bottom-panels">
+      <div class="premium-ad-card hero-side-card">
+        <div class="premium-ad-copy">
+          <span id="premium-ad-badge" class="premium-ad-badge">Ad</span>
+          <h1 id="premium-ad-title" class="premium-ad-title">Unlock full access to structured circle theorem practice PDFs and step-by-step solutions.</h1>
+        </div>
+        <button id="premium-know-more-btn" class="premium-ad-button" type="button" aria-haspopup="dialog" aria-controls="premium-modal">Know more</button>
       </div>
-      <button id="premium-know-more-btn" class="premium-ad-button" type="button" aria-haspopup="dialog" aria-controls="premium-modal">Know more</button>
+      <div class="premium-ad-card hero-side-card usp-card">
+        <div class="premium-ad-copy">
+          <span id="homepage-usp-badge" class="premium-ad-badge">Why GeomCircle</span>
+          <h1 id="homepage-usp-title" class="premium-ad-title">See it, practise it, and remember it in one circle-theorem journey.</h1>
+          <p id="homepage-usp-summary" class="usp-summary">We turn abstract GCSE circle theorems into a visual-first learning flow that moves naturally from theorem cards to play and quiz revision.</p>
+          <div class="usp-proof-list" aria-label="GeomCircle unique selling points">
+            <span id="homepage-usp-proof-1" class="usp-proof-chip">Visual theorem gallery</span>
+            <span id="homepage-usp-proof-2" class="usp-proof-chip">Game and quiz in one flow</span>
+            <span id="homepage-usp-proof-3" class="usp-proof-chip">Bilingual and accessibility friendly</span>
+          </div>
+        </div>
+        <button id="homepage-usp-button" class="premium-ad-button" type="button" onclick="scrollToTheoremsGrid()">Explore the learning flow</button>
+      </div>
     </div>
   </div>
 </div>
@@ -888,14 +962,14 @@
             </div>
             <!-- CTA Container -->
             <div class="flex flex-col sm:flex-row items-center gap-10 justify-center lg:justify-start">
-              <button class="group relative px-12 py-6 bg-[#3A5795] text-white rounded-full font-headline font-bold text-3xl shadow-xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 overflow-hidden">
+              <button class="group relative game-hub-button bg-[#3A5795] text-white rounded-full font-headline font-bold text-3xl shadow-xl shadow-primary/30 hover:shadow-primary/40 hover:-translate-y-1 active:translate-y-0 transition-all duration-300 overflow-hidden">
                 <span class="relative z-10 flex items-center gap-3 game-hub-button-content">
                   <span class="homepage-inline-icon homepage-inline-icon--white transition-transform duration-300 group-hover:rotate-12" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
                       <path d="M7.2 7.2 4.8 4.8a1.8 1.8 0 1 0-2.6 2.5l2.4 2.4A5 5 0 0 0 3 13.3v.5A4.2 4.2 0 0 0 7.2 18h9.6a4.2 4.2 0 0 0 4.2-4.2v-.5a5 5 0 0 0-1.6-3.6l2.4-2.4a1.8 1.8 0 0 0-2.6-2.5l-2.4 2.4a5.3 5.3 0 0 0-2-.4H9.2c-.7 0-1.4.2-2 .4ZM9 11.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm-4.6 4.2h3.2c.3 0 .5.3.3.5-.5.7-1.3 1.1-1.9 1.1s-1.4-.4-1.9-1.1c-.2-.2 0-.5.3-.5Z"/>
                     </svg>
                   </span>
-                  <span id="game-button-text">Enter Game Hub</span>
+                  <span id="game-button-text" class="game-hub-button-label">Enter Game Hub</span>
                 </span>
                 <!-- Animated Pulse Layer -->
                 <div class="absolute inset-0 bg-white/10 scale-0 group-hover:scale-150 rounded-full transition-transform duration-700 opacity-0 group-hover:opacity-100"></div>
@@ -934,7 +1008,7 @@
     </span>
   </div>
 </div>
-<button id="quiz-review-button" class="flex items-center gap-2 text-primary/80 hover:text-primary font-medium text-sm transition-colors group review-theorems-btn" onclick="scrollToTheoremsGrid()">
+<button id="quiz-review-button" class="group flex items-center gap-3 bg-sky-blue hover:bg-white text-primary px-10 py-6 rounded-xl text-3xl font-headline font-bold shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 border border-primary/10 review-theorems-btn" onclick="scrollToTheoremsGrid()">
 <span class="homepage-inline-icon homepage-inline-icon--primary group-hover:-translate-x-0.5 transition-transform" aria-hidden="true">
 <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
 <path d="M6.5 3A3.5 3.5 0 0 0 3 6.5v11c0 1.9 1.6 3.5 3.5 3.5H19a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H6.5Zm0 2H18v12H6.5A3.5 3.5 0 0 0 5 17.3V6.5A1.5 1.5 0 0 1 6.5 5Zm2 3.2c0-.4.3-.7.7-.7h5.6c.4 0 .7.3.7.7s-.3.8-.7.8H9.2c-.4 0-.7-.4-.7-.8Zm0 3.6c0-.4.3-.8.7-.8h5.6c.4 0 .7.4.7.8s-.3.7-.7.7H9.2c-.4 0-.7-.3-.7-.7Z"/>
@@ -1663,6 +1737,17 @@ const gameQuizTexts = {
   'quiz-take-button-text': { en: 'Take Quiz', cn: '开始测验' }
 };
 
+const homepageTexts = {
+  'homepage-tagline-text': { en: 'From visual intuition to exam confidence in circle theorems.', cn: '从直观理解到考试自信，一站式掌握圆定理。' },
+  'homepage-usp-badge': { en: 'Why GeomCircle', cn: '为什么选 GeomCircle' },
+  'homepage-usp-title': { en: 'See it, practise it, and remember it in one circle-theorem journey.', cn: '把圆定理变成看得见、练得动、记得住的一条学习路径。' },
+  'homepage-usp-summary': { en: 'We turn abstract GCSE circle theorems into a visual-first learning flow that moves naturally from theorem cards to play and quiz revision.', cn: '我们把抽象的 GCSE 圆定理转成以视觉理解为起点的学习流程，让学生从定理卡片自然过渡到游戏练习和测验复习。' },
+  'homepage-usp-proof-1': { en: 'Visual theorem gallery', cn: '可视化定理画廊' },
+  'homepage-usp-proof-2': { en: 'Game and quiz in one flow', cn: '游戏与测验一体衔接' },
+  'homepage-usp-proof-3': { en: 'Bilingual and accessibility friendly', cn: '双语与无障碍友好' },
+  'homepage-usp-button': { en: 'Explore the learning flow', cn: '查看学习路径' }
+};
+
 const premiumTexts = {
   'premium-ad-badge': { en: 'Ad', cn: '广告' },
   'premium-ad-title': { en: 'Unlock full access to structured circle theorem practice PDFs and step-by-step solutions.', cn: '解锁结构化圆定理练习 PDF 与分步解析的完整访问权限。' },
@@ -2034,6 +2119,7 @@ function toggleLanguage() {
     }
   });
 
+  updateHomepageTexts();
   updatePremiumTexts();
 
   // Update voice button texts
@@ -2064,7 +2150,18 @@ function initializePageTexts() {
     }
   });
 
+  updateHomepageTexts();
   updatePremiumTexts();
+}
+
+function updateHomepageTexts() {
+  Object.keys(homepageTexts).forEach(id => {
+    const element = document.getElementById(id);
+    if (!element) return;
+    const text = homepageTexts[id][currentLang.toLowerCase()];
+    if (typeof text !== 'string') return;
+    element.textContent = text;
+  });
 }
 
 function updatePremiumTexts() {

@@ -2938,7 +2938,7 @@ body[data-page="lobby"] .lobby-card .stars {
 }
 
 body[data-page="lobby"] #lobbyCards {
-  gap: 10px !important;
+  gap: 24px !important;
   padding: 36px 56px 0 84px !important;
   overflow: visible !important;
 }
@@ -2955,12 +2955,14 @@ body[data-page="lobby"] .lobby-card[data-href="level-1-tangent-lock.html"] {
 
 body[data-page="lobby"] .lobby-card[data-href="level-2-circle-engine.html"] {
   margin-left: 0 !important;
-  transform: translate(52px, -18px) !important;
+  transform: translate(20px, -18px) !important;
+  z-index: 6 !important;
 }
 
 body[data-page="lobby"] .lobby-card[data-href="level-3-formula-potion-lab.html"] {
   margin-left: 0 !important;
-  transform: translate(-34px, -30px) !important;
+  transform: translate(0, -18px) !important;
+  z-index: 4 !important;
 }
 
 body[data-page="lobby"] .lobby-card-shell {

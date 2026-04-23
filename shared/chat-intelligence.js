@@ -385,7 +385,7 @@
       },
       getWelcomeMessages() {
         return [
-          `Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}! I am a local circle theorem study assistant powered by on-device logic and ml5.js.`,
+          `Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}! How can I help you with circle theorems today?`,
           "Try asking me to explain a theorem, generate a practice question, suggest what to study first, or help you step through homework."
         ];
       },

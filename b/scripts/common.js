@@ -186,6 +186,24 @@
     playTone(noteFrequency(14), startTime + 0.24, 0.3, 0.06, "sine");
   }
 
+  function playAudioThenNavigate(audioFileName, targetHref, fallbackDelay = 1000) {
+    let navigated = false;
+    const audio = new Audio(new URL(audioFileName, window.location.href).toString());
+
+    const go = () => {
+      if (navigated) return;
+      navigated = true;
+      location.href = targetHref;
+    };
+
+    audio.preload = "auto";
+    audio.addEventListener("ended", go, { once: true });
+    audio.addEventListener("error", go, { once: true });
+
+    window.setTimeout(go, fallbackDelay);
+    audio.play().catch(go);
+  }
+
   function scheduleBgmBar() {
     if (!bgm.ctx || !bgm.master || !state.bgm) return;
     const now = bgm.ctx.currentTime + 0.05;
@@ -506,7 +524,7 @@
     [...cards.querySelectorAll(".lobby-card")].forEach((card) => {
       card.addEventListener("click", () => {
         const href = card.dataset.href;
-        if (href) location.href = href;
+        if (href) playAudioThenNavigate("出现.mp3", href, 900);
       });
     });
 
@@ -657,7 +675,7 @@
     initSettings();
     initModalButtons();
     initAutoSpeech();
-    initBgm();
+    stopBgmLoop();
     window.addEventListener("resize", drawLobbyArrows);
     document.addEventListener("app:font-size", () => requestAnimationFrame(drawLobbyArrows));
     document.addEventListener("app:lang", () => requestAnimationFrame(drawLobbyArrows));
@@ -692,8 +710,6 @@
     setInfo(msg) { q("stageInfo") && (q("stageInfo").textContent = msg); }
   };
 })();
-
-
 
 
 

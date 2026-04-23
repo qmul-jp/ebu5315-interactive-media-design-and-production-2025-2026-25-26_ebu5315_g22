@@ -111,6 +111,19 @@
     return Math.min(Math.max(value, min), max);
   }
 
+  function clampChatWidgetToViewport(widget) {
+    if (!widget) return;
+
+    const rect = widget.getBoundingClientRect();
+    const maxLeft = window.innerWidth - widget.offsetWidth - 8;
+    const maxTop = window.innerHeight - widget.offsetHeight - 8;
+
+    widget.style.left = `${clamp(rect.left, 8, Math.max(8, maxLeft))}px`;
+    widget.style.top = `${clamp(rect.top, 8, Math.max(8, maxTop))}px`;
+    widget.style.right = "auto";
+    widget.style.bottom = "auto";
+  }
+
   function setupDragging(widget) {
     const dragHandle = document.getElementById("chatDragHandle");
     const toggleBtn = document.getElementById("chatToggleBtn");
@@ -200,15 +213,6 @@
       }
     }, true);
 
-    window.addEventListener("resize", () => {
-      const rect = widget.getBoundingClientRect();
-      const maxLeft = window.innerWidth - widget.offsetWidth - 8;
-      const maxTop = window.innerHeight - widget.offsetHeight - 8;
-      widget.style.left = `${clamp(rect.left, 8, Math.max(8, maxLeft))}px`;
-      widget.style.top = `${clamp(rect.top, 8, Math.max(8, maxTop))}px`;
-      widget.style.right = "auto";
-      widget.style.bottom = "auto";
-    });
   }
 
   function setupLoadingVisibility(widget) {
@@ -262,81 +266,61 @@
     }
 
     function positionChatbox() {
-    const gap = 12;
-    const iconRect = toggleBtn.getBoundingClientRect();
-    const widgetRect = widget.getBoundingClientRect();
+      const gap = 12;
+      const iconRect = toggleBtn.getBoundingClientRect();
+      const widgetRect = widget.getBoundingClientRect();
 
-    const wasHidden = !chatbox.classList.contains("show");
-    if (wasHidden) {
-      chatbox.style.visibility = "hidden";
-      chatbox.classList.add("show");
-    }
-
-    const boxWidth = chatbox.offsetWidth;
-    const boxHeight = chatbox.offsetHeight;
-
-    if (wasHidden) {
-      chatbox.classList.remove("show");
-      chatbox.style.visibility = "";
-    }
-
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-
-    // 图标中心点
-    const iconCenterX = iconRect.left + iconRect.width / 2;
-    const iconCenterY = iconRect.top + iconRect.height / 2;
-
-    // 可用空间
-    const spaceRight = viewportWidth - iconRect.right;
-    const spaceLeft = iconRect.left;
-    const spaceTop = iconRect.top;
-    const spaceBottom = viewportHeight - iconRect.bottom;
-
-    let left;
-    let top;
-
-    // 优先级：哪边空间更大，就优先往哪边展开
-    if (spaceTop >= boxHeight + gap) {
-      // 往上开
-      top = iconRect.top - widgetRect.top - boxHeight - gap;
-      left = iconCenterX - widgetRect.left - boxWidth / 2;
-    } else if (spaceBottom >= boxHeight + gap) {
-      // 往下开
-      top = iconRect.bottom - widgetRect.top + gap;
-      left = iconCenterX - widgetRect.left - boxWidth / 2;
-    } else if (spaceLeft >= boxWidth + gap) {
-      // 往左开
-      top = iconCenterY - widgetRect.top - boxHeight / 2;
-      left = iconRect.left - widgetRect.left - boxWidth - gap;
-    } else if (spaceRight >= boxWidth + gap) {
-      // 往右开
-      top = iconCenterY - widgetRect.top - boxHeight / 2;
-      left = iconRect.right - widgetRect.left + gap;
-    } else {
-      // 实在不够时，优先居中并强制夹紧到可视范围
-      left = iconCenterX - widgetRect.left - boxWidth / 2;
-      top = iconCenterY - widgetRect.top - boxHeight / 2;
-    }
-
-    // 最终夹紧，保证完整可见
-    const minLeft = 8 - widgetRect.left;
-    const minTop = 8 - widgetRect.top;
-    const maxLeft = viewportWidth - widgetRect.left - boxWidth - 8;
-    const maxTop = viewportHeight - widgetRect.top - boxHeight - 8;
-
-    left = Math.min(Math.max(left, minLeft), maxLeft);
-    top = Math.min(Math.max(top, minTop), maxTop);
-
-    chatbox.style.left = `${left}px`;
-    chatbox.style.top = `${top}px`;
-
-    window.addEventListener("resize", () => {
-      if (chatbox.classList.contains("show")) {
-        positionChatbox();
+      const wasHidden = !chatbox.classList.contains("show");
+      if (wasHidden) {
+        chatbox.style.visibility = "hidden";
+        chatbox.classList.add("show");
       }
-    });
-  }
+
+      const boxWidth = chatbox.offsetWidth;
+      const boxHeight = chatbox.offsetHeight;
+
+      if (wasHidden) {
+        chatbox.classList.remove("show");
+        chatbox.style.visibility = "";
+      }
+
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const iconCenterX = iconRect.left + iconRect.width / 2;
+      const iconCenterY = iconRect.top + iconRect.height / 2;
+      const spaceRight = viewportWidth - iconRect.right;
+      const spaceLeft = iconRect.left;
+      const spaceTop = iconRect.top;
+      const spaceBottom = viewportHeight - iconRect.bottom;
+
+      let left;
+      let top;
+
+      if (spaceTop >= boxHeight + gap) {
+        top = iconRect.top - widgetRect.top - boxHeight - gap;
+        left = iconCenterX - widgetRect.left - boxWidth / 2;
+      } else if (spaceBottom >= boxHeight + gap) {
+        top = iconRect.bottom - widgetRect.top + gap;
+        left = iconCenterX - widgetRect.left - boxWidth / 2;
+      } else if (spaceLeft >= boxWidth + gap) {
+        top = iconCenterY - widgetRect.top - boxHeight / 2;
+        left = iconRect.left - widgetRect.left - boxWidth - gap;
+      } else if (spaceRight >= boxWidth + gap) {
+        top = iconCenterY - widgetRect.top - boxHeight / 2;
+        left = iconRect.right - widgetRect.left + gap;
+      } else {
+        left = iconCenterX - widgetRect.left - boxWidth / 2;
+        top = iconCenterY - widgetRect.top - boxHeight / 2;
+      }
+
+      const minLeft = 8 - widgetRect.left;
+      const minTop = 8 - widgetRect.top;
+      const maxLeft = viewportWidth - widgetRect.left - boxWidth - 8;
+      const maxTop = viewportHeight - widgetRect.top - boxHeight - 8;
+
+      chatbox.style.left = `${Math.min(Math.max(left, minLeft), maxLeft)}px`;
+      chatbox.style.top = `${Math.min(Math.max(top, minTop), maxTop)}px`;
+    }
 
 function toggleChat(forceOpen) {
   const shouldOpen =
@@ -433,6 +417,20 @@ function toggleChat(forceOpen) {
     setupLoadingVisibility(widget);
     getIntelligence();
 
+    if (typeof ResizeObserver === "function") {
+      const resizeObserver = new ResizeObserver(() => {
+        clampChatWidgetToViewport(widget);
+      });
+      resizeObserver.observe(chatbox);
+    }
+
+    window.addEventListener("resize", () => {
+      clampChatWidgetToViewport(widget);
+      if (chatbox.classList.contains("show")) {
+        positionChatbox();
+      }
+    });
+
     window.toggleChat = toggleChat;
     window.sendMsg = sendMsg;
     window.clearChatInput = clearChatInput;
@@ -444,6 +442,14 @@ function toggleChat(forceOpen) {
 
     if (!document.getElementById("globalChatWidget")) {
       document.body.insertAdjacentHTML("beforeend", getChatMarkup());
+    }
+
+    const widget = document.getElementById("globalChatWidget");
+    if (widget) {
+      widget.style.left = "";
+      widget.style.top = "";
+      widget.style.right = "";
+      widget.style.bottom = "";
     }
 
     bindChatEvents();

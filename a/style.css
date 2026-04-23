@@ -372,30 +372,55 @@ body:not(.unified-head-a) .settings-value {
 }
 
 .hero{
-  min-height: calc(100vh - 84px);
-  height: calc(100vh - 84px);
+  min-height: calc(100svh - 84px);
+  height: calc(100svh - 84px);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content: flex-start;
-  padding: 8px 0 0;
+  padding: 8px 0 10px;
   position: relative;
-  gap: 4px;
+  gap: 8px;
 }
 
 
 .hero .ad-bar {
-  margin-top: 4px;
+  margin-top: 0;
   margin-bottom: 0;
   padding-top: 0;
   background: transparent;
   transform: none;
 }
 
+.game-hub-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(5rem * var(--font-scale));
+  padding: calc(1.15rem * var(--font-scale)) calc(2.9rem * var(--font-scale));
+  line-height: 1.2;
+}
+
+.game-hub-button-content {
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 0.35rem;
+  column-gap: 0.75rem;
+  max-width: 100%;
+}
+
+.game-hub-button-label {
+  display: inline-block;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 /* ===== Carousel ===== */
 .carousel{
   width:100%;
-  height: min(56vh, 520px);
+  height: clamp(360px, calc(100svh - 300px), 580px);
   position:relative;
   overflow:hidden;
   background:
@@ -572,7 +597,8 @@ body:not(.unified-head-a) .settings-value {
 
 .theorem-panel{
   position: relative;
-  margin-top: 20px;
+  margin-top: 8px;
+  scroll-margin-top: 96px;
   background: linear-gradient(180deg, #edf4fc 0%, #eef4fb 42%, #f0f0fa 100%);
   overflow: hidden;
   isolation: isolate;
@@ -641,7 +667,7 @@ body:not(.unified-head-a) .settings-value {
   text-align:center;
   margin-top:0;
   position: relative;
-  padding: 30px 20px 14px;
+  padding: 56px 20px 14px;
   background: transparent;
   overflow: hidden;
   z-index: 1;
@@ -2204,6 +2230,72 @@ body.device-mode-night {
   color: #f8fbff !important;
 }
 
+.device-mode-night .premium-modal {
+  background:
+    linear-gradient(180deg, rgba(4, 10, 22, 0.58), rgba(4, 10, 22, 0.74)),
+    radial-gradient(circle at 20% 18%, rgba(96, 165, 250, 0.14), transparent 28%),
+    radial-gradient(circle at 84% 16%, rgba(56, 189, 248, 0.10), transparent 24%) !important;
+}
+
+.device-mode-night .premium-modal-panel {
+  color: #eef6ff !important;
+}
+
+.device-mode-night .premium-modal-header h3,
+.device-mode-night #premium-modal-title,
+.device-mode-night .premium-modal-feature h4,
+.device-mode-night .premium-choice-card h4,
+.device-mode-night .premium-modal-note strong {
+  color: #f8fbff !important;
+}
+
+.device-mode-night .premium-modal-subtitle,
+.device-mode-night #premium-modal-subtitle,
+.device-mode-night .premium-modal-feature p,
+.device-mode-night .premium-modal-note p,
+.device-mode-night .premium-choice-card p {
+  color: rgba(226, 232, 240, 0.88) !important;
+}
+
+.device-mode-night .premium-modal-label,
+.device-mode-night #premium-modal-label {
+  color: #dbeafe !important;
+  background: rgba(59, 130, 246, 0.18) !important;
+  border: 1px solid rgba(147, 197, 253, 0.22) !important;
+}
+
+.device-mode-night .premium-modal-close,
+.device-mode-night #premium-modal-close {
+  background: rgba(30, 41, 59, 0.86) !important;
+  color: #f8fbff !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 10px 22px rgba(2, 6, 23, 0.28) !important;
+}
+
+.device-mode-night .premium-modal-close:hover,
+.device-mode-night #premium-modal-close:hover {
+  background: rgba(51, 65, 85, 0.96) !important;
+}
+
+.device-mode-night .premium-choice-dot {
+  border-color: rgba(191, 219, 254, 0.72) !important;
+}
+
+.device-mode-night .premium-choice-card.is-featured .premium-choice-dot {
+  border-color: #93c5fd !important;
+  background: radial-gradient(circle at center, #93c5fd 0 42%, transparent 45%) !important;
+}
+
+.device-mode-night .premium-modal-secondary {
+  color: #f8fbff !important;
+  background: linear-gradient(135deg, rgba(20, 33, 54, 0.96), rgba(31, 41, 55, 0.92)) !important;
+  border: 1px solid rgba(147, 197, 253, 0.18) !important;
+}
+
+.device-mode-night .premium-modal-secondary:hover {
+  background: linear-gradient(135deg, rgba(27, 43, 68, 0.98), rgba(41, 55, 74, 0.96)) !important;
+}
+
 .device-mode-night #quiz-review-button,
 .device-mode-night .review-theorems-btn {
   color: #f8fbff !important;
@@ -2706,19 +2798,34 @@ body.device-mode-eye-care {
 }
 
 /* Larger Review Theorems button */
-.review-theorems-btn {
-  font-size: calc(18px * var(--font-scale)) !important;
-  padding: 12px 24px !important;
-  border-radius: 10px !important;
-  background-color: #e8f4f8 !important;
-  border: 1px solid #3A5795 !important;
+#quiz-review-button.review-theorems-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  padding: 1.5rem 2.5rem !important;
+  font-size: calc(30px * var(--font-scale)) !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  color: var(--home-secondary-cta-text, #3A5795) !important;
+  background: var(--home-secondary-cta-bg, #E8F4F8) !important;
+  border: 1px solid var(--home-secondary-cta-border, rgba(58, 87, 149, 0.1)) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 24px rgba(58, 87, 149, 0.14) !important;
   transition: all 0.3s ease !important;
 }
 
-.review-theorems-btn:hover {
-  background-color: #d0e8f2 !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px rgba(58, 87, 149, 0.2) !important;
+#quiz-review-button.review-theorems-btn:hover {
+  color: var(--home-secondary-cta-text, #3A5795) !important;
+  background: var(--home-secondary-cta-hover-bg, #ffffff) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 16px 28px rgba(58, 87, 149, 0.18) !important;
+}
+
+#quiz-review-button.review-theorems-btn .homepage-inline-icon {
+  width: 1.1em;
+  height: 1.1em;
+  min-width: 1.1em;
 }
 
 /* Adjust Take Quiz button position */
@@ -2902,7 +3009,7 @@ body.device-mode-eye-care {
   }
 
   .carousel {
-    height: min(49vh, 380px);
+    height: clamp(280px, calc(100vh - 280px), 420px);
     border-radius: 22px;
   }
 
@@ -2910,6 +3017,15 @@ body.device-mode-eye-care {
     width: 82vw;
     height: 74%;
     margin: 0 12px;
+  }
+
+  .game-hub-button {
+    width: min(100%, 24rem);
+    padding: calc(1rem * var(--font-scale)) calc(1.8rem * var(--font-scale));
+  }
+
+  .game-hub-button-content {
+    transform: none;
   }
 
   .ad-bar {
